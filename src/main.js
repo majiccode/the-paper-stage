@@ -43,7 +43,10 @@ function fitStageCamera() {
   rig.tween = null;
   rig.camera.setState([0, 2.9, 14.8], [0, 2.9, 0], 50);
   // Cover the viewport rather than letterboxing the stage.
-  rig.camera.focal = Math.max(renderer.width * 17.05 / 16.5, renderer.height * 11.8 / 5.8);
+  const phone = matchMedia('(pointer: coarse)').matches || renderer.width < 820;
+  rig.camera.focal = phone
+    ? Math.min(renderer.width * 10 / 16.5, renderer.height * 10 / 6.2) * 0.96
+    : Math.max(renderer.width * 17.05 / 16.5, renderer.height * 11.8 / 5.8);
 }
 
 const puppetTextures = makePuppetTextures();
@@ -90,8 +93,8 @@ const ui = {
 };
 
 function resize() {
-  const w = Math.max(320, window.innerWidth);
-  const h = Math.max(240, window.innerHeight);
+  const w = Math.max(240, window.visualViewport?.width ?? window.innerWidth);
+  const h = Math.max(200, window.visualViewport?.height ?? window.innerHeight);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.resize(w, h, dpr);
   rig.resize(w, h, dpr);
@@ -668,6 +671,8 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 window.addEventListener('resize', resize);
+window.visualViewport?.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 100));
 
 let lastTime = performance.now();
 
@@ -754,6 +759,8 @@ async function initShow(path = ui.showScriptSelect.value) {
   ui.showScriptSelect.disabled = true;
   try {
     const script = await loadScript(path);
+    if (presentationMode && script.scenes.some(scene => scene.music?.src)) document.getElementById('audio-unlock').hidden = false;
+    if (sound.context) sound.prepare(script.scenes[0]?.music?.src).catch(() => {});
     if (presentationMode) script.loop = false;
     show = new ShowDirector({
       script,
@@ -850,8 +857,13 @@ if (presentationMode) {
     initShow(path);
   } catch (error) { presentationError(error); }
   // Browsers require a gesture to unlock sound; there is no overlay or control UI.
-  const unlock = () => { sound.enable().then(() => sound.setPaused(show?.paused ?? false)).catch(console.warn); };
-  window.addEventListener('pointerdown', unlock, { once: true });
-  window.addEventListener('keydown', unlock, { once: true });
+  const unlock = () => {
+    sound.enable().then(() => { sound.prepare(show?.scene?.music?.src).catch(() => {}); sound.setPaused(show?.paused ?? false); }).catch(() => { document.getElementById('audio-unlock').hidden = false; });
+  };
+  sound.onUnlockNeeded = () => { document.getElementById('audio-unlock').hidden = false; };
+  sound.onUnlocked = () => { document.getElementById('audio-unlock').hidden = true; };
+  document.getElementById('audio-unlock').addEventListener('click', unlock);
+  canvas.addEventListener('pointerdown', unlock);
+  window.addEventListener('keydown', unlock);
   sound.enable().catch(() => {});
 } else initShow();

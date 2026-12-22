@@ -24,7 +24,9 @@ Presentation mode hides all UI, disables puppet manipulation, crops the stage to
 
 On arrival, presentation mode immediately shows a closed velvet curtain with **Waiting for performance**. This remains visible for at least five seconds and until the script, cast, scenery, fonts, and first stage render are ready. Controls remain hidden throughout startup. If preparation fails, the curtain stays closed with a performance-unavailable message.
 
-Audio is attempted automatically in presentation mode. If the browser blocks autoplay, click anywhere on the stage or press a key to unlock it; no control overlay is shown.
+Audio is attempted automatically in presentation mode. If the browser blocks autoplay, use **Tap to enable sound**, tap the stage, or press a key. The sound prompt disappears after unlocking. MP3 music is decoded and played through the gesture-unlocked Web Audio context, so delayed music cues also work on mobile browsers. The rest of the presentation controls remain hidden.
+
+On phones, presentation mode fits the full stage in both portrait and landscape instead of cropping the sides. Portrait leaves space around the wide theatre; landscape gives the larger view. Framing follows the visual viewport when rotating or when browser bars change height.
 
 ## Write a show
 

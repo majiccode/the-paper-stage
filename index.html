@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#080304" />
     <title>The Paper Stage — Puppet Theatre Engine</title>
     <script>
@@ -30,6 +30,7 @@
   </head>
   <body>
     <canvas id="stage-canvas" aria-label="A fullscreen puppet theatre stage with velvet curtain, cardboard scenery and marionettes"></canvas>
+    <button id="audio-unlock" class="audio-unlock" type="button" hidden>Tap to enable sound</button>
     <div id="performance-waiting" class="performance-waiting" role="status" aria-live="polite">
       <div><span>The Paper Stage</span><h1 id="performance-waiting-title">Waiting for performance</h1><p id="performance-waiting-detail">Preparing the cast, lights and scenery…</p></div>
     </div>

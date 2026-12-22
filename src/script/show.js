@@ -310,7 +310,7 @@ export class ShowDirector {
   }
 
   get syncAudio() {
-    return this.scene?.music?.sync === true && this.sound?.music?.src && this.sound.musicFile && !this.sound.musicFile.error;
+    return this.scene?.music?.sync === true && this.sound?.music?.src && this.sound.hasPlaybackClock;
   }
 
   startMusic() {
@@ -579,9 +579,9 @@ export class ShowDirector {
       return;
     }
     if (this.state === 'performing') {
-      const file = this.syncAudio && this.sound.musicFile;
+      const synced = this.syncAudio;
       const musicAt = this.scene.music?.at ?? 0;
-      this.sceneTime = file && !file.ended && this.musicStarted ? musicAt + file.currentTime : this.sceneTime + step;
+      this.sceneTime = synced && !this.sound.playbackEnded && this.musicStarted ? musicAt + this.sound.getPlaybackTime() : this.sceneTime + step;
       if (!this.musicStarted && this.sceneTime >= musicAt) {
         this.startMusic();
         if (this.syncAudio) this.sceneTime = musicAt;
