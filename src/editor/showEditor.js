@@ -22,12 +22,12 @@ export class ShowEditor {
   }
   fromCurrent() {
     const show = this.options.getShow();
-    this.draft = show ? { title: show.script.title, loop: show.script.loop, curtain: structuredClone(show.script.curtain), scenes: show.script.scenes.map(scene => structuredClone(scene.source)) } : blankShow();
+    this.draft = show ? { title: show.script.title, loop: show.script.loop, music: structuredClone(show.script.music), curtain: structuredClone(show.script.curtain), scenes: show.script.scenes.map(scene => structuredClone(scene.source)) } : blankShow();
     if (show?.sceneIndex >= 0) {
       const scene = this.draft.scenes[show.sceneIndex];
       scene.actors = show.scene.actors.map(def => {
         const actor = show.findActor(def.name);
-        return { name: def.name, character: def.character, type: def.type, x: actor?.homeX ?? def.x, z: actor?.homeZ ?? def.z, headScale: def.headScale, startHidden: !def.visible, actions: structuredClone(def.actions) };
+        return { name: def.name, character: def.character, type: def.type, x: actor?.homeX ?? def.x, y: def.y, z: actor?.homeZ ?? def.z, width: def.width, stickOnly: def.stickOnly, headScale: def.headScale, startHidden: !def.visible, actions: structuredClone(def.actions) };
       });
       scene.props = show.props.map(prop => ({ name: prop.name, type: prop.type, x: prop.homeX, y: prop.surfaceY, z: prop.homeZ, width: prop.width, angle: prop.angle, ...(prop.carriedBy ? { carriedBy: prop.carriedBy.name, hand: prop.carrierHand } : {}), ...(prop.heldBy ? { heldBy: prop.heldBy.name, holdHeight: prop.holdHeight } : {}) }));
     }
@@ -92,13 +92,14 @@ export class ShowEditor {
       const row = element('div', null, 'editor-row'); row.append(element('h4', actor.name)); cast.append(row);
       this.field(row, 'Name', actor.name, v => { const old = actor.name; actor.name = v; for (const prop of scene.props ?? []) for (const field of ['carriedBy', 'heldBy']) if (prop[field] === old) prop[field] = v; for (const cue of scene.dialogue ?? []) if (cue.actor === old) cue.actor = v; if (scene.dialogueActor === old) scene.dialogueActor = v; });
       for (const key of ['x', 'z']) this.field(row, key.toUpperCase(), actor[key] ?? 0, v => actor[key] = v, 'number');
+      if (actor.type === 'cutout') for (const key of ['y', 'width']) this.field(row, key, actor[key] ?? (key === 'y' ? 4 : 2), v => actor[key] = v, 'number');
       this.field(row, 'Starts offstage', actor.startHidden ?? false, v => actor.startHidden = v, 'checkbox');
       this.button(row, 'Remove actor', () => { scene.actors.splice(scene.actors.indexOf(actor), 1); this.save(); this.render(); });
       this.button(row, 'Add action', () => { actor.actions ??= []; actor.actions.push({ at: 0, duration: 3, action: 'wave' }); this.save(); this.render(); });
       for (const action of actor.actions ?? []) {
         const cue = element('div', null, 'editor-cue'); row.append(cue);
         this.field(cue, 'Action', action.action, v => action.action = v, 'text', SUPPORTED_ACTIONS);
-        for (const key of ['at', 'duration', 'x', 'z']) this.field(cue, key, action[key] ?? '', v => action[key] = v, 'number');
+        for (const key of ['at', 'duration', 'x', 'y', 'z']) this.field(cue, key, action[key] ?? '', v => action[key] = v, 'number');
         for (const key of ['prop', 'to', 'hand']) this.field(cue, key, action[key] ?? '', v => { if (v) action[key] = v; else delete action[key]; });
         this.button(cue, 'Remove action', () => { actor.actions.splice(actor.actions.indexOf(action), 1); this.save(); this.render(); });
       }

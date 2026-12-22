@@ -3,6 +3,7 @@ import { SceneryManager, FLAT_HALF_WIDTH } from './scenery.js';
 import { makeSceneryTextures } from './sceneryTextures.js';
 import { makeStarWarsScenery } from './scenery/starwars/index.js';
 import { makeSoulClubScenery } from './scenery/soulclub.js';
+import { makeActionScenery } from './scenery/starwars/actionsets.js';
 import { StageLighting } from './lighting.js';
 import {
   makeBackCurtainTexture,
@@ -49,7 +50,7 @@ function buildSeats() {
 
 export class Stage {
   constructor() {
-    const scenery = [...makeSceneryTextures(), ...makeStarWarsScenery(), ...makeSoulClubScenery()];
+    const scenery = [...makeSceneryTextures(), ...makeStarWarsScenery(), ...makeSoulClubScenery(), ...makeActionScenery()];
     this.scenery = new SceneryManager(
       scenery.map((def, i) => ({ name: def.name, z: def.z ?? STAGE.layerZ[i], texture: def.texture }))
     );

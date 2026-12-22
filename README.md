@@ -14,7 +14,7 @@ Open `http://127.0.0.1:4173/`. To choose another port, use `PORT=4180 npm run de
 
 Open a show with no controls and an edge-to-edge stage:
 
-- `/?show=starwars` or `/show=starwars` — Out of the Darkness.
+- `/?show=starwars` or `/show=starwars` — A Spark of Rebellion.
 - `/?show=rescue` — A Paper Galaxy.
 - `/?show=demo` — the original show.
 - `/?show=amy` or `/?show=valerie` — Amy Winehouse, live at the Paper Soul Club.
@@ -30,7 +30,35 @@ On phones, presentation mode fits the full stage in both portrait and landscape 
 
 ## Write a show
 
-The show selector defaults to **Amy Winehouse — Valerie**. **Star Wars — Out of the Darkness**, **Star Wars — A Paper Galaxy**, and **The Paper Stage — Original Show** are also available.
+The show selector defaults to **Amy Winehouse — Valerie**. **Star Wars — A Spark of Rebellion**, **Star Wars — A Paper Galaxy**, and **The Paper Stage — Original Show** are also available.
+
+### Star Wars — A Spark of Rebellion
+
+`scripts/starwars/spotlight.json` is a six-scene, fast-paced original adventure: a Tatooine ambush, detention-block rescue, hangar crossfire, reactor sabotage, Luke–Vader showdown and full-company curtain call. Including all curtain transitions, it runs approximately **172.5 seconds (2:52.5)**. The included `assets/starwars.mp3` is about 186 seconds; the show stops playback at its final curtain to stay under three minutes.
+
+Top-level `music` plays one continuous soundtrack across scenes and scene transitions. Restarting the whole show restarts the track; normal scene changes keep it playing. The play uses the MP3 instead of synthesized background themes. Blaster, saber and applause effects remain locally generated.
+
+The expanded cast includes Luke, Vader, Leia, Han, Chewbacca, Stormtroopers, Obi-Wan, Yoda, R2-D2, C-3PO, Boba Fett and the Emperor. All are available in the cast library and show editor. Portraits now have distinct hair, face, helmet, armor and droid features; Stormtroopers have segmented white armor, Fett has a T-visor and rangefinder, and the droids have blue/silver and gold mechanical artwork. See `src/actors/starwars/portraits.js` and `ensemble.js`.
+
+`shoot` aims the carrying arm at actor `to` and fires visible travelling bolts; `interval` controls firing cadence and `crouch: true` fires from cover. Bolts flash at impact and are reflected away from lightsaber-equipped targets. `charge` is an aggressive run with a raised saber. `duel` now adds rapid swings, lunges, moving footwork and optional `acrobatic: true` leaps/crouches; `tempo` and `phase` control attack rhythm. Scripted runs, jumps, charges, retreats and renewed exchanges break up the Luke–Vader battle. Blade intersections still produce contact flashes and clash sounds. Combat is choreographed paper-theatre action, not a damage simulation.
+
+New layered settings `hangar`, `reactor` and `throne` supplement Tatooine, Death Star and Endor. All twelve principal cast members run on from both wings for the finale, wave, bow/curtsy, and celebrate before the blackout and final curtain.
+
+### Ships and planets on sticks
+
+Reusable `cutout` characters `falcon`, `tieFighter`, `xwing`, `starDestroyer`, `deathStar`, `tatooinePlanet` and `endorPlanet` have their own paper artwork and visible wooden support sticks. They default to `stickOnly: true` (without overhead marionette strings), with suitable sizes and heights. They are available in the cast library and Show editor; cutout height and width and action destination Y are editable there.
+
+The adventure includes a Falcon departure above Tatooine, a Falcon/TIE pursuit above the hangar firefight, an X-wing reactor-escape flyover, a Star Destroyer throne-room pass, planet globes and a Falcon salute over the curtain call. Flight cues fit inside the existing scene durations, keeping the full show at 172.5 seconds.
+
+```json
+{
+  "name": "Falcon flyover", "character": "falcon",
+  "x": -9, "y": 4.5, "z": 0.5, "startHidden": true,
+  "actions": [{ "at": 5, "duration": 6, "action": "flyTo", "x": 9, "y": 4.7 }]
+}
+```
+
+`flyTo` reveals a hidden cutout and holds its destination. For a slowly moving planet, start it on stage and give a long `flyTo` cue with `angle: 0`. Ship/planet artwork is in `src/actors/starwars/spacecutouts.js`.
 
 ### Amy Winehouse — Valerie
 

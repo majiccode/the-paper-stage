@@ -889,6 +889,7 @@ async function loadScript(path) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const script = await response.json();
     const assetRoot = new URL('../', import.meta.url);
+    if(script.music?.src)script.music.src=new URL(script.music.src,assetRoot).href;
     for (const scene of script.scenes ?? []) {
       if (scene.music?.src) scene.music.src = new URL(scene.music.src, assetRoot).href;
       for (const cue of scene.soundCues ?? []) if (cue.src) cue.src = new URL(cue.src, assetRoot).href;
@@ -909,13 +910,14 @@ async function initShow(path = ui.showScriptSelect.value, draft = null) {
   try {
     const script = draft ? structuredClone(draft) : await loadScript(path);
     if (draft) {
+      if(script.music?.src)script.music.src=new URL(script.music.src,new URL('../',import.meta.url)).href;
       for (const scene of script.scenes ?? []) {
         if (scene.music?.src) scene.music.src = new URL(scene.music.src, new URL('../', import.meta.url)).href;
         for (const cue of scene.soundCues ?? []) if (cue.src) cue.src = new URL(cue.src, new URL('../', import.meta.url)).href;
       }
     }
-    if (presentationMode && script.scenes.some(scene => scene.music?.src)) document.getElementById('audio-unlock').hidden = false;
-    if (sound.context) sound.prepare(script.scenes[0]?.music?.src).catch(() => {});
+    if (presentationMode && (script.music?.src || script.scenes.some(scene => scene.music?.src))) document.getElementById('audio-unlock').hidden = false;
+    if (sound.context) sound.prepare(script.music?.src ?? script.scenes[0]?.music?.src).catch(() => {});
     if (presentationMode) script.loop = false;
     show = new ShowDirector({
       script,
@@ -1021,7 +1023,7 @@ if (presentationMode) {
   } catch (error) { presentationError(error); }
   // Browsers require a gesture to unlock sound; there is no overlay or control UI.
   const unlock = () => {
-    sound.enable().then(() => { sound.prepare(show?.scene?.music?.src).catch(() => {}); sound.setPaused(show?.paused ?? false); }).catch(() => { document.getElementById('audio-unlock').hidden = false; });
+    sound.enable().then(() => { sound.prepare(show?.script?.music?.src ?? show?.scene?.music?.src).catch(() => {}); sound.setPaused(show?.paused ?? false); }).catch(() => { document.getElementById('audio-unlock').hidden = false; });
   };
   sound.onUnlockNeeded = () => { document.getElementById('audio-unlock').hidden = false; };
   sound.onUnlocked = () => { document.getElementById('audio-unlock').hidden = true; };

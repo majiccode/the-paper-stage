@@ -1,5 +1,6 @@
 import { canvasTexture, roundRectPath, speckle } from '../../scene/textureUtils.js';
 import { mulberry32, TAU } from '../../core/math.js';
+import { makeStarWarsPortrait } from './portraits.js';
 
 function shape(ctx, color, draw) {
   ctx.beginPath();
@@ -86,6 +87,11 @@ function head(key, c) {
 
 function torso(key, c) {
   return canvasTexture(256, 320, (ctx) => {
+    if(key==='r2d2') {
+      rect(ctx,42,15,172,292,'#e7e9dc',12);rect(ctx,55,25,146,35,'#306a9c');
+      for(const y of [82,116,151]){rect(ctx,69,y,119,24,'#34709e',2);for(let x=75;x<185;x+=19)rect(ctx,x,y+4,10,14,'#d5dddd',1);}
+      rect(ctx,78,206,100,69,'#c3d0d2');rect(ctx,88,218,30,45,'#285f89');rect(ctx,137,218,30,45,'#547783');return;
+    }
     if (key === 'vader') shape(ctx, '#10151f', () => {
       ctx.moveTo(63,20);ctx.lineTo(193,20);ctx.lineTo(245,312);ctx.lineTo(11,312);ctx.closePath();
     });
@@ -94,7 +100,17 @@ function torso(key, c) {
       ctx.lineTo(key==='leia'?218:190,304);ctx.lineTo(key==='leia'?38:66,304);
       ctx.lineTo(79,149);ctx.lineTo(46,73);ctx.closePath();
     });
-    if (key === 'chewbacca') {
+    if(key==='stormtrooper') {
+      shape(ctx,'#f7f8ef',()=>{ctx.moveTo(61,35);ctx.lineTo(195,35);ctx.lineTo(177,132);ctx.lineTo(142,150);ctx.lineTo(114,150);ctx.lineTo(79,132);ctx.closePath();});
+      rect(ctx,84,152,88,52,'#cbd3d2');for(let y=160;y<200;y+=12)rect(ctx,98,y,60,5,'#627078',1);
+      rect(ctx,67,218,122,25,'#edeedc');for(let x=76;x<185;x+=25)rect(ctx,x,220,17,20,'#bbc6c6',2);rect(ctx,83,257,90,37,'#f6f7ee');
+    } else if(key==='boba') {
+      rect(ctx,68,48,120,88,'#49765e');shape(ctx,'#d4d8c3',()=>{ctx.moveTo(118,55);ctx.lineTo(137,55);ctx.lineTo(149,79);ctx.lineTo(128,93);ctx.lineTo(107,79);ctx.closePath();});
+      rect(ctx,78,149,100,37,'#688b70');for(let x=75;x<185;x+=26)rect(ctx,x,217,20,24,'#966b46');
+    } else if(key==='c3po') {
+      ellipse(ctx,128,95,66,58,'#d9b768');ellipse(ctx,128,95,48,42,'#cda757');rect(ctx,97,168,62,70,'#352d27');
+      for(let x=103;x<155;x+=8){ctx.strokeStyle=['#c59347','#9e4143','#64868a'][x%3];ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,177);ctx.lineTo(x+6,223);ctx.stroke();}
+    } else if (key === 'chewbacca') {
       fur(ctx,80,37,94,250,51);
       shape(ctx,'#47362e',()=>{ctx.moveTo(65,43);ctx.lineTo(88,29);ctx.lineTo(190,257);ctx.lineTo(166,269);ctx.closePath();});
       for(let i=0;i<7;i++)rect(ctx,83+i*12,55+i*27,20,13,'#bac1bc',2);
@@ -109,7 +125,7 @@ function torso(key, c) {
     } else {
       ctx.strokeStyle=key==='luke'?'#b6a482':'#c3c5c8';ctx.lineWidth=5;
       ctx.beginPath();ctx.moveTo(88,27);ctx.lineTo(147,120);ctx.lineTo(160,28);ctx.stroke();
-      if(key==='leia')for(const x of [88,120,156]){ctx.beginPath();ctx.moveTo(x,208);ctx.lineTo(x-12,289);ctx.stroke();}
+      if(key==='leia'||key==='obiwan'||key==='emperor'||key==='yoda')for(const x of [88,120,156]){ctx.beginPath();ctx.moveTo(x,208);ctx.lineTo(x-12,289);ctx.stroke();}
     }
     if(key!=='chewbacca') {rect(ctx,77,181,102,21,key==='leia'?'#c0c4cc':'#655044');rect(ctx,116,181,24,23,'#c2c5c5',2);}
   });
@@ -128,12 +144,20 @@ function limb(key, c, part, side) {
     if(part==='shin')rect(ctx,28,134,78,113,c.boots,12);
     if(key==='han'&&part==='thigh'){ctx.fillStyle='#b64242';ctx.fillRect(41,26,6,193);}
     if(key==='vader') {ctx.strokeStyle='#566174';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(44,35);ctx.lineTo(44,part==='shin'?220:180);ctx.stroke();}
+    if(key==='stormtrooper') {
+      rect(ctx,35,part==='shin'?150:80,58,12,'#1d2832',2);
+      if(part==='shin'||part==='thigh')rect(ctx,32,17,64,88,'#f5f6ef',12);
+      if(part==='forearm')rect(ctx,30,21,68,115,'#f1f5ed',12);
+    }
+    if(key==='boba')rect(ctx,27,part==='thigh'?143:48,74,59,part==='forearm'?'#973e37':'#c1a251',9);
+    if(key==='r2d2'){rect(ctx,35,34,58,185,'#d6dedb',8);rect(ctx,46,56,35,114,'#386e9c',2);}
+    if(key==='c3po'){ellipse(ctx,64,127,33,24,'#947033');ctx.strokeStyle='#f1d893';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(47,42);ctx.lineTo(47,196);ctx.stroke();}
     ellipse(ctx,64,29,7,7,'#b4a47d');
   });
 }
 
 export function makeCharacterTextures(key, costume) {
-  const textures = { head: head(key, costume), torso: torso(key, costume) };
+  const textures = { head: makeStarWarsPortrait(key, costume), torso: torso(key, costume) };
   for (const part of ['upperArm', 'forearm', 'thigh', 'shin']) {
     for (const [side, index] of [['L', 0], ['R', 1]]) {
       textures[part + side] = limb(key, costume, part, index);

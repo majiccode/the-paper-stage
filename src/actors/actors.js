@@ -489,6 +489,7 @@ export class CutoutActor extends Actor {
     super({ ...options, kind: 'cutout' });
     this.texture = options.texture;
     this.stickTexture = options.stickTexture;
+    this.stickOnly = options.stickOnly ?? false;
     this.width = options.width ?? 2.0;
     this.height = options.height ?? (this.width * options.texture.height) / options.texture.width;
     this.sep = this.width * 0.31;
@@ -510,6 +511,7 @@ export class CutoutActor extends Actor {
       { name: 'rightWing', jigOffsetX: 0.5, liftScale: 1, pullScale: 0.56, pullKey: 'right', slack: 0.02, segments: 10 }
     ];
     buildStrings(this, this.stringDefs, (str) => this.getAttachPoint(str));
+    if (this.stickOnly) this.strings = [];
   }
 
   basis() {
@@ -721,7 +723,7 @@ export class CutoutActor extends Actor {
     const floorY = 0.025;
     if (bottomY > floorY + 0.08) {
       const topY = Math.max(floorY + 0.06, bottomY - 0.03);
-      const sw = 0.075;
+      const sw = this.stickOnly ? 0.11 : 0.075;
       const sx = bottomX - 0.12 * f;
       const stickZ = z - 0.035;
       items.push({

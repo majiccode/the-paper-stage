@@ -1,143 +1,203 @@
 {
-  "title": "Star Wars — Out of the Darkness",
+  "title": "Star Wars — A Spark of Rebellion",
   "loop": false,
-  "curtain": { "openDuration": 1.4, "closeDuration": 1.2 },
+  "music": { "src": "assets/starwars.mp3", "volume": 0.6, "loop": false },
+  "curtain": { "openDuration": 0.7, "closeDuration": 0.55 },
   "scenes": [
     {
-      "name": "Death Star — Vader in the Shadows",
-      "scenery": "deathstar",
-      "camera": "front",
-      "duration": 42,
-      "music": { "theme": "imperial", "tempo": 92, "volume": 0.3 },
+      "name": "I · Twin Suns, One Dangerous Message", "scenery": "tatooine", "camera": "front", "duration": 23,
+      "lighting": { "mode": "full", "color": "#ffe1b0", "ambient": 0.85 },
       "dialogue": [
-        { "at": 4, "duration": 3.5, "actor": "Darth Vader", "text": "The station is silent. Yet I sense someone approaching." },
-        { "at": 8, "duration": 2.5, "actor": "Darth Vader", "text": "Seal the corridor. I will find them myself." },
-        { "at": 15.5, "duration": 3.5, "actor": "Han Solo", "text": "A quiet entrance. That's a first for us." },
-        { "at": 17, "duration": 3, "actor": "Princess Leia", "text": "We have the plans. Now we need a way out." },
-        { "at": 19, "duration": 2.8, "actor": "Chewbacca", "text": "Rrraaawrr! [That door is opening!]" },
-        { "at": 21.5, "duration": 3, "actor": "Darth Vader", "text": "Your escape ends here, young Skywalker." },
-        { "at": 23, "duration": 3, "actor": "Luke", "text": "Then you'll have to get past me." },
-        { "at": 27, "duration": 3, "actor": "Han Solo", "text": "I'll cover the corridor. Try not to cut the floor in half." },
-        { "at": 30.5, "duration": 3, "actor": "Princess Leia", "text": "Luke! Keep him away from the controls!" },
-        { "at": 35, "duration": 3, "actor": "Luke", "text": "Everyone, go! The way is clear." },
-        { "at": 37, "duration": 2.5, "actor": "Chewbacca", "text": "Rrroarr! [Together, this time.]" }
-      ],
-      "soundCues": [
-        { "at": 2.5, "effect": "vaderBreath", "duration": 1.2, "volume": 0.6 },
-        { "at": 4.5, "effect": "saberIgnite", "duration": 0.8, "volume": 0.5 },
-        { "at": 7, "effect": "vaderBreath", "duration": 1.1, "volume": 0.5 },
-        { "at": 12, "effect": "door", "duration": 1.5, "volume": 0.5 },
-        { "at": 18, "effect": "door", "duration": 1, "volume": 0.6 },
-        { "at": 19, "effect": "chewbacca", "duration": 0.8, "volume": 0.5 },
-        { "at": 22.5, "effect": "saberIgnite", "duration": 0.7, "volume": 0.5 },
-        { "at": 23, "effect": "saberHum", "duration": 11, "volume": 0.25 },
-        { "at": 24, "effect": "saberSwing", "duration": 0.5, "volume": 0.4 },
-        { "at": 27, "effect": "blaster", "duration": 0.3, "volume": 0.5 },
-        { "at": 29, "effect": "saberSwing", "duration": 0.5, "volume": 0.4 },
-        { "at": 32, "effect": "blaster", "duration": 0.3, "volume": 0.5 },
-        { "at": 37, "effect": "chewbacca", "duration": 0.8, "volume": 0.5 }
-      ],
-      "lighting": { "mode": "blackout" },
-      "lightingCues": [
-        { "at": 2, "duration": 1.6, "mode": "spots", "spots": [
-          { "id": "vader", "actor": "Darth Vader", "color": "#a6c7ff", "radius": 1.7, "shadow": 0.85, "position": { "x": -1.5, "y": 4, "z": 8 } }
-        ] },
-        { "at": 10.5, "duration": 2, "mode": "blackout" },
-        { "at": 15, "duration": 2.5, "mode": "full", "ambient": 0.8, "color": "#c8ddff" },
-        { "at": 21, "duration": 1.2, "mode": "spots", "ambient": 0.12, "spots": [
-          { "id": "luke", "actor": "Luke", "color": "#77baff", "radius": 1.6, "position": { "x": -2, "y": 4, "z": 8 } },
-          { "id": "vader", "actor": "Darth Vader", "color": "#ff667a", "radius": 1.6, "position": { "x": 2, "y": 4, "z": 8 } },
-          { "id": "rebels", "actor": "Princess Leia", "color": "#ffe4a8", "intensity": 0.5, "radius": 2.3 }
-        ] },
-        { "at": 35, "duration": 1.5, "mode": "full", "color": "#fff1d9" },
-        { "at": 39, "duration": 2, "mode": "blackout" }
+        { "at": 0.8, "duration": 3.5, "actor": "Obi-Wan", "text": "That droid carries the route to an Imperial reactor. Leia is their prisoner." },
+        { "at": 4.5, "duration": 3, "actor": "Han Solo", "text": "A rescue, a stolen ship, and impossible odds. My usual fare." },
+        { "at": 8, "duration": 2.5, "actor": "Boba Fett", "text": "The droid belongs to the Empire. So do you." },
+        { "at": 18, "duration": 3, "actor": "Luke", "text": "Get R2 to the Falcon! I'll cover the retreat!" }
       ],
       "props": [
-        { "name": "Luke's saber", "type": "lightsaberBlue", "carriedBy": "Luke" },
-        { "name": "Vader's saber", "type": "lightsaberRed", "carriedBy": "Darth Vader", "hand": "left" },
-        { "name": "Han's blaster", "type": "blaster", "carriedBy": "Han Solo" },
-        { "name": "Chewie's bowcaster", "type": "bowcaster", "carriedBy": "Chewbacca" },
-        { "name": "Death Star plans", "type": "deathstarPlans", "carriedBy": "Princess Leia" }
+        { "name": "Luke saber", "type": "lightsaberBlue", "carriedBy": "Luke" },
+        { "name": "Kenobi saber", "type": "lightsaberBlue", "carriedBy": "Obi-Wan" },
+        { "name": "Han pistol", "type": "blaster", "carriedBy": "Han Solo" },
+        { "name": "Fett rifle", "type": "blaster", "carriedBy": "Boba Fett" },
+        { "name": "Patrol rifle", "type": "blaster", "carriedBy": "Sandtrooper" }
       ],
       "actors": [
-        { "name": "Darth Vader", "character": "vader", "x": 0, "z": 3.2, "facing": "left", "actions": [
-          { "at": 4, "duration": 2.5, "action": "talk" },
-          { "at": 7, "duration": 1.5, "action": "point", "direction": "left", "arm": "left" },
-          { "at": 9, "duration": 3, "action": "exitRight" },
-          { "at": 18, "duration": 3, "action": "enterRight", "x": 0.9 },
-          { "at": 21.5, "duration": 1.5, "action": "talk" },
-          { "at": 23, "duration": 11.5, "action": "duel", "to": "Luke", "tempo": 1.3 },
-          { "at": 35, "duration": 2, "action": "bow" },
-          { "at": 37.5, "duration": 3, "action": "exitRight" }
+        { "name": "Luke", "character": "luke", "x": -1.3, "z": 3.1, "actions": [
+          { "at": 0, "duration": 2, "action": "lookAt", "to": "Obi-Wan" },
+          { "at": 8, "duration": 1.2, "action": "jump", "height": 0.85 },
+          { "at": 9.5, "duration": 2, "action": "charge", "x": 1.5 },
+          { "at": 11.5, "duration": 5, "action": "duel", "to": "Sandtrooper", "tempo": 2.7, "acrobatic": true },
+          { "at": 17, "duration": 1, "action": "crouchDown" },
+          { "at": 18, "duration": 1, "action": "standUp" },
+          { "at": 20, "duration": 2.5, "action": "exitLeft", "speed": "run" }
         ] },
-        { "name": "Luke", "character": "luke", "x": -0.9, "z": 3.2, "startHidden": true, "actions": [
-          { "at": 12.5, "duration": 2.5, "action": "enterLeft" },
-          { "at": 16, "duration": 1.5, "action": "wave", "arm": "left" },
-          { "at": 19, "duration": 2, "action": "lookAt", "to": "Darth Vader" },
-          { "at": 23, "duration": 11.5, "action": "duel", "to": "Darth Vader", "tempo": 1.3 },
-          { "at": 35, "duration": 2, "action": "cheer" },
-          { "at": 38, "duration": 2, "action": "bow" }
+        { "name": "Obi-Wan", "character": "obiwan", "x": -3.1, "z": 3, "actions": [
+          { "at": 1, "duration": 3, "action": "talk" }, { "at": 9, "duration": 1, "action": "point", "to": "Boba Fett" },
+          { "at": 10, "duration": 1, "action": "jump", "height": 0.45 }, { "at": 12, "duration": 3, "action": "wave" },
+          { "at": 18, "duration": 3, "action": "exitLeft", "speed": "run" }
         ] },
-        { "name": "Han Solo", "character": "han", "x": -4.3, "z": 3.1, "startHidden": true, "actions": [
-          { "at": 12, "duration": 2.8, "action": "enterLeft" },
-          { "at": 16, "duration": 2, "action": "talk" },
-          { "at": 21, "duration": 2, "action": "point", "to": "Darth Vader" },
-          { "at": 25, "duration": 2, "action": "crouchDown" },
-          { "at": 34, "duration": 1.5, "action": "standUp" },
-          { "at": 37, "duration": 2.5, "action": "wave", "arm": "left" }
+        { "name": "Han Solo", "character": "han", "x": -4.8, "z": 3.2, "actions": [
+          { "at": 4.5, "duration": 2, "action": "talk" }, { "at": 9, "duration": 7, "action": "shoot", "to": "Boba Fett", "interval": 0.4 },
+          { "at": 17, "duration": 3, "action": "exitLeft", "speed": "run" }
         ] },
-        { "name": "Chewbacca", "character": "chewbacca", "x": -2.6, "z": 3, "startHidden": true, "actions": [
-          { "at": 12.5, "duration": 2.5, "action": "enterLeft" },
-          { "at": 16, "duration": 2, "action": "talk" },
-          { "at": 23, "duration": 2, "action": "point", "to": "Darth Vader" },
-          { "at": 28, "duration": 2, "action": "cheer" },
-          { "at": 36, "duration": 3, "action": "cheer" }
+        { "name": "R2-D2", "character": "r2d2", "x": -2.5, "z": 2.4, "actions": [ { "at": 3, "duration": 2, "action": "nod" }, { "at": 15, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "C-3PO", "character": "c3po", "x": -4, "z": 2.3, "actions": [ { "at": 7, "duration": 2, "action": "shrug" }, { "at": 14, "duration": 4, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Boba Fett", "character": "boba", "x": 4.3, "z": 3.1, "startHidden": true, "actions": [
+          { "at": 5, "duration": 2, "action": "enterRight", "speed": "run" }, { "at": 8, "duration": 9, "action": "shoot", "to": "Han Solo", "interval": 0.65 },
+          { "at": 17, "duration": 1.1, "action": "jump", "height": 0.65 }, { "at": 19, "duration": 2, "action": "exitRight", "speed": "run" }
         ] },
-        { "name": "Princess Leia", "character": "leia", "x": 3.4, "z": 3.1, "startHidden": true, "facing": "left", "actions": [
-          { "at": 12.5, "duration": 2.5, "action": "enterRight" },
-          { "at": 16, "duration": 2, "action": "talk" },
-          { "at": 21, "duration": 2, "action": "lookAt", "to": "Luke" },
-          { "at": 26, "duration": 2, "action": "point", "to": "Darth Vader" },
-          { "at": 35, "duration": 2, "action": "clap" },
-          { "at": 38, "duration": 2, "action": "curtsy" }
+        { "name": "Falcon Departure", "character": "falcon", "x": -9, "y": 4.1, "z": 0.6, "startHidden": true, "actions": [ { "at": 18, "duration": 4.8, "action": "flyTo", "x": 9, "y": 4.7 } ] },
+        { "name": "Tatooine Globe", "character": "tatooinePlanet", "x": 5.8, "y": 4.7, "z": -1.1, "width": 1.25, "actions": [ { "at": 0, "duration": 23, "action": "flyTo", "x": 4.9, "y": 4.8, "angle": 0 } ] },
+        { "name": "Sandtrooper", "character": "stormtrooper", "x": 3.1, "z": 3.1, "startHidden": true, "actions": [
+          { "at": 6, "duration": 2, "action": "enterRight", "speed": "run" }, { "at": 9, "duration": 7, "action": "shoot", "to": "Luke", "interval": 0.55 },
+          { "at": 16, "duration": 1, "action": "collapse" }
         ] }
       ]
     },
     {
-      "name": "Endor — Five Stars, Five Spotlights",
-      "scenery": "endor",
-      "camera": "front",
-      "duration": 14,
-      "music": { "theme": "rebel", "tempo": 116, "volume": 0.35 },
+      "name": "II · Detention Block: No Quiet Rescue", "scenery": "deathstar", "camera": "front", "duration": 26,
+      "lighting": { "mode": "spots", "ambient": 0.32, "color": "#c6d9f2", "spots": [ { "actor": "Princess Leia", "radius": 2, "color": "#d8eaff" } ] },
+      "lightingCues": [ { "at": 7, "duration": 0.5, "mode": "full", "color": "#dae9ff", "ambient": 0.75 } ],
       "dialogue": [
-        { "at": 3, "duration": 3, "actor": "Luke", "text": "A whole galaxy... and we made it home." },
-        { "at": 4, "duration": 3, "actor": "Han Solo", "text": "Next time, let's take the easy route." },
-        { "at": 5, "duration": 3, "actor": "Princess Leia", "text": "Thank you, everyone. This victory is ours." },
-        { "at": 6, "duration": 3, "actor": "Chewbacca", "text": "Wrrraaa! [Now that's a celebration!]" },
-        { "at": 8, "duration": 2.8, "actor": "Darth Vader", "text": "Even a dark lord can take a curtain call." }
+        { "at": 1, "duration": 3, "actor": "Princess Leia", "text": "You came for me? Good. Now help me steal their reactor codes." },
+        { "at": 5, "duration": 2.5, "actor": "Han Solo", "text": "I was hoping for a thank-you. Chewie, the door!" },
+        { "at": 13, "duration": 2.8, "actor": "C-3PO", "text": "R2 says the alarm is now... considerably louder." },
+        { "at": 21, "duration": 3, "actor": "Princess Leia", "text": "Hangar seven! We leave together—or not at all." }
       ],
-      "soundCues": [
-        { "at": 6, "effect": "chewbacca", "duration": 1, "volume": 0.5 },
-        { "at": 9, "effect": "applause", "duration": 2.5, "volume": 0.4 }
-      ],
-      "lighting": { "mode": "blackout" },
-      "lightingCues": [
-        { "at": 1, "duration": 2, "mode": "spots", "spots": [
-          { "actor": "Luke", "color": "#83cfff", "radius": 1.4 },
-          { "actor": "Han Solo", "color": "#ffd28c", "radius": 1.4 },
-          { "actor": "Princess Leia", "color": "#ffc0dc", "radius": 1.4 },
-          { "actor": "Chewbacca", "color": "#99efb9", "radius": 1.4 },
-          { "actor": "Darth Vader", "color": "#c6abff", "radius": 1.4 }
-        ] },
-        { "at": 6, "duration": 2, "mode": "full", "color": "#fff2dc" },
-        { "at": 11, "duration": 2.5, "mode": "blackout" }
+      "props": [
+        { "name": "Han pistol", "type": "blaster", "carriedBy": "Han Solo" }, { "name": "Chewie bowcaster", "type": "bowcaster", "carriedBy": "Chewbacca" },
+        { "name": "Leia pistol", "type": "blaster", "carriedBy": "Princess Leia" }, { "name": "Luke saber", "type": "lightsaberBlue", "carriedBy": "Luke" },
+        { "name": "Guard A rifle", "type": "blaster", "carriedBy": "Guard Alpha" }, { "name": "Guard B rifle", "type": "blaster", "carriedBy": "Guard Beta" }
       ],
       "actors": [
-        { "name": "Luke", "character": "luke", "x": -4.4, "z": 3.2, "actions": [{ "at": 3, "duration": 3, "action": "wave" }, { "at": 8, "duration": 2.5, "action": "bow" }] },
-        { "name": "Han Solo", "character": "han", "x": -2.2, "z": 3.1, "actions": [{ "at": 3, "duration": 3, "action": "shrug" }, { "at": 8, "duration": 2.5, "action": "bow" }] },
-        { "name": "Princess Leia", "character": "leia", "x": 0, "z": 3.2, "actions": [{ "at": 3, "duration": 3, "action": "wave" }, { "at": 8, "duration": 2.5, "action": "curtsy" }] },
-        { "name": "Chewbacca", "character": "chewbacca", "x": 2.2, "z": 3.1, "actions": [{ "at": 3, "duration": 3, "action": "cheer" }, { "at": 8, "duration": 2.5, "action": "bow" }] },
-        { "name": "Darth Vader", "character": "vader", "x": 4.4, "z": 3.2, "facing": "left", "actions": [{ "at": 3, "duration": 3, "action": "wave", "arm": "left" }, { "at": 8, "duration": 2.5, "action": "bow" }] }
+        { "name": "Princess Leia", "character": "leia", "x": 1.4, "z": 3, "actions": [ { "at": 1, "duration": 3, "action": "talk" }, { "at": 7, "duration": 1.5, "action": "runTo", "x": -1.5 }, { "at": 9, "duration": 10, "action": "shoot", "to": "Guard Beta", "interval": 0.45, "crouch": true }, { "at": 22, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Han Solo", "character": "han", "x": -3.6, "z": 3.2, "startHidden": true, "actions": [ { "at": 0, "duration": 2, "action": "enterLeft", "speed": "run" }, { "at": 5, "duration": 2, "action": "talk" }, { "at": 7.5, "duration": 11, "action": "shoot", "to": "Guard Alpha", "interval": 0.38 }, { "at": 21, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Chewbacca", "character": "chewbacca", "x": -5.2, "z": 3.1, "startHidden": true, "actions": [ { "at": 1, "duration": 2, "action": "enterLeft", "speed": "run" }, { "at": 6, "duration": 1, "action": "cheer" }, { "at": 8, "duration": 12, "action": "shoot", "to": "Guard Beta", "interval": 0.6 }, { "at": 22, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Luke", "character": "luke", "x": -0.4, "z": 3.2, "startHidden": true, "actions": [ { "at": 0.5, "duration": 2, "action": "enterLeft", "speed": "run" }, { "at": 8, "duration": 1, "action": "jump", "height": 0.8 }, { "at": 10, "duration": 2, "action": "charge", "x": 1.7 }, { "at": 12, "duration": 7, "action": "duel", "to": "Guard Alpha", "tempo": 2.9, "acrobatic": true }, { "at": 23, "duration": 2.5, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "R2-D2", "character": "r2d2", "x": 0, "z": 1.3, "actions": [ { "at": 2, "duration": 4, "action": "walkTo", "x": 2.2 }, { "at": 7, "duration": 3, "action": "talk" }, { "at": 19, "duration": 4, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "C-3PO", "character": "c3po", "x": -2, "z": 1.6, "actions": [ { "at": 13, "duration": 3, "action": "talk" }, { "at": 18, "duration": 4, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Guard Alpha", "character": "stormtrooper", "x": 3.2, "z": 3.2, "startHidden": true, "actions": [ { "at": 6, "duration": 1.5, "action": "enterRight", "speed": "run" }, { "at": 8, "duration": 9, "action": "shoot", "to": "Luke", "interval": 0.5 }, { "at": 17, "duration": 1, "action": "collapse" } ] },
+        { "name": "Guard Beta", "character": "stormtrooper", "x": 5.2, "z": 3.1, "startHidden": true, "actions": [ { "at": 7, "duration": 1.5, "action": "enterRight", "speed": "run" }, { "at": 9, "duration": 11, "action": "shoot", "to": "Princess Leia", "interval": 0.65, "crouch": true }, { "at": 20, "duration": 1, "action": "collapse" } ] }
+      ]
+    },
+    {
+      "name": "III · Hangar Seven: Crossfire", "scenery": "hangar", "camera": "front", "duration": 27,
+      "lighting": { "mode": "full", "color": "#b8d3ef", "ambient": 0.7 },
+      "dialogue": [
+        { "at": 1, "duration": 3, "actor": "Han Solo", "text": "They've locked the Falcon down. That bounty hunter has terrible timing." },
+        { "at": 6, "duration": 2.5, "actor": "Boba Fett", "text": "No ship. No escape. No bargaining." },
+        { "at": 14, "duration": 3, "actor": "Obi-Wan", "text": "A Jedi makes a path where the enemy sees a wall." },
+        { "at": 22, "duration": 3, "actor": "Princess Leia", "text": "R2, reroute the shields! Luke, take the reactor passage!" }
+      ],
+      "props": [
+        { "name": "Han pistol", "type": "blaster", "carriedBy": "Han Solo" }, { "name": "Leia pistol", "type": "blaster", "carriedBy": "Princess Leia" }, { "name": "Chewie bowcaster", "type": "bowcaster", "carriedBy": "Chewbacca" },
+        { "name": "Luke saber", "type": "lightsaberBlue", "carriedBy": "Luke" }, { "name": "Kenobi saber", "type": "lightsaberBlue", "carriedBy": "Obi-Wan" },
+        { "name": "Fett rifle", "type": "blaster", "carriedBy": "Boba Fett" }, { "name": "Hangar rifle A", "type": "blaster", "carriedBy": "Trooper One" }, { "name": "Hangar rifle B", "type": "blaster", "carriedBy": "Trooper Two" }
+      ],
+      "actors": [
+        { "name": "Han Solo", "character": "han", "x": -4.7, "z": 3.3, "actions": [ { "at": 1, "duration": 2, "action": "talk" }, { "at": 4, "duration": 7, "action": "shoot", "to": "Boba Fett", "interval": 0.3 }, { "at": 11, "duration": 1.5, "action": "runTo", "x": -2.8 }, { "at": 13, "duration": 9, "action": "shoot", "to": "Trooper Two", "interval": 0.4, "crouch": true }, { "at": 24, "duration": 2, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Princess Leia", "character": "leia", "x": -3, "z": 2.8, "actions": [ { "at": 3, "duration": 8, "action": "shoot", "to": "Trooper One", "interval": 0.5 }, { "at": 12, "duration": 1, "action": "jump", "height": 0.4 }, { "at": 14, "duration": 7, "action": "shoot", "to": "Boba Fett", "interval": 0.4 }, { "at": 24, "duration": 2.5, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Chewbacca", "character": "chewbacca", "x": -5.7, "z": 2.7, "actions": [ { "at": 4, "duration": 9, "action": "shoot", "to": "Trooper Two", "interval": 0.7 }, { "at": 14, "duration": 2, "action": "runTo", "x": -4.4 }, { "at": 16, "duration": 7, "action": "shoot", "to": "Boba Fett", "interval": 0.5 } ] },
+        { "name": "Luke", "character": "luke", "x": -1, "z": 3.2, "actions": [ { "at": 4, "duration": 2, "action": "charge", "x": 1 }, { "at": 6, "duration": 1.2, "action": "jump", "height": 1 }, { "at": 7.5, "duration": 8, "action": "duel", "to": "Trooper One", "tempo": 3, "acrobatic": true }, { "at": 17, "duration": 2, "action": "runTo", "x": -0.5 }, { "at": 23, "duration": 3, "action": "exitRight", "speed": "run" } ] },
+        { "name": "Obi-Wan", "character": "obiwan", "x": -2.2, "z": 3.1, "actions": [ { "at": 5, "duration": 2, "action": "charge", "x": 0 }, { "at": 8, "duration": 8, "action": "duel", "to": "Trooper One", "tempo": 2.6 }, { "at": 18, "duration": 1, "action": "point", "to": "Boba Fett" }, { "at": 23, "duration": 3, "action": "exitRight", "speed": "run" } ] },
+        { "name": "R2-D2", "character": "r2d2", "x": -0.5, "z": 1.2, "actions": [ { "at": 5, "duration": 4, "action": "walkTo", "x": 3 }, { "at": 12, "duration": 6, "action": "talk" }, { "at": 22, "duration": 3, "action": "exitRight", "speed": "run" } ] },
+        { "name": "Boba Fett", "character": "boba", "x": 4.2, "z": 3.1, "actions": [ { "at": 2, "duration": 8, "action": "shoot", "to": "Han Solo", "interval": 0.55 }, { "at": 11, "duration": 1.2, "action": "jump", "height": 0.9 }, { "at": 13, "duration": 7, "action": "shoot", "to": "Princess Leia", "interval": 0.45 }, { "at": 21, "duration": 2.5, "action": "exitRight", "speed": "run" } ] },
+        { "name": "Trooper One", "character": "stormtrooper", "x": 2.8, "z": 3.2, "actions": [ { "at": 3, "duration": 10, "action": "shoot", "to": "Luke", "interval": 0.4 }, { "at": 13, "duration": 1, "action": "collapse" } ] },
+        { "name": "Trooper Two", "character": "stormtrooper", "x": 5.7, "z": 2.8, "actions": [ { "at": 4, "duration": 15, "action": "shoot", "to": "Chewbacca", "interval": 0.55, "crouch": true }, { "at": 19, "duration": 1, "action": "collapse" } ] },
+        { "name": "Falcon Flyby", "character": "falcon", "x": -9, "y": 4.5, "z": 0.5, "startHidden": true, "actions": [ { "at": 19, "duration": 5, "action": "flyTo", "x": 9, "y": 4.3 } ] },
+        { "name": "TIE Pursuit One", "character": "tieFighter", "x": -9, "y": 4.8, "z": 0.1, "startHidden": true, "actions": [ { "at": 20, "duration": 5, "action": "flyTo", "x": 9, "y": 4.7 } ] },
+        { "name": "TIE Pursuit Two", "character": "tieFighter", "x": -9, "y": 3.9, "z": 0.1, "width": 1.1, "startHidden": true, "actions": [ { "at": 21, "duration": 5, "action": "flyTo", "x": 9, "y": 4.1 } ] }
+      ]
+    },
+    {
+      "name": "IV · The Reactor Gambit", "scenery": "reactor", "camera": "front", "duration": 24,
+      "lighting": { "mode": "full", "color": "#b7efdc", "ambient": 0.65 },
+      "lightingCues": [ { "at": 18, "duration": 0.2, "mode": "flash", "color": "#ffdf8c", "intensity": 0.85 }, { "at": 20, "duration": 1, "mode": "full", "color": "#ffae82", "ambient": 0.7 } ],
+      "dialogue": [
+        { "at": 1, "duration": 3, "actor": "Yoda", "text": "Break the machine, not your courage. Trust your friends, you must." },
+        { "at": 5, "duration": 2.5, "actor": "Princess Leia", "text": "R2 has the codes. Thirty seconds until their shields fail!" },
+        { "at": 12, "duration": 3, "actor": "Obi-Wan", "text": "Vader is waiting above. Luke—this choice must be yours." },
+        { "at": 19, "duration": 3, "actor": "Luke", "text": "Then I'll keep him busy. Get everyone to the ship!" }
+      ],
+      "props": [
+        { "name": "Luke saber", "type": "lightsaberBlue", "carriedBy": "Luke" }, { "name": "Yoda saber", "type": "lightsaberGreen", "carriedBy": "Yoda" }, { "name": "Kenobi saber", "type": "lightsaberBlue", "carriedBy": "Obi-Wan" },
+        { "name": "Leia pistol", "type": "blaster", "carriedBy": "Princess Leia" }, { "name": "Reactor rifle", "type": "blaster", "carriedBy": "Reactor Guard" }
+      ],
+      "actors": [
+        { "name": "Luke", "character": "luke", "x": -1.2, "z": 3.2, "actions": [ { "at": 3, "duration": 1, "action": "nod" }, { "at": 7, "duration": 1.2, "action": "jump", "height": 1 }, { "at": 9, "duration": 2, "action": "charge", "x": 1.4 }, { "at": 11, "duration": 5, "action": "duel", "to": "Reactor Guard", "tempo": 3, "acrobatic": true }, { "at": 19, "duration": 2, "action": "talk" }, { "at": 21, "duration": 2.5, "action": "exitRight", "speed": "run" } ] },
+        { "name": "Yoda", "character": "yoda", "x": -4.7, "z": 2.7, "actions": [ { "at": 1, "duration": 3, "action": "talk" }, { "at": 7, "duration": 1.2, "action": "jump", "height": 1.1 }, { "at": 9, "duration": 2, "action": "charge", "x": -1.5 }, { "at": 12, "duration": 4, "action": "wave" }, { "at": 20, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Obi-Wan", "character": "obiwan", "x": -3, "z": 3, "actions": [ { "at": 7, "duration": 3, "action": "point", "to": "Reactor Guard" }, { "at": 12, "duration": 3, "action": "talk" }, { "at": 19, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Princess Leia", "character": "leia", "x": -5.4, "z": 3.2, "actions": [ { "at": 5, "duration": 3, "action": "talk" }, { "at": 8, "duration": 10, "action": "shoot", "to": "Reactor Guard", "interval": 0.45 }, { "at": 20, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "R2-D2", "character": "r2d2", "x": 0, "z": 1.6, "actions": [ { "at": 1, "duration": 3, "action": "walkTo", "x": 3.3 }, { "at": 5, "duration": 11, "action": "talk" }, { "at": 17, "duration": 1, "action": "cheer" }, { "at": 19, "duration": 4, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Reactor Guard", "character": "stormtrooper", "x": 3.1, "z": 3.2, "actions": [ { "at": 6, "duration": 10, "action": "shoot", "to": "Luke", "interval": 0.55 }, { "at": 16, "duration": 1, "action": "collapse" } ] },
+        { "name": "Rebel X-wing", "character": "xwing", "x": -9, "y": 4.6, "z": 0.5, "startHidden": true, "actions": [ { "at": 17, "duration": 6, "action": "flyTo", "x": 9, "y": 4.9 } ] }
+      ]
+    },
+    {
+      "name": "V · A Son, a Father, a Final Choice", "scenery": "throne", "camera": "front", "duration": 42,
+      "lighting": { "mode": "spots", "ambient": 0.3, "spots": [ { "actor": "Luke", "radius": 2.6, "color": "#8acbff" }, { "actor": "Darth Vader", "radius": 2.6, "color": "#ff8a92" }, { "actor": "The Emperor", "radius": 1.6, "intensity": 0.45, "color": "#c0a5ff" } ] },
+      "lightingCues": [ { "at": 32, "duration": 1, "mode": "full", "color": "#c5e6ff", "ambient": 0.8 }, { "at": 39, "duration": 1, "mode": "blackout" } ],
+      "dialogue": [
+        { "at": 0.6, "duration": 3, "actor": "The Emperor", "text": "Your friends will fall. Your anger will make you mine." },
+        { "at": 4, "duration": 2.5, "actor": "Luke", "text": "You don't get to choose who I become." },
+        { "at": 19, "duration": 2.5, "actor": "Darth Vader", "text": "You are strong. But you are not ready." },
+        { "at": 29, "duration": 3, "actor": "Luke", "text": "I won't strike you down. There is still good in you." },
+        { "at": 34, "duration": 3, "actor": "Princess Leia", "text": "The shields are down! Luke, we're coming for you!" },
+        { "at": 37, "duration": 3, "actor": "Darth Vader", "text": "Go, my son. This door will stay open." }
+      ],
+      "props": [
+        { "name": "Luke saber", "type": "lightsaberBlue", "carriedBy": "Luke" }, { "name": "Vader saber", "type": "lightsaberRed", "carriedBy": "Darth Vader", "hand": "left" },
+        { "name": "Han pistol", "type": "blaster", "carriedBy": "Han Solo" }, { "name": "Leia pistol", "type": "blaster", "carriedBy": "Princess Leia" }, { "name": "Chewie bowcaster", "type": "bowcaster", "carriedBy": "Chewbacca" },
+        { "name": "Royal rifle", "type": "blaster", "carriedBy": "Royal Trooper" }
+      ],
+      "actors": [
+        { "name": "Luke", "character": "luke", "x": -2.5, "z": 3.2, "actions": [
+          { "at": 0, "duration": 2, "action": "enterLeft", "speed": "run" }, { "at": 4, "duration": 2, "action": "talk" },
+          { "at": 6, "duration": 1.3, "action": "charge", "x": -0.9 }, { "at": 7.3, "duration": 5.5, "action": "duel", "to": "Darth Vader", "tempo": 3.2, "acrobatic": true },
+          { "at": 13, "duration": 1, "action": "jump", "height": 1 }, { "at": 14.1, "duration": 1.1, "action": "runTo", "x": -2.7 },
+          { "at": 15.3, "duration": 1.2, "action": "charge", "x": -0.9 }, { "at": 16.5, "duration": 6, "action": "duel", "to": "Darth Vader", "tempo": 3.4, "acrobatic": true },
+          { "at": 22.6, "duration": 0.7, "action": "crouchDown" }, { "at": 23.4, "duration": 0.7, "action": "standUp" },
+          { "at": 24.1, "duration": 4.5, "action": "duel", "to": "Darth Vader", "tempo": 3.6, "acrobatic": true },
+          { "at": 29, "duration": 3, "action": "talk" }, { "at": 33, "duration": 2, "action": "lookAt", "to": "Princess Leia" }, { "at": 38, "duration": 3, "action": "exitLeft", "speed": "run" }
+        ] },
+        { "name": "Darth Vader", "character": "vader", "x": 0.9, "z": 3.2, "facing": "left", "actions": [
+          { "at": 1, "duration": 2, "action": "point", "to": "Luke" }, { "at": 6, "duration": 1.3, "action": "charge", "x": 0.9 },
+          { "at": 7.3, "duration": 5.5, "action": "duel", "to": "Luke", "tempo": 3.2, "phase": 0.35 },
+          { "at": 13, "duration": 1.2, "action": "runTo", "x": 2.5 }, { "at": 14.3, "duration": 1, "action": "jump", "height": 0.45 },
+          { "at": 15.3, "duration": 1.2, "action": "charge", "x": 0.9 }, { "at": 16.5, "duration": 6, "action": "duel", "to": "Luke", "tempo": 3.4, "phase": 0.35 },
+          { "at": 22.6, "duration": 1.4, "action": "charge", "x": 0.7 }, { "at": 24.1, "duration": 4.5, "action": "duel", "to": "Luke", "tempo": 3.6, "phase": 0.35 },
+          { "at": 29, "duration": 2, "action": "crouchDown" }, { "at": 32, "duration": 1.4, "action": "standUp" },
+          { "at": 34, "duration": 1.5, "action": "runTo", "x": 3 }, { "at": 36, "duration": 3, "action": "point", "to": "The Emperor" }
+        ] },
+        { "name": "The Emperor", "character": "emperor", "x": 0, "z": 0.5, "actions": [ { "at": 1, "duration": 3, "action": "talk" }, { "at": 20, "duration": 2, "action": "cheer" }, { "at": 32, "duration": 3, "action": "shrug" }, { "at": 36, "duration": 2, "action": "collapse" } ] },
+        { "name": "Han Solo", "character": "han", "x": -4.8, "z": 3.1, "startHidden": true, "actions": [ { "at": 30, "duration": 2, "action": "enterLeft", "speed": "run" }, { "at": 32, "duration": 5, "action": "shoot", "to": "Royal Trooper", "interval": 0.35 }, { "at": 38, "duration": 2.5, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Princess Leia", "character": "leia", "x": -3.1, "z": 3, "startHidden": true, "actions": [ { "at": 31, "duration": 2, "action": "enterLeft", "speed": "run" }, { "at": 33, "duration": 4, "action": "shoot", "to": "Royal Trooper", "interval": 0.5 }, { "at": 38, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Chewbacca", "character": "chewbacca", "x": -5.8, "z": 2.7, "startHidden": true, "actions": [ { "at": 30.5, "duration": 2, "action": "enterLeft", "speed": "run" }, { "at": 33, "duration": 4, "action": "shoot", "to": "Royal Trooper", "interval": 0.6 }, { "at": 38, "duration": 3, "action": "exitLeft", "speed": "run" } ] },
+        { "name": "Royal Trooper", "character": "stormtrooper", "x": 5.2, "z": 3.1, "startHidden": true, "actions": [ { "at": 30, "duration": 2, "action": "enterRight", "speed": "run" }, { "at": 32, "duration": 4, "action": "shoot", "to": "Han Solo", "interval": 0.5 }, { "at": 36, "duration": 1, "action": "collapse" } ] },
+        { "name": "Death Star Globe", "character": "deathStar", "x": 5.5, "y": 4.65, "z": -0.5, "width": 1.55, "actions": [ { "at": 0, "duration": 42, "action": "flyTo", "x": 5, "y": 4.7, "angle": 0 } ] },
+        { "name": "Imperial Destroyer", "character": "starDestroyer", "x": 9, "y": 4.6, "z": 0, "width": 2.2, "startHidden": true, "actions": [ { "at": 32, "duration": 9, "action": "flyTo", "x": -9, "y": 4.8 } ] }
+      ]
+    },
+    {
+      "name": "VI · The Galaxy Takes a Bow", "scenery": "endor", "camera": "front", "duration": 23,
+      "lighting": { "mode": "full", "ambient": 0.9, "color": "#ffe9bf" },
+      "lightingCues": [ { "at": 21, "duration": 2, "mode": "blackout" } ],
+      "dialogue": [ { "at": 6, "duration": 3, "actor": "Princess Leia", "text": "One spark became a rebellion. Thank you for keeping it alive." } ],
+      "soundCues": [ { "at": 9, "effect": "applause", "duration": 3, "volume": 0.25 } ],
+      "actors": [
+        { "name": "Luke", "character": "luke", "x": -0.6, "z": 3.6, "startHidden": true, "actions": [ { "at": 0, "duration": 3, "action": "enterLeft", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "cheer" } ] },
+        { "name": "Darth Vader", "character": "vader", "x": 0.6, "z": 3.6, "startHidden": true, "actions": [ { "at": 0.3, "duration": 3, "action": "enterRight", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "wave" } ] },
+        { "name": "Princess Leia", "character": "leia", "x": -2, "z": 3.5, "startHidden": true, "actions": [ { "at": 0, "duration": 3, "action": "enterLeft", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "curtsy" }, { "at": 15, "duration": 4, "action": "wave" } ] },
+        { "name": "Han Solo", "character": "han", "x": -3.4, "z": 3.4, "startHidden": true, "actions": [ { "at": 0.2, "duration": 3, "action": "enterLeft", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "cheer" } ] },
+        { "name": "Chewbacca", "character": "chewbacca", "x": -4.9, "z": 3.3, "startHidden": true, "actions": [ { "at": 0.4, "duration": 3, "action": "enterLeft", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "cheer" } ] },
+        { "name": "Obi-Wan", "character": "obiwan", "x": 2, "z": 3.5, "startHidden": true, "actions": [ { "at": 0, "duration": 3, "action": "enterRight", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "wave" } ] },
+        { "name": "Yoda", "character": "yoda", "x": 3.4, "z": 3.4, "startHidden": true, "actions": [ { "at": 0.2, "duration": 3, "action": "enterRight", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "cheer" } ] },
+        { "name": "Boba Fett", "character": "boba", "x": 4.9, "z": 3.3, "startHidden": true, "actions": [ { "at": 0.4, "duration": 3, "action": "enterRight", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "wave" } ] },
+        { "name": "R2-D2", "character": "r2d2", "x": -2.8, "z": 1.6, "startHidden": true, "actions": [ { "at": 0.5, "duration": 3, "action": "enterLeft", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "cheer" } ] },
+        { "name": "C-3PO", "character": "c3po", "x": -1.3, "z": 1.7, "startHidden": true, "actions": [ { "at": 0.6, "duration": 3, "action": "enterLeft", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "wave" } ] },
+        { "name": "The Emperor", "character": "emperor", "x": 0.4, "z": 1.8, "startHidden": true, "actions": [ { "at": 0.5, "duration": 3, "action": "enterRight", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "wave" } ] },
+        { "name": "Stormtrooper", "character": "stormtrooper", "x": 2.2, "z": 1.7, "startHidden": true, "actions": [ { "at": 0.6, "duration": 3, "action": "enterRight", "speed": "run" }, { "at": 4, "duration": 3, "action": "wave" }, { "at": 10, "duration": 3, "action": "bow" }, { "at": 15, "duration": 4, "action": "cheer" } ] },
+        { "name": "Endor Globe", "character": "endorPlanet", "x": 5.9, "y": 4.8, "z": -0.5, "width": 1.3, "actions": [ { "at": 0, "duration": 23, "action": "flyTo", "x": 5.3, "y": 4.7, "angle": 0 } ] },
+        { "name": "Falcon Salute", "character": "falcon", "x": -9, "y": 4.7, "z": 0.2, "width": 2, "startHidden": true, "actions": [ { "at": 14, "duration": 6, "action": "flyTo", "x": 9, "y": 4.4 } ] }
       ]
     }
   ]

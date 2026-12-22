@@ -14,6 +14,9 @@ export const SCENERY_PRESETS = [
   { id: 'deathstar', name: 'Death Star', layers: [10, 11, 12] },
   { id: 'endor', name: 'Endor', layers: [13, 14] },
   { id: 'soulclub', name: 'Soul Club', layers: [15, 16, 17, 18, 19] },
+  { id: 'hangar', name: 'Imperial Hangar', layers: [20, 21] },
+  { id: 'reactor', name: 'Reactor Gantry', layers: [22, 23] },
+  { id: 'throne', name: 'Throne Room', layers: [24, 25] },
   { id: 'empty', name: 'Bare Boards', layers: [] }
 ];
 

@@ -116,7 +116,7 @@ const DEFAULT_DURATIONS = {
   talk: 3.5, dance: 4, bow: 2.2, curtsy: 2.2,
   giveTo: 2.4, pickUp: 2.2, clap: 2.4, cheer: 2.2, shrug: 1.6,
   point: 1.8, lookAt: 1.2, wait: 1, duel: 6, sing: 8, soulDance: 8,
-  playDrums: 8, playBass: 8, playGuitar: 8, playKeys: 8
+  playDrums: 8, playBass: 8, playGuitar: 8, playKeys: 8, shoot: 3, charge: 2
 };
 
 const NAME_ALIASES = {
@@ -166,6 +166,9 @@ const NAME_ALIASES = {
   playbass: 'playBass',
   playguitar: 'playGuitar',
   playkeys: 'playKeys',
+  shoot: 'shoot',
+  fire: 'shoot',
+  charge: 'charge',
   bow: 'bow',
   curtsy: 'curtsy',
   giveto: 'giveTo',
@@ -238,7 +241,7 @@ export const SUPPORTED_ACTIONS = [
   'nod', 'wave', 'turnLeft', 'turnRight', 'jump',
   'talk', 'dance', 'sing', 'soulDance', 'bow', 'curtsy',
   'giveTo', 'pickUp', 'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait', 'duel',
-  'playDrums', 'playBass', 'playGuitar', 'playKeys'
+  'playDrums', 'playBass', 'playGuitar', 'playKeys', 'shoot', 'charge'
 ];
 
 export function normalizeActionSpec(raw) {
@@ -427,20 +430,55 @@ const handlers = {
     }
   },
   duel: {
-    init(c,p) { initStationary(c,p); c.data.target=p.ctx.getActor(c.spec.to); },
+    init(c,p) { initStationary(c,p); c.data.target=p.ctx.getActor(c.spec.to); c.data.phase=c.spec.phase??0; },
     update(c,p,u) {
       const a=p.a,target=c.data.target,prop=a.carriedProp;
       if(!target||!prop?.grip||a.kind!=='ragdoll')return;
       const dir=target.x>=a.x?1:-1;
-      const beat=c.t*(c.spec.tempo??1.2)*Math.PI*2;
+      const tempo=c.spec.tempo??2.4;
+      const beat=c.t*tempo*TAU+c.data.phase;
       const offsets=baseOffsets();
       const side=a.carryHand==='left'?'L':'R';
-      const lift=0.45+0.14*Math.sin(beat);
-      reachArm(offsets,side,{x:a.x+dir*0.55,y:1.25+lift},c.data.rootX,0.88,1);
-      offsets.kneeL[1]+=0.04;offsets.kneeR[1]+=0.04;
-      p.pose(c,offsets,{rootX:c.data.rootX,rootY:0.86,strength:0.2});
+      const footwork=Math.sin(c.t*3.4+c.data.phase)*0.27;
+      const rootX=c.data.rootX+footwork;
+      const leap=c.spec.acrobatic?Math.max(0,Math.sin(c.t*2.2+c.data.phase)-0.55)*1.3:0;
+      const crouch=c.spec.acrobatic?Math.max(0,Math.cos(c.t*2.2+c.data.phase)-0.65)*0.3:0;
+      const rootY=0.84+leap-crouch;
+      offsets.chest[0]=dir*0.05*Math.sin(beat);offsets.head[0]=dir*0.09*Math.sin(beat);
+      offsets.kneeL[0]-=0.12;offsets.kneeR[0]+=0.12;
+      offsets.kneeL[1]+=0.07+leap*0.18;offsets.kneeR[1]+=0.07+leap*0.18;
+      offsets.footL[0]-=dir*Math.sin(beat)*0.15;offsets.footR[0]+=dir*Math.sin(beat)*0.15;
+      reachArm(offsets,side,{x:rootX+dir*(0.51+0.09*Math.sin(beat)),y:rootY+0.54+0.18*Math.sin(beat)},rootX,rootY,1);
+      a.jigX=a.targetX=rootX;
+      p.pose(c,offsets,{rootX,rootY,strength:0.27,lift:leap*0.65});
       a.facing=dir;
-      prop.saberPose={angle:-dir*(0.7+0.6*Math.sin(beat))};
+      prop.saberPose={angle:-dir*(0.75+0.9*Math.sin(beat))};
+      const swing=Math.floor(c.t*tempo);
+      if(c.data.lastSwing!==swing){c.data.lastSwing=swing;p.ctx.sound?.effect({effect:'saberSwing',volume:0.16,duration:0.13});}
+    }
+  },
+  shoot: {
+    init(c,p){initStationary(c,p);c.data.target=p.ctx.getActor(c.spec.to);c.data.nextShot=0;},
+    update(c,p){
+      if(!p.limbed)return;
+      const a=p.a,target=c.data.target;
+      const dir=target?Math.sign(target.x-a.x)||a.facing:c.spec.direction==='left'?-1:1;
+      const offsets=baseOffsets(), crouch=c.spec.crouch?0.23:0;
+      const rootY=0.88-crouch,recoil=Math.sin(c.t*25)*0.035;
+      offsets.kneeL[0]-=crouch*.6;offsets.kneeR[0]+=crouch*.6;
+      offsets.kneeL[1]+=crouch*.5;offsets.kneeR[1]+=crouch*.5;
+      const side=a.carryHand==='left'?'L':'R';
+      reachArm(offsets,side,{x:c.data.rootX+dir*(0.64-recoil),y:rootY+0.4},c.data.rootX,rootY,1);
+      p.pose(c,offsets,{rootX:c.data.rootX,rootY,strength:.27});a.facing=dir;
+      if(c.t>=c.data.nextShot){c.data.nextShot=c.t+(c.spec.interval??.5);p.ctx.fire?.(a,target,c.spec);}
+    }
+  },
+  charge: {
+    init(c,p){initMove(c,p,true);c.data.gaitRate=18;},
+    update(c,p,u){
+      updateMove(c,p,u,true);
+      const a=p.a;
+      if(a.carriedProp?.grip)a.carriedProp.saberPose={angle:-a.facing*(1.2+Math.sin(c.t*13)*.28)};
     }
   },
   exitLeft: {
@@ -909,6 +947,7 @@ function updateMove(c, p, u, run) {
 
 function initFly(c, p) {
   const a = p.a;
+  a.visible = true;
   const spec = c.spec;
   const startX = a.targetX;
   const startY = a.kind === 'ragdoll' ? (a.y ?? STANDING_ROOT_Y) : (a.y ?? a.homeY);
@@ -963,8 +1002,8 @@ function updateFly(c, p, u) {
       x,
       y: y + bob,
       z,
-      angle: dir * 0.1 + Math.sin(c.t * 3.1 + phase) * 0.04,
-      flutter: 0.13,
+      angle: c.spec.angle ?? dir * 0.1 + Math.sin(c.t * 3.1 + phase) * 0.04,
+      flutter: a.stickOnly ? 0 : 0.13,
       flutterRate: 17,
       phase,
       strength: 0.18,

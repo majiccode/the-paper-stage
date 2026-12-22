@@ -488,13 +488,15 @@ export class Prop {
     const cx = this.renderX;
     const cy = this.renderY;
     const cz = this.renderZ;
+    const blaster = ['blaster','bowcaster'].includes(String(this.type).toLowerCase());
+    const facing = blaster && this.carriedBy ? this.carriedBy.facing : 1;
     const wobble = this.carriedBy ? Math.sin(this.time * 4 + this.homeX) * 0.04 : 0;
     const tilt = this.grip && this.carriedBy
       ? this.saberPose?.angle ?? -this.carriedBy.facing * (0.35 + Math.sin(this.carriedBy.time * 4) * 0.22)
       : this.angle + (this.carriedBy ? Math.sin(this.time * 3 + this.homeZ) * 0.06 : 0);
     const ct = Math.cos(tilt);
     const st = Math.sin(tilt);
-    const ax = [ct * halfW, st * halfW];
+    const ax = [ct * halfW * facing, st * halfW * facing];
     const ay = [-st * halfH, ct * halfH];
     const pivotY = this.grip && this.carriedBy ? this.height * 0.39 : 0;
     const pivotX = -st * pivotY;

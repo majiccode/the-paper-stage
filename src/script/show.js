@@ -5,6 +5,7 @@ import { SCENERY_PRESETS } from '../scene/scenery.js';
 import { normalizeLighting } from '../scene/lighting.js';
 import { DialogueCards, normalizeDialogue } from '../scene/dialogue.js';
 import { normalizeSound } from '../audio/sound.js';
+import { SPACE_CUTOUTS } from '../actors/starwars/spacecutouts.js';
 
 const TYPE_ALIASES = {
   marionette: 'ragdoll',
@@ -47,6 +48,7 @@ export function normalizeScript(raw) {
   const scenes = scenesRaw.map((scene, index) => normalizeScene(scene, index, globalCurtain));
   return {
     title,
+    music: raw.music ? { ...raw.music } : null,
     loop: raw.loop === true,
     curtain: globalCurtain,
     scenes
@@ -190,9 +192,10 @@ function normalizeActor(actor, index, sceneName) {
   if (!name) {
     throw new Error(`Scene "${sceneName}" actor ${index + 1} needs a "name".`);
   }
-  const typeRaw = actor.type ?? actor.kind ?? (
+  const cutoutSettings = SPACE_CUTOUTS[actor.character];
+  const typeRaw = actor.type ?? actor.kind ?? (cutoutSettings ? 'cutout' : (
     String(actor.actor ?? actor.puppet ?? '').toLowerCase() === 'crow' ? 'cutout' : 'marionette'
-  );
+  ));
   const typeKey = String(typeRaw).toLowerCase().trim();
   const type = TYPE_ALIASES[typeKey];
   if (!type) {
@@ -203,11 +206,11 @@ function normalizeActor(actor, index, sceneName) {
   if (!Number.isFinite(x) || !Number.isFinite(z)) {
     throw new Error(`Scene "${sceneName}" actor "${name}" has invalid x/z position.`);
   }
-  const y = actor.y != null ? Number(actor.y) : (type === 'cutout' ? 2.95 : null);
+  const y = actor.y != null ? Number(actor.y) : (type === 'cutout' ? cutoutSettings?.y ?? 2.95 : null);
   if (y != null && !Number.isFinite(y)) {
     throw new Error(`Scene "${sceneName}" actor "${name}" has an invalid y position.`);
   }
-  const width = actor.width != null ? Number(actor.width) : (type === 'cutout' ? 2.02 : null);
+  const width = actor.width != null ? Number(actor.width) : (type === 'cutout' ? cutoutSettings?.width ?? 2.02 : null);
   if (width != null && (!Number.isFinite(width) || width <= 0)) {
     throw new Error(`Scene "${sceneName}" actor "${name}" has an invalid width.`);
   }
@@ -234,6 +237,7 @@ function normalizeActor(actor, index, sceneName) {
     width,
     facing: normalizeFacing(actor.facing),
     headScale,
+    stickOnly: actor.stickOnly ?? Boolean(cutoutSettings),
     visible: actor.visible !== false && !hidden,
     carryHand: actor.carryHand === 'left' ? 'left' : 'right',
     actions
@@ -290,6 +294,7 @@ export class ShowDirector {
     this.paused = false;
     this.pendingSceneIndex = null;
     this.ctx = null;
+    this.projectiles = []; this.shotCount = 0;
   }
 
   get sceneCount() {
@@ -315,10 +320,14 @@ export class ShowDirector {
 
   startMusic() {
     this.musicStarted = true;
-    this.sound?.setMusic(this.scene.music);
+    if (this.script.music) {
+      if (!this.scoreStarted) { this.sound?.setMusic(this.script.music); this.scoreStarted = true; }
+    } else this.sound?.setMusic(this.scene.music);
   }
 
   start() {
+    this.sound?.stop();
+    this.scoreStarted = false;
     this.paused = false;
     this.beginScene(0);
   }
@@ -328,7 +337,9 @@ export class ShowDirector {
       actors: this.actors,
       props: this.props,
       getActor: (name) => this.findActor(name),
-      lighting: this.stage.lighting
+      lighting: this.stage.lighting,
+      sound: this.sound,
+      fire: (actor, target, spec) => this.fire(actor, target, spec)
     };
   }
 
@@ -369,7 +380,8 @@ export class ShowDirector {
         facing: def.facing,
         visible: def.visible,
         carryHand: def.carryHand,
-        texture: this.textures.crow,
+        texture: this.textures[def.character]?.width ? this.textures[def.character] : this.textures.crow,
+        stickOnly: def.stickOnly,
         stickTexture: this.stickTexture
       });
       actor.homeX = def.x;
@@ -406,7 +418,8 @@ export class ShowDirector {
     this.dialogue.reset();
     this.nextDialogue = 0;
     this.nextSoundCue = 0;
-    this.sound?.stop();
+    if (!this.script.music) this.sound?.stop();
+    this.projectiles = [];
     this.musicStarted = false;
     this.nextLightingCue = 0;
     this.saberContacts = new Map();
@@ -629,6 +642,19 @@ export class ShowDirector {
     if (this.scene.music?.sync === true && this.state === 'performing') this.dialogue.sync(this.scene.dialogue, name => this.findActor(name), this.sceneTime);
     else this.dialogue.update(dt);
     this.sound?.update(dt);
+    for (const bolt of this.projectiles) {
+      bolt.time += dt;
+      if (bolt.time >= bolt.duration && !bolt.hit) {
+        bolt.hit = true;
+        const deflect = bolt.target?.visible && bolt.target.carriedProp?.grip;
+        this.stage.lighting.flash({ color: deflect ? '#d7eeff' : bolt.color, duration: 0.1, intensity: deflect ? 0.45 : 0.22, point: bolt.end });
+        if (deflect) {
+          this.projectiles.push({ start: [...bolt.end], end: [bolt.end[0] + (bolt.start[0] < bolt.end[0] ? -5 : 5), bolt.end[1] + 2.5, bolt.end[2]], color: '#9cecff', time: 0, duration: 0.24, hit: true });
+          this.sound?.effect({ effect: 'saberClash', volume: 0.12, duration: 0.1 });
+        }
+      }
+    }
+    this.projectiles = this.projectiles.filter(bolt => bolt.time < bolt.duration + 0.12);
     const sabers = this.props.filter(p => p.grip && p.carriedBy?.visible);
     for (let i=0;i<sabers.length;i++) for (let j=i+1;j<sabers.length;j++) {
       const a=sabers[i], b=sabers[j];
@@ -646,6 +672,28 @@ export class ShowDirector {
 
   buildItems(renderer, items) {
     for (const prop of this.props) prop.buildItems(renderer, items);
+    for (const bolt of this.projectiles) {
+      const u = Math.min(1, bolt.time / bolt.duration), tail = Math.max(0, u - 0.09);
+      const point = k => bolt.start.map((v,i) => v + (bolt.end[i]-v)*k);
+      items.push({ z: Math.max(bolt.start[2], bolt.end[2]) + 0.2, order: 8, draw: () => {
+        const a=renderer.project(...point(tail)), b=renderer.project(...point(u));
+        if(!a||!b)return;
+        renderer.strokeScreenPath([a,b],bolt.color,8,0.25);
+        renderer.strokeScreenPath([a,b],bolt.color,3,1);
+        renderer.strokeScreenPath([a,b],'#fff8da',1,1);
+      } });
+    }
+  }
+
+  fire(actor, target, spec) {
+    if(!actor.visible)return;
+    const hand=actor.getHandPosition(actor.carryHand);
+    const start=[hand.x+actor.facing*.3,hand.y+.13,actor.z+.12];
+    const end=target?[target.x,target.y+.38,target.z+.12]:[actor.x+actor.facing*10,hand.y+.13,actor.z];
+    const distance=Math.hypot(...end.map((v,i)=>v-start[i]));
+    this.projectiles.push({start,end,target,color:spec.color??(actor.character==='stormtrooper'?'#ff5260':'#75e5ff'),time:0,duration:Math.max(.14,distance/22)});
+    this.shotCount++;
+    this.sound?.effect({effect:'blaster',volume:.18,duration:.15});
   }
 
   getStatus() {
