@@ -89,15 +89,18 @@ def transcribe(wav_path: str, model_size: str = "base") -> list[dict]:
     return out
 
 
-def sample_frames(video: str, interval: int, frames_dir: str) -> list[tuple[float, str]]:
+def sample_frames(video: str, interval: int, frames_dir: str, max_seconds: float | None = None) -> list[tuple[float, str]]:
     """Return list of (timestamp_seconds, frame_path) sampled every `interval` seconds."""
     out_pattern = os.path.join(frames_dir, "frame_%04d.jpg")
-    run_ffmpeg([
-        "-i", video,
+    args: list[str] = ["-i", video]
+    if max_seconds is not None:
+        args += ["-t", str(max_seconds)]
+    args += [
         "-vf", f"fps=1/{interval}",
         "-q:v", "2",
         out_pattern,
-    ])
+    ]
+    run_ffmpeg(args)
     results: list[tuple[float, str]] = []
     for name in sorted(os.listdir(frames_dir)):
         if not name.endswith(".jpg"):
