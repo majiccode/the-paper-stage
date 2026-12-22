@@ -8,6 +8,10 @@ import { makePuppetTextures } from './actors/puppetTextures.js';
 import { makeStickTexture } from './scene/stageTextures.js';
 import { ShowDirector } from './script/show.js';
 import { TheatreSound } from './audio/sound.js';
+import { ACTOR_CATALOG, PROP_CATALOG } from './actors/catalog.js';
+import { createProp } from './scene/props.js';
+import { normalizeActionSpec } from './actors/performance.js';
+import { ShowEditor } from './editor/showEditor.js';
 
 const canvas = document.getElementById('stage-canvas');
 const renderer = new Renderer(canvas);
@@ -63,6 +67,14 @@ let activePresetId = 'empty';
 let uiHidden = false;
 let time = 0;
 let statusClock = 0;
+let manualLighting = null;
+let editor = null;
+let selectedProp = null;
+let propDrag = null;
+const selectionMarker = document.createElement('div');
+selectionMarker.className = 'actor-selection-marker';
+selectionMarker.hidden = true;
+document.body.appendChild(selectionMarker);
 
 const keys = new Set();
 let drag = null;
@@ -175,6 +187,7 @@ function buildUI() {
 }
 
 function renderCastUI() {
+  const previousSelection = selectedActor;
   ui.castList.innerHTML = '';
   actors.forEach((actor) => {
     const btn = document.createElement('button');
@@ -190,7 +203,7 @@ function renderCastUI() {
     const strong = document.createElement('strong');
     strong.textContent = actor.name;
     const sub = document.createElement('span');
-    sub.textContent = actor.kind === 'ragdoll' ? 'Marionette' : 'Cutout';
+    sub.textContent = actor.visible ? 'On stage · select to drag' : 'Off stage · select to enter';
     nameWrap.append(strong, sub);
     const key = document.createElement('kbd');
     key.className = 'cast-key';
@@ -202,7 +215,26 @@ function renderCastUI() {
     });
     ui.castList.appendChild(btn);
   });
-  selectedActor = actors.find((actor) => actor.visible) || actors[0] || null;
+  selectedActor = actors.includes(previousSelection) ? previousSelection : actors.find((actor) => actor.visible) || actors[0] || null;
+  const available = document.getElementById('available-cast');
+  available.replaceChildren();
+  for (const entry of ACTOR_CATALOG) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'chip'; button.textContent = entry.name;
+    button.addEventListener('click', () => {
+      if (!showReady) return;
+      let actor = actors.find(actor => actor.character === entry.character);
+      if (!actor) {
+        pauseShow();
+        let name = entry.name, suffix = 2;
+        while (show.findActor(name)) name = `${entry.name} ${suffix++}`;
+        actor = show.addActor({ ...entry, name, x: 0, z: 3, startHidden: true });
+        renderCastUI();
+      }
+      selectActor(actor);
+    });
+    available.appendChild(button);
+  }
   updateCastUI();
 }
 
@@ -289,6 +321,7 @@ function updateSceneryUI() {
 function updateCastUI() {
   for (const btn of ui.castList.querySelectorAll('.cast-btn')) {
     btn.classList.toggle('active', selectedActor != null && btn.dataset.actor === selectedActor.id);
+    btn.setAttribute('aria-pressed', String(selectedActor != null && btn.dataset.actor === selectedActor.id));
   }
   updateActorStatus();
 }
@@ -309,9 +342,108 @@ function updateActorStatus() {
 
 function selectActor(actor) {
   if (!actor) return;
+  if (!presentationMode) {
+    pauseShow();
+    if (!actor.visible || Math.abs(actor.x) > STAGE.halfWidth) {
+      actor.performer.paused = false;
+      actor.performer.start(normalizeActionSpec({ action: 'enterLeft', duration: 3, x: clamp(actor.homeX, -5.5, 5.5), z: clamp(actor.homeZ, 0, 4) }), show.ctx);
+      if (!curtain.isOpen) { curtain.speed = 0.6; curtain.open(); }
+    }
+  }
   selectedActor = actor;
+  selectedProp = null;
   updateCastUI();
 }
+
+function updateSelectionMarker() {
+  if (selectedProp && !presentationMode && !uiHidden) {
+    const points = selectedProp.getCorners().map(point => renderer.project(...point)).filter(Boolean);
+    if (points.length) {
+      const x = Math.min(...points.map(p => p.x)) - 10, y = Math.min(...points.map(p => p.y)) - 10;
+      Object.assign(selectionMarker.style, { left: `${x}px`, top: `${y}px`, width: `${Math.max(...points.map(p => p.x)) - x + 10}px`, height: `${Math.max(...points.map(p => p.y)) - y + 10}px` });
+      selectionMarker.dataset.label = `${selectedProp.name} · drag to move`; selectionMarker.hidden = false; return;
+    }
+  }
+  const actor = selectedActor;
+  if (presentationMode || uiHidden || document.fullscreenElement || !actor?.visible) { selectionMarker.hidden = true; return; }
+  const points = actor.kind === 'ragdoll'
+    ? [...actor.partList.map(part => renderer.project(part.x, part.y, actor.z)), ...actor.headCorners(actor.z).map(point => renderer.project(...point))]
+    : [renderer.project(actor.x - actor.width / 2, actor.y + actor.height / 2, actor.z), renderer.project(actor.x + actor.width / 2, actor.y - actor.height / 2, actor.z)];
+  const visible = points.filter(Boolean);
+  if (!visible.length) { selectionMarker.hidden = true; return; }
+  const left = Math.min(...visible.map(p => p.x)) - 10, top = Math.min(...visible.map(p => p.y)) - 10;
+  const right = Math.max(...visible.map(p => p.x)) + 10, bottom = Math.max(...visible.map(p => p.y)) + 10;
+  selectionMarker.hidden = false;
+  Object.assign(selectionMarker.style, { left: `${left}px`, top: `${top}px`, width: `${right - left}px`, height: `${bottom - top}px` });
+  selectionMarker.dataset.label = `${actor.name} · drag to move`;
+}
+
+function renderPropUI() {
+  const select = document.getElementById('prop-select'); select.replaceChildren();
+  for (const prop of props) { const option = document.createElement('option'); option.value = prop.id; option.textContent = prop.name; select.append(option); }
+  if (selectedProp && props.includes(selectedProp)) select.value = selectedProp.id;
+  const prop = selectedProp ?? props.find(p => p.id === select.value);
+  for (const key of ['x', 'y', 'z']) {
+    const input = document.getElementById(`prop-${key}`); input.disabled = !prop;
+    input.value = prop ? (key === 'x' ? prop.homeX : key === 'y' ? prop.surfaceY : prop.homeZ) : '';
+  }
+}
+for (const type of PROP_CATALOG) { const option = document.createElement('option'); option.value = type; option.textContent = type; document.getElementById('prop-library').append(option); }
+document.getElementById('prop-add').addEventListener('click', () => {
+  if (!showReady) return;
+  pauseShow(); const type = document.getElementById('prop-library').value;
+  const def = { name: `${type} ${props.length + 1}`, type, x: 0, y: 0, z: 3 };
+  selectedProp = createProp(def, props.length); props.push(selectedProp); show.scene.props.push(def); renderPropUI();
+});
+document.getElementById('prop-select').addEventListener('change', event => { pauseShow(); selectedProp = props.find(p => p.id === event.target.value); renderPropUI(); });
+for (const key of ['x', 'y', 'z']) document.getElementById(`prop-${key}`).addEventListener('input', event => {
+  const prop = selectedProp ?? props.find(p => p.id === document.getElementById('prop-select').value);
+  if (!prop || !Number.isFinite(event.target.valueAsNumber)) return;
+  pauseShow(); selectedProp = prop;
+  if (prop.carriedBy) { if (prop.carriedBy.carriedProp === prop) prop.carriedBy.carriedProp = null; prop.carriedBy = null; prop.lastCarrier = null; }
+  const value = event.target.valueAsNumber;
+  if (key === 'x') prop.homeX = prop.renderX = value;
+  if (key === 'y') { prop.surfaceY = value; prop.restY = prop.renderY = value + prop.height / 2; }
+  if (key === 'z') prop.homeZ = prop.renderZ = value;
+});
+document.getElementById('prop-remove').addEventListener('click', () => {
+  const prop = selectedProp ?? props.find(p => p.id === document.getElementById('prop-select').value);
+  if (!prop) return; pauseShow();
+  if (prop.carriedBy?.carriedProp === prop) prop.carriedBy.carriedProp = null;
+  const index = props.indexOf(prop); props.splice(index, 1); show.scene.props.splice(index, 1); selectedProp = null; renderPropUI();
+});
+
+function changeLighting(operation) {
+  pauseShow();
+  if (!manualLighting) manualLighting = { mode: 'spots', ambient: stage.lighting.ambient, color: stage.lighting.color, spots: structuredClone(stage.lighting.spots) };
+  operation(manualLighting);
+  stage.lighting.reset(manualLighting);
+  document.getElementById('lights-wash').value = String(manualLighting.ambient);
+  document.getElementById('lighting-status').textContent = `Manual lighting · wash ${Math.round(manualLighting.ambient * 100)}% · ${manualLighting.spots.length} actor lights`;
+}
+
+document.getElementById('lights-full').addEventListener('click', () => changeLighting(light => { light.ambient = 1; light.color = document.getElementById('lights-color').value; }));
+document.getElementById('lights-off').addEventListener('click', () => changeLighting(light => { light.ambient = 0; light.spots = []; }));
+document.getElementById('lights-wash').addEventListener('input', event => changeLighting(light => { light.ambient = Number(event.target.value); }));
+document.getElementById('lights-color').addEventListener('input', event => changeLighting(light => { light.color = event.target.value; for (const spot of light.spots) spot.color = event.target.value; }));
+document.getElementById('lights-actor-on').addEventListener('click', () => {
+  if (!selectedActor) return;
+  changeLighting(light => {
+    light.spots = light.spots.filter(spot => spot.actor !== selectedActor.name);
+    light.spots.push({ id: `manual-${selectedActor.id}`, actor: selectedActor.name, radius: 2.2, intensity: 1, color: document.getElementById('lights-color').value, shadow: 0.35 });
+  });
+});
+document.getElementById('lights-actor-off').addEventListener('click', () => {
+  if (selectedActor) changeLighting(light => { light.spots = light.spots.filter(spot => spot.actor !== selectedActor.name && spot.actor !== selectedActor.id); });
+});
+document.getElementById('lights-restore').addEventListener('click', () => {
+  manualLighting = null;
+  if (show?.scene) {
+    stage.lighting.reset(show.scene.lighting);
+    for (const cue of show.scene.lightingCues) if (cue.at <= show.sceneTime && cue.mode !== 'flash') stage.lighting.reset(cue);
+  }
+  document.getElementById('lighting-status').textContent = 'Scripted lighting';
+});
 
 function cycleActor() {
   const visible = actors.filter((actor) => actor.visible);
@@ -362,6 +494,7 @@ function isTypingTarget(target) {
 }
 
 window.addEventListener('keydown', (event) => {
+  if (editor?.dialog.open) return;
   if (presentationMode) return;
   if (isTypingTarget(event.target)) return;
   const focusedButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
@@ -485,6 +618,13 @@ canvas.addEventListener('pointerdown', (event) => {
   const rect = canvas.getBoundingClientRect();
   const mx = event.clientX - rect.left;
   const my = event.clientY - rect.top;
+  if (selectedProp && !selectedProp.carriedBy) {
+    const points = selectedProp.getCorners().map(p => renderer.project(...p)).filter(Boolean);
+    if (points.length && mx >= Math.min(...points.map(p => p.x)) - 15 && mx <= Math.max(...points.map(p => p.x)) + 15 && my >= Math.min(...points.map(p => p.y)) - 15 && my <= Math.max(...points.map(p => p.y)) + 15) {
+      pauseShow(); propDrag = { prop: selectedProp, pointerId: event.pointerId, x: event.clientX, y: event.clientY, startX: selectedProp.homeX, startY: selectedProp.surfaceY, scale: points[0].scale };
+      canvas.setPointerCapture?.(event.pointerId); event.preventDefault(); return;
+    }
+  }
   const hit = pickActor(mx, my);
   if (!hit) return;
   event.preventDefault();
@@ -516,6 +656,11 @@ canvas.addEventListener('pointerdown', (event) => {
 canvas.addEventListener('pointermove', (event) => {
   if (presentationMode) return;
   const rect = canvas.getBoundingClientRect();
+  if (propDrag && propDrag.pointerId === event.pointerId) {
+    const p = propDrag.prop; p.homeX = p.renderX = propDrag.startX + (event.clientX - propDrag.x) / propDrag.scale;
+    p.surfaceY = propDrag.startY - (event.clientY - propDrag.y) / propDrag.scale; p.restY = p.renderY = p.surfaceY + p.height / 2;
+    renderPropUI(); return;
+  }
   if (drag && drag.pointerId === event.pointerId) {
     const actor = drag.actor;
     const dxPx = event.clientX - drag.startX;
@@ -546,10 +691,12 @@ canvas.addEventListener('pointermove', (event) => {
 });
 
 canvas.addEventListener('pointerup', (event) => {
+  propDrag = null;
   if (drag && drag.pointerId === event.pointerId) endDrag(event);
 });
 
 canvas.addEventListener('pointercancel', (event) => {
+  propDrag = null;
   if (drag && drag.pointerId === event.pointerId) endDrag(event);
 });
 
@@ -699,10 +846,12 @@ function frame(now) {
   }
 
   renderer.begin(rig.camera);
+  if (manualLighting) stage.lighting.reset(manualLighting);
   const items = [];
   for (const actor of actors) actor.buildItems(renderer, items);
   if (show && showReady) show.buildItems(renderer, items);
   stage.render(renderer, items, curtain, time, actors, show?.dialogue);
+  updateSelectionMarker();
 
   statusClock += dt;
   if (statusClock > 0.12) {
@@ -752,13 +901,19 @@ async function loadScript(path) {
   }
 }
 
-async function initShow(path = ui.showScriptSelect.value) {
+async function initShow(path = ui.showScriptSelect.value, draft = null) {
   showReady = false;
   sound.stop();
   sound.setPaused(false);
   ui.showScriptSelect.disabled = true;
   try {
-    const script = await loadScript(path);
+    const script = draft ? structuredClone(draft) : await loadScript(path);
+    if (draft) {
+      for (const scene of script.scenes ?? []) {
+        if (scene.music?.src) scene.music.src = new URL(scene.music.src, new URL('../', import.meta.url)).href;
+        for (const cue of scene.soundCues ?? []) if (cue.src) cue.src = new URL(cue.src, new URL('../', import.meta.url)).href;
+      }
+    }
     if (presentationMode && script.scenes.some(scene => scene.music?.src)) document.getElementById('audio-unlock').hidden = false;
     if (sound.context) sound.prepare(script.scenes[0]?.music?.src).catch(() => {});
     if (presentationMode) script.loop = false;
@@ -779,9 +934,13 @@ async function initShow(path = ui.showScriptSelect.value) {
         onSceneChange: (scene, sceneActors, sceneProps) => {
           endDrag(null);
           manualMode = false;
+          manualLighting = null;
+          document.getElementById('lighting-status').textContent = 'Scripted lighting';
           actors = sceneActors;
           props = sceneProps;
+          selectedProp = null; propDrag = null;
           renderCastUI();
+          renderPropUI();
           populateSceneSelect();
           updateShowUI();
         },
@@ -812,17 +971,21 @@ async function initShow(path = ui.showScriptSelect.value) {
     showReady = true;
     if (presentationMode) document.documentElement.classList.remove('presentation-loading');
     updateShowUI();
+    return true;
   } catch (error) {
     console.error('Could not start the show script:', error);
     showReady = false;
     ui.showStatus.textContent = `Script error: ${error.message}`;
     if (presentationMode) presentationError(error);
+    return false;
   } finally {
     ui.showScriptSelect.disabled = false;
   }
 }
 
 buildUI();
+editor = new ShowEditor({ getShow: () => show, pause: pauseShow, preview: draft => initShow('editor', draft), getActors: () => actors });
+document.getElementById('show-editor-btn').addEventListener('click', () => editor.open());
 resize();
 stage.setSceneryPreset('empty', true);
 activePresetId = 'empty';

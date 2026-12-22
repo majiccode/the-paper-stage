@@ -70,6 +70,7 @@
           <select id="show-scene-select" class="show-select" aria-label="Show scene" disabled></select>
           <div class="show-progress" aria-hidden="true"><div id="show-progress-fill" class="show-progress-fill"></div></div>
           <div id="show-status" class="show-status">Loading script…</div>
+          <button id="show-editor-btn" class="action-btn" type="button">Show editor</button>
           <div class="show-controls audio-controls">
             <button id="sound-btn" class="chip" type="button" aria-pressed="false">Enable audio</button>
             <label for="sound-volume">Volume</label>
@@ -101,13 +102,46 @@
         </section>
 
         <section class="control-section">
+          <div class="section-label">Lighting</div>
+          <div class="show-controls">
+            <button id="lights-full" class="chip" type="button">Stage on</button>
+            <button id="lights-off" class="chip" type="button">Blackout</button>
+            <button id="lights-restore" class="chip" type="button">Script lights</button>
+          </div>
+          <label class="audio-file-label" for="lights-wash">Stage wash</label>
+          <input id="lights-wash" type="range" min="0" max="1" step="0.05" value="1" />
+          <label class="audio-file-label" for="lights-color">Light color</label>
+          <input id="lights-color" type="color" value="#ffe8c4" />
+          <div class="show-controls">
+            <button id="lights-actor-on" class="chip" type="button">Selected actor on</button>
+            <button id="lights-actor-off" class="chip" type="button">Selected actor off</button>
+          </div>
+          <div id="lighting-status" class="show-status" role="status">Scripted lighting</div>
+        </section>
+
+        <section class="control-section">
           <div class="section-label">Cast <span class="label-note">Tab to cycle</span></div>
           <div id="cast-list" class="cast-list"></div>
+          <div class="section-label">Available actors</div>
+          <div id="available-cast" class="chip-grid"></div>
           <div id="actor-status" class="actor-status"></div>
           <div class="mini-hint">
             <strong>Mouse drag</strong> moves a puppet across the boards.<br />
             <kbd>←</kbd><kbd>→</kbd> walk · <kbd>↑</kbd><kbd>↓</kbd> depth · <kbd>W</kbd><kbd>S</kbd> lift · <kbd>Q</kbd><kbd>E</kbd> strings
           </div>
+        </section>
+        <section class="control-section">
+          <div class="section-label">Props <span class="label-note">place & position</span></div>
+          <select id="prop-library" class="show-select" aria-label="Available prop"></select>
+          <button id="prop-add" class="chip" type="button">Place prop</button>
+          <select id="prop-select" class="show-select" aria-label="Select stage prop"></select>
+          <div class="prop-position-grid">
+            <label>X <input id="prop-x" type="number" step="0.1" aria-label="Prop X position" /></label>
+            <label>Y <input id="prop-y" type="number" step="0.1" aria-label="Prop Y position" /></label>
+            <label>Z <input id="prop-z" type="number" step="0.1" aria-label="Prop depth" /></label>
+          </div>
+          <button id="prop-remove" class="chip" type="button">Remove prop</button>
+          <div class="show-status">X: across · Y: height · Z: depth. Drag selected props on stage.</div>
         </section>
       </aside>
 

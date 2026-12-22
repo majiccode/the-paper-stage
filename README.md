@@ -260,6 +260,20 @@ Every action accepts `at` and `duration`; each preset supplies a default duratio
 
 ## Controls
 
+### Cast library, props, and lighting
+
+The normal director UI lists the scene cast and an **Available actors** library: Pip, Corvus, Amy, Ruby, Pearl, the four soul musicians, Luke, Darth Vader, Princess Leia, Han Solo and Chewbacca. Selecting an actor pauses the script and highlights their stage silhouette with a dashed drag outline. An offstage actor enters from stage left; a character missing from the current scene is added as a new cast member and walks on. Drag or use the existing movement keys to position them, then Play to resume the script.
+
+The **Props** section lists all original, Star Wars and musical props. Choose a type and **Place prop**, select an existing prop, edit X/Y/Z, or drag its highlighted stage card. X is horizontal position, Y is its supporting-surface height and Z is depth. Positioning a carried prop places it on stage. **Remove prop** removes the selected item.
+
+The **Lighting** section provides **Stage on**, **Blackout**, a wash slider and color picker, and **Selected actor on/off** spotlight controls. Manual lighting pauses the script and stays active until **Script lights** restores the current scene’s scripted lighting or another scene loads. Actor-light off removes that actor’s special; stage wash can still illuminate them.
+
+### Show editor
+
+Open **Show editor** in the Show section to build a draft. Create a new show or load the current show (including manually added cast and props), then add/duplicate/remove scenes. Edit scenery, camera, duration, soundtrack URL/start/volume, cast, timed actions, prop positions/carrying, speech boards, and initial lighting/actor spotlights/timed light cues. The advanced JSON field exposes all remaining engine settings.
+
+**Preview show** validates and runs the draft. **Export JSON** downloads a show file; **Import show JSON** loads one. Drafts are saved locally in the current browser. To publish, place the exported JSON under `scripts/`, include its audio assets, and link to `?show=path/to/show.json`. The editor and manual controls are hidden in presentation mode.
+
 The Show section provides pause/play, scene restart, previous/next scenes, a scene selector, and progress. Replay starts the whole show again after it ends.
 
 Pause freezes the show, actors, props, scenery, and curtain. Moving a puppet or changing scenery/curtain enters manual mode and pauses the script timeline. Dragging or using movement keys cancels that actor's current action so it can be manipulated; Play resumes the remaining scheduled cues.

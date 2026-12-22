@@ -381,6 +381,18 @@ export class ShowDirector {
     return actor;
   }
 
+  addActor(raw) {
+    const def = normalizeActor(raw, this.actors.length, this.scene.name);
+    if (this.findActor(def.name)) throw new Error(`An actor named "${def.name}" is already in this scene.`);
+    def.id = `${def.id}-${this.actors.length}`;
+    const actor = this.createActor(def);
+    this.actors.push(actor);
+    this.scene.actors.push(def);
+    this.schedules.push({ actions: def.actions, next: 0 });
+    this.ctx = this.makeContext();
+    return actor;
+  }
+
   loadScene(index) {
     const scene = this.script.scenes[index];
     if (!scene) return;
