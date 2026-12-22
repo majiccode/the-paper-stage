@@ -62,12 +62,15 @@ def run_ffmpeg(args: list[str]) -> None:
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args], check=True)
 
 
-def extract_audio(video: str, wav_path: str) -> None:
-    run_ffmpeg([
-        "-i", video,
+def extract_audio(video: str, wav_path: str, max_seconds: float | None = None) -> None:
+    args: list[str] = ["-i", video]
+    if max_seconds is not None:
+        args += ["-t", str(max_seconds)]
+    args += [
         "-vn", "-acodec", "pcm_s16le", "-ar", "16000", "-ac", "1",
         wav_path,
-    ])
+    ]
+    run_ffmpeg(args)
 
 
 def transcribe(wav_path: str, model_size: str = "base") -> list[dict]:
@@ -117,34 +120,64 @@ def ollama_chat(model: str, prompt: str, images: list[str] | None = None) -> str
         "stream": False,
         "options": {"temperature": 0.2},
     }
-    resp = requests.post(f"{OLLAMA_HOST}/api/chat", json=payload, timeout=300)
+    resp = requests.post(f"{OLLAMA_HOST}/api/chat", json=payload, timeout=600)
     resp.raise_for_status()
     return resp.json()["message"]["content"].strip()
 
 
-def stage_direction_for_frame(
+def stage_directions_for_batch(
     model: str,
-    frame_path: str,
-    timestamp: float,
+    items: list[tuple[float, str]],
     cast_hint: str | None,
-) -> str | None:
+) -> list[dict]:
+    """Send a batch of frames to the VLM in one request (keeps model loaded)."""
     hint = f"The characters to look for are: {cast_hint}." if cast_hint else ""
+    images = []
+    for _, path in items:
+        with open(path, "rb") as f:
+            images.append(base64.b64encode(f.read()).decode("utf-8"))
+    lines = []
+    for i, (ts, _path) in enumerate(items):
+        lines.append(f"Frame {i+1} (timestamp {fmt_ts(ts)}):")
+    frame_list = "\n".join(lines)
     prompt = (
-        "You are analyzing a single frame from a movie/video at "
-        f"timestamp {fmt_ts(timestamp)}. "
-        "Describe what is happening as a stage direction (physical action only). "
-        "Identify characters by name if you can recognize them (e.g. Luke Skywalker, Darth Vader). "
-        "Keep it short and imperative, like a script: "
-        "'luke walks to center, raises arms'. "
+        "You are analyzing multiple frames from a movie/video. Each frame is labeled "
+        "with its timestamp. For each frame, describe what is happening as a stage "
+        "direction (physical action only). Identify characters by name if you can "
+        "recognize them (e.g. Luke Skywalker, Darth Vader). Keep each description "
+        "short and imperative, like a script: 'luke walks to center, raises arms'. "
         "Do not describe camera work or shot type. "
         f"{hint}\n"
-        "Respond with ONLY the stage-direction sentence, no preamble, no timestamp."
+        "Respond with a numbered list matching the frame order, one line per frame, "
+        "format: 'N. <description>'. No preamble, no extra text.\n\n"
+        f"{frame_list}"
     )
     try:
-        return ollama_chat(model, prompt, images=[frame_path])
+        raw = ollama_chat(model, prompt, images=images)
     except Exception as exc:  # pragma: no cover - network/model dependent
-        print(f"[warn] VLM failed for frame at {fmt_ts(timestamp)}: {exc}", file=sys.stderr)
-        return None
+        print(f"[warn] VLM batch failed ({len(items)} frames): {exc}", file=sys.stderr)
+        return []
+    results: list[dict] = []
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        # Parse "N. description"
+        parts = line.split(".", 1)
+        if len(parts) != 2:
+            continue
+        try:
+            idx = int(parts[0].strip()) - 1
+        except ValueError:
+            continue
+        if 0 <= idx < len(items):
+            ts, _path = items[idx]
+            results.append({
+                "t": fmt_ts(ts),
+                "type": "stage",
+                "description": parts[1].strip(),
+            })
+    return results
 
 
 def summarize(
@@ -184,6 +217,7 @@ def build_script(
     ollama_model: str,
     cast_hint: str | None,
     out_path: str,
+    max_seconds: float | None = None,
 ) -> None:
     with tempfile.TemporaryDirectory() as td:
         wav_path = os.path.join(td, "audio.wav")
@@ -200,11 +234,13 @@ def build_script(
         print("[3/4] Sampling frames & generating stage directions ...")
         frames = sample_frames(video, interval, frames_dir)
         stage_dirs: list[dict] = []
-        for ts, path in frames:
-            desc = stage_direction_for_frame(ollama_model, path, ts, cast_hint)
-            if desc:
-                stage_dirs.append({"t": fmt_ts(ts), "type": "stage", "description": desc})
-                print(f"      [{fmt_ts(ts)}] {desc}")
+        batch_size = 2
+        for start in range(0, len(frames), batch_size):
+            batch = frames[start : start + batch_size]
+            results = stage_directions_for_batch(ollama_model, batch, cast_hint)
+            for r in results:
+                stage_dirs.append(r)
+                print(f"      [{r['t']}] {r['description']}")
         print(f"      {len(stage_dirs)} stage-direction frames")
 
         print("[4/4] Generating summary ...")
@@ -241,6 +277,7 @@ def main() -> None:
     ap.add_argument("--ollama-model", default="qwen3.5:4b", help="Ollama vision model (default qwen3.5:4b)")
     ap.add_argument("--cast", default=None, help="Comma-separated character names to hint the VLM (e.g. luke,vader)")
     ap.add_argument("--out", default="script.json", help="Output JSON path (default script.json)")
+    ap.add_argument("--max-seconds", type=float, default=None, help="Only process the first N seconds of the video (testing)")
     args = ap.parse_args()
 
     if not os.path.exists(args.video):

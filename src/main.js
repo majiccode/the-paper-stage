@@ -28,7 +28,15 @@ function resolveShowPath(value) {
   if (!/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*(?:\.json)?$/.test(path)) throw new Error('Invalid show path.');
   return path.endsWith('.json') ? path : `${path}.json`;
 }
-if (presentationMode) document.body.classList.add('presentation-mode');
+if (presentationMode) {
+  document.body.classList.add('presentation-mode');
+  document.documentElement.classList.add('presentation-loading');
+}
+function presentationError(error) {
+  document.getElementById('performance-waiting-title').textContent = 'Performance unavailable';
+  document.getElementById('performance-waiting-detail').textContent = 'The show could not be prepared. Please reload to try again.';
+  console.error('Could not prepare presentation:', error);
+}
 function fitStageCamera() {
   if (!presentationMode && !document.fullscreenElement) { stage.presentationMode = false; return; }
   stage.presentationMode = true;
@@ -744,17 +752,35 @@ async function initShow(path = ui.showScriptSelect.value) {
         onPhase: () => updateShowUI()
       }
     });
-    showReady = true;
     curtain.close();
     curtain.progress = 0;
     curtain.openEase = 0;
     populateSceneSelect();
+    if (presentationMode) {
+      // Prepare and upload scene textures behind the closed curtain before revealing WebGL.
+      show.loadScene(0);
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => {
+        const items = [];
+        renderer.begin(rig.camera);
+        for (const actor of actors) actor.buildItems(renderer, items);
+        show.buildItems(renderer, items);
+        stage.render(renderer, items, curtain, time, actors, show.dialogue);
+        resolve();
+      }));
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const remainingWait = Math.max(0, 5000 - (performance.now() - (window.performanceWaitingStarted ?? 0)));
+      await new Promise(resolve => setTimeout(resolve, remainingWait));
+    }
     show.start();
+    showReady = true;
+    if (presentationMode) document.documentElement.classList.remove('presentation-loading');
     updateShowUI();
   } catch (error) {
     console.error('Could not start the show script:', error);
     showReady = false;
     ui.showStatus.textContent = `Script error: ${error.message}`;
+    if (presentationMode) presentationError(error);
   } finally {
     ui.showScriptSelect.disabled = false;
   }
@@ -793,7 +819,7 @@ if (presentationMode) {
   try {
     const path = resolveShowPath(requestedShow);
     initShow(path);
-  } catch (error) { console.error('Could not select presentation show:', error); }
+  } catch (error) { presentationError(error); }
   // Browsers require a gesture to unlock sound; there is no overlay or control UI.
   const unlock = () => { sound.enable().then(() => sound.setPaused(show?.paused ?? false)).catch(console.warn); };
   window.addEventListener('pointerdown', unlock, { once: true });

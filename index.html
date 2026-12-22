@@ -5,10 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080304" />
     <title>The Paper Stage — Puppet Theatre Engine</title>
+    <script>
+      if (new URLSearchParams(location.search).has('show') || location.pathname.includes('/show=')) {
+        document.documentElement.classList.add('presentation-loading');
+        window.performanceWaitingStarted = performance.now();
+      }
+    </script>
+    <style>
+      .performance-waiting { display: none; }
+      html.presentation-loading .ui-layer { display: none !important; }
+      html.presentation-loading .performance-waiting {
+        position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+        color: #f6e3ba; background: #390610;
+        background-image: linear-gradient(90deg, transparent 49.7%, #170208 50%, transparent 50.3%),
+          repeating-linear-gradient(90deg, #35050e 0%, #811324 3%, #a32235 5%, #640b1b 7%, #35050e 10%);
+        box-shadow: inset 0 50px 100px #130207b3, inset 0 -40px 100px #13020799;
+      }
+      .performance-waiting div { text-align: center; padding: 32px; text-shadow: 0 3px 18px #170208; }
+      .performance-waiting span { font: 12px Georgia, serif; letter-spacing: .3em; text-transform: uppercase; }
+      .performance-waiting h1 { margin: 18px 0; font: normal clamp(30px, 5vw, 64px) Georgia, serif; }
+      .performance-waiting p { font: 15px Georgia, serif; color: #dbc59f; }
+    </style>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <canvas id="stage-canvas" aria-label="A fullscreen puppet theatre stage with velvet curtain, cardboard scenery and marionettes"></canvas>
+    <div id="performance-waiting" class="performance-waiting" role="status" aria-live="polite">
+      <div><span>The Paper Stage</span><h1 id="performance-waiting-title">Waiting for performance</h1><p id="performance-waiting-detail">Preparing the cast, lights and scenery…</p></div>
+    </div>
 
     <div id="ui" class="ui-layer">
       <header class="brand">

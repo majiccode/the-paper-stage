@@ -21,6 +21,8 @@ Open a show with no controls and an edge-to-edge stage:
 
 Presentation mode hides all UI, disables puppet manipulation, crops the stage to cover the viewport without borders, and plays once through the final curtain close even if the script normally loops. Query links also work on static hosting; `/show=...` links require the included server's route or an equivalent hosting rewrite. The normal Fullscreen button uses the same borderless stage framing. Browser-native fullscreen still requires a user gesture; URL presentation already fills the browser viewport.
 
+On arrival, presentation mode immediately shows a closed velvet curtain with **Waiting for performance**. This remains visible for at least five seconds and until the script, cast, scenery, fonts, and first stage render are ready. Controls remain hidden throughout startup. If preparation fails, the curtain stays closed with a performance-unavailable message.
+
 Audio is attempted automatically in presentation mode. If the browser blocks autoplay, click anywhere on the stage or press a key to unlock it; no control overlay is shown.
 
 ## Write a show
