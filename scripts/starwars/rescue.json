@@ -1,0 +1,133 @@
+{
+  "title": "Star Wars — A Paper Galaxy",
+  "loop": false,
+  "curtain": { "openDuration": 1.4, "closeDuration": 1.2 },
+  "scenes": [
+    {
+      "name": "Tatooine — A Message for the Rebels",
+      "scenery": "tatooine",
+      "camera": "front",
+      "duration": 16,
+      "props": [
+        { "name": "Luke's saber", "type": "lightsaberBlue", "carriedBy": "Luke" },
+        { "name": "Han's blaster", "type": "blaster", "carriedBy": "Han Solo" },
+        { "name": "Chewie's bowcaster", "type": "bowcaster", "carriedBy": "Chewbacca" },
+        { "name": "Death Star plans", "type": "deathstarPlans", "carriedBy": "Princess Leia" }
+      ],
+      "actors": [
+        { "name": "Luke", "character": "luke", "x": -2.8, "z": 3.1, "actions": [
+          { "at": 0.3, "duration": 2, "action": "wave" },
+          { "at": 3, "duration": 2.5, "action": "talk" },
+          { "at": 6, "duration": 2, "action": "lookAt", "to": "Princess Leia" },
+          { "at": 9, "duration": 2, "action": "nod" },
+          { "at": 12, "duration": 2.5, "action": "walkTo", "x": -2.5 }
+        ] },
+        { "name": "Han Solo", "character": "han", "x": -0.8, "z": 3, "actions": [
+          { "at": 0.6, "duration": 2, "action": "shrug" },
+          { "at": 3.5, "duration": 2.5, "action": "talk" },
+          { "at": 7, "duration": 2, "action": "point", "direction": "right" },
+          { "at": 10, "duration": 2.2, "action": "nod" },
+          { "at": 13, "duration": 2, "action": "turnRight" }
+        ] },
+        { "name": "Chewbacca", "character": "chewbacca", "x": 1.3, "z": 3, "actions": [
+          { "at": 1, "duration": 2.5, "action": "talk" },
+          { "at": 5, "duration": 2, "action": "wave", "arm": "left" },
+          { "at": 9, "duration": 2.5, "action": "cheer" },
+          { "at": 13, "duration": 2, "action": "lookAt", "to": "Han Solo" }
+        ] },
+        { "name": "Princess Leia", "character": "leia", "x": 3.5, "z": 3.2, "facing": "left", "actions": [
+          { "at": 0.8, "duration": 2, "action": "wave", "arm": "left" },
+          { "at": 4, "duration": 3, "action": "talk" },
+          { "at": 8, "duration": 2, "action": "point", "to": "Luke" },
+          { "at": 11, "duration": 2, "action": "nod" },
+          { "at": 14, "duration": 1.5, "action": "curtsy" }
+        ] }
+      ]
+    },
+    {
+      "name": "Death Star — Rescue and Duel",
+      "scenery": "deathstar",
+      "camera": "front",
+      "duration": 24,
+      "props": [
+        { "name": "Luke's saber", "type": "lightsaberBlue", "carriedBy": "Luke" },
+        { "name": "Vader's saber", "type": "lightsaberRed", "carriedBy": "Darth Vader", "hand": "left" },
+        { "name": "Han's blaster", "type": "blaster", "carriedBy": "Han Solo" },
+        { "name": "Chewie's bowcaster", "type": "bowcaster", "carriedBy": "Chewbacca" },
+        { "name": "Death Star plans", "type": "deathstarPlans", "carriedBy": "Princess Leia" }
+      ],
+      "actors": [
+        { "name": "Han Solo", "character": "han", "x": -4.8, "z": 3.1, "actions": [
+          { "at": 0.5, "duration": 2, "action": "point", "direction": "right" },
+          { "at": 4, "duration": 2.5, "action": "talk" },
+          { "at": 8, "duration": 2, "action": "point", "to": "Darth Vader" },
+          { "at": 14, "duration": 2, "action": "wave", "arm": "left" },
+          { "at": 19, "duration": 3, "action": "exitLeft", "speed": "run" }
+        ] },
+        { "name": "Chewbacca", "character": "chewbacca", "x": -2.8, "z": 2.9, "actions": [
+          { "at": 1, "duration": 2, "action": "talk" },
+          { "at": 5, "duration": 2, "action": "point", "direction": "right" },
+          { "at": 10, "duration": 2, "action": "cheer" },
+          { "at": 17, "duration": 2, "action": "nod" },
+          { "at": 20, "duration": 3, "action": "exitLeft", "speed": "run" }
+        ] },
+        { "name": "Luke", "character": "luke", "x": -0.8, "z": 3.3, "actions": [
+          { "at": 0.4, "duration": 2, "action": "lookAt", "to": "Darth Vader" },
+          { "at": 3, "duration": 2.5, "action": "walkTo", "x": 0 },
+          { "at": 6, "duration": 2, "action": "point", "to": "Darth Vader" },
+          { "at": 9, "duration": 2, "action": "wave", "arm": "right" },
+          { "at": 12, "duration": 1.4, "action": "jump" },
+          { "at": 14, "duration": 2, "action": "crouchDown" },
+          { "at": 16.5, "duration": 1.5, "action": "standUp" },
+          { "at": 19, "duration": 3.5, "action": "exitLeft", "speed": "run" }
+        ] },
+        { "name": "Darth Vader", "character": "vader", "x": 1.6, "z": 3.2, "facing": "left", "startHidden": true, "actions": [
+          { "at": 0.5, "duration": 3, "action": "enterRight" },
+          { "at": 4, "duration": 2.5, "action": "talk" },
+          { "at": 7, "duration": 2, "action": "point", "to": "Luke", "arm": "left" },
+          { "at": 10, "duration": 2, "action": "wave", "arm": "left" },
+          { "at": 13, "duration": 2, "action": "walkTo", "x": 1.2 },
+          { "at": 16, "duration": 2, "action": "point", "to": "Luke", "arm": "left" },
+          { "at": 20, "duration": 3, "action": "talk" }
+        ] },
+        { "name": "Princess Leia", "character": "leia", "x": 4.1, "z": 3.1, "facing": "left", "actions": [
+          { "at": 1, "duration": 2, "action": "wave" },
+          { "at": 4, "duration": 2, "action": "talk" },
+          { "at": 7, "duration": 3, "action": "walkTo", "x": 3.1, "z": 2.7 },
+          { "at": 11, "duration": 2, "action": "lookAt", "to": "Luke" },
+          { "at": 15, "duration": 2, "action": "point", "direction": "left" },
+          { "at": 18, "duration": 4, "action": "exitLeft", "speed": "run" }
+        ] }
+      ]
+    },
+    {
+      "name": "Endor — A Galactic Curtain Call",
+      "scenery": "endor",
+      "camera": "front",
+      "duration": 14,
+      "props": [
+        { "name": "Luke's saber", "type": "lightsaberGreen", "carriedBy": "Luke" },
+        { "name": "Vader's saber", "type": "lightsaberRed", "carriedBy": "Darth Vader", "hand": "left" },
+        { "name": "Han's blaster", "type": "blaster", "carriedBy": "Han Solo" },
+        { "name": "Chewie's bowcaster", "type": "bowcaster", "carriedBy": "Chewbacca" }
+      ],
+      "actors": [
+        { "name": "Luke", "character": "luke", "x": -4.4, "z": 3.2, "actions": [
+          { "at": 0.5, "duration": 3, "action": "cheer" }, { "at": 4, "duration": 4, "action": "dance" }, { "at": 9, "duration": 2, "action": "bow" }, { "at": 11.5, "duration": 2, "action": "wave" }
+        ] },
+        { "name": "Han Solo", "character": "han", "x": -2.2, "z": 3.1, "actions": [
+          { "at": 0.7, "duration": 2.5, "action": "nod" }, { "at": 4.2, "duration": 3.5, "action": "dance" }, { "at": 9, "duration": 2, "action": "bow" }, { "at": 11.5, "duration": 2, "action": "wave", "arm": "left" }
+        ] },
+        { "name": "Princess Leia", "character": "leia", "x": 0, "z": 3.3, "actions": [
+          { "at": 0.5, "duration": 3, "action": "clap" }, { "at": 4, "duration": 4, "action": "dance" }, { "at": 9, "duration": 2, "action": "curtsy" }, { "at": 11.5, "duration": 2, "action": "wave" }
+        ] },
+        { "name": "Chewbacca", "character": "chewbacca", "x": 2.2, "z": 3.1, "actions": [
+          { "at": 0.5, "duration": 3, "action": "cheer" }, { "at": 4.2, "duration": 3.5, "action": "dance" }, { "at": 9, "duration": 2, "action": "bow" }, { "at": 11.5, "duration": 2, "action": "wave", "arm": "left" }
+        ] },
+        { "name": "Darth Vader", "character": "vader", "x": 4.4, "z": 3.2, "facing": "left", "actions": [
+          { "at": 0.8, "duration": 2.5, "action": "shrug" }, { "at": 4, "duration": 4, "action": "dance" }, { "at": 9, "duration": 2, "action": "bow" }, { "at": 11.5, "duration": 2, "action": "wave", "arm": "left" }
+        ] }
+      ]
+    }
+  ]
+}

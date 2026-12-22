@@ -236,6 +236,7 @@ export class VelvetCurtain {
       }
     }
     this.accumulator = 0;
+    this.speed = 0.42;
   }
 
   get isOpen() {
@@ -261,7 +262,7 @@ export class VelvetCurtain {
     const prevEase = this.openEase;
     const prevProgress = this.progress;
     const delta = this.targetProgress - this.progress;
-    const speed = 0.42;
+    const speed = this.speed ?? 0.42;
     this.progress += clamp(delta, -speed * clamped, speed * clamped);
     this.openEase = easeInOutCubic(clamp(this.progress, 0, 1));
     const progressRate = Math.abs(this.progress - prevProgress) / Math.max(clamped, 1e-5);

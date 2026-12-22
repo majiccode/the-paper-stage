@@ -11,6 +11,10 @@ const types = {
   '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.m4a': 'audio/mp4',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -23,6 +27,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     let pathname = decodeURIComponent(url.pathname);
+    if (pathname.startsWith('/show=')) pathname = '/index.html';
     if (pathname.endsWith('/')) pathname += 'index.html';
     const filePath = normalize(join(root, pathname));
     if (!filePath.startsWith(root.endsWith(sep) ? root : root + sep)) {

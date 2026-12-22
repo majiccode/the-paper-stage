@@ -430,6 +430,17 @@ export class Renderer {
     return entry;
   }
 
+  updateTexture(source) {
+    this.end();
+    const entry = this._getTexture(source);
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, entry.texture);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    this.texEntry = null;
+  }
+
   _colorWithAlpha(color, alpha) {
     const c = parseColor(color);
     return [c[0] * alpha, c[1] * alpha, c[2] * alpha, c[3] * alpha];

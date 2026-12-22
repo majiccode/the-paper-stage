@@ -6,7 +6,8 @@ import { SCENERY_PRESETS } from './scene/scenery.js';
 import { VelvetCurtain } from './scene/curtain.js';
 import { makePuppetTextures } from './actors/puppetTextures.js';
 import { makeStickTexture } from './scene/stageTextures.js';
-import { RagdollActor, CutoutActor } from './actors/actors.js';
+import { ShowDirector } from './script/show.js';
+import { TheatreSound } from './audio/sound.js';
 
 const canvas = document.getElementById('stage-canvas');
 const renderer = new Renderer(canvas);
@@ -14,39 +15,43 @@ const rig = new CameraRig();
 renderer.camera = rig.camera;
 const stage = new Stage();
 const curtain = new VelvetCurtain();
+const sound = new TheatreSound();
+const requestedShow = new URLSearchParams(location.search).get('show')
+  ?? (location.pathname.startsWith('/show=') ? decodeURIComponent(location.pathname.slice(6)) : null);
+const presentationMode = requestedShow !== null;
+const SHOW_ALIASES = {
+  starwars: 'starwars/spotlight.json', spotlight: 'starwars/spotlight.json',
+  rescue: 'starwars/rescue.json', demo: 'demo.json'
+};
+function resolveShowPath(value) {
+  const path = SHOW_ALIASES[value] ?? value.replace(/^\/?scripts\//, '');
+  if (!/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*(?:\.json)?$/.test(path)) throw new Error('Invalid show path.');
+  return path.endsWith('.json') ? path : `${path}.json`;
+}
+if (presentationMode) document.body.classList.add('presentation-mode');
+function fitStageCamera() {
+  if (!presentationMode && !document.fullscreenElement) { stage.presentationMode = false; return; }
+  stage.presentationMode = true;
+  rig.tween = null;
+  rig.camera.setState([0, 2.9, 14.8], [0, 2.9, 0], 50);
+  // Cover the viewport rather than letterboxing the stage.
+  rig.camera.focal = Math.max(renderer.width * 17.05 / 16.5, renderer.height * 11.8 / 5.8);
+}
 
 const puppetTextures = makePuppetTextures();
 const stickTexture = makeStickTexture();
 
-const pip = new RagdollActor({
-  id: 'pip',
-  name: 'Pip',
-  x: -1.75,
-  z: 2.45,
-  textures: puppetTextures.pip
-});
-
-const corvus = new CutoutActor({
-  id: 'corvus',
-  name: 'Corvus',
-  x: 2.1,
-  z: 2.72,
-  y: 2.95,
-  width: 2.02,
-  texture: puppetTextures.crow,
-  stickTexture
-});
-
-const actors = [pip, corvus];
-let selectedActor = pip;
+let actors = [];
+let props = [];
+let selectedActor = null;
+let show = null;
+let showReady = false;
+let manualMode = false;
 let activeCameraIndex = 0;
 let activePresetId = 'empty';
 let uiHidden = false;
 let time = 0;
 let statusClock = 0;
-let demoCancelled = false;
-let demoOpened = false;
-let demoScenery = false;
 
 const keys = new Set();
 let drag = null;
@@ -62,7 +67,18 @@ const ui = {
   castList: document.getElementById('cast-list'),
   actorStatus: document.getElementById('actor-status'),
   fullscreenBtn: document.getElementById('fullscreen-btn'),
-  hideUiBtn: document.getElementById('hide-ui-btn')
+  hideUiBtn: document.getElementById('hide-ui-btn'),
+  showTitle: document.getElementById('show-title'),
+  soundBtn: document.getElementById('sound-btn'),
+  soundVolume: document.getElementById('sound-volume'),
+  showScriptSelect: document.getElementById('show-script-select'),
+  showPlayBtn: document.getElementById('show-play-btn'),
+  showRestartBtn: document.getElementById('show-restart-btn'),
+  showPrevBtn: document.getElementById('show-prev-btn'),
+  showNextBtn: document.getElementById('show-next-btn'),
+  showSceneSelect: document.getElementById('show-scene-select'),
+  showProgressFill: document.getElementById('show-progress-fill'),
+  showStatus: document.getElementById('show-status')
 };
 
 function resize() {
@@ -71,10 +87,15 @@ function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.resize(w, h, dpr);
   rig.resize(w, h, dpr);
+  fitStageCamera();
 }
 
-function cancelDemo() {
-  demoCancelled = true;
+function pauseShow() {
+  manualMode = true;
+  if (show && showReady && !show.paused && !show.isEnded) {
+    show.setPaused(true);
+  }
+  updateShowUI();
 }
 
 function buildUI() {
@@ -103,7 +124,7 @@ function buildUI() {
     btn.dataset.preset = preset.id;
     btn.textContent = preset.name;
     btn.addEventListener('click', () => {
-      cancelDemo();
+      pauseShow();
       stage.setSceneryPreset(preset.id);
       activePresetId = preset.id;
       updateSceneryUI();
@@ -131,7 +152,7 @@ function buildUI() {
     btn.append(num, pipEl, name, z);
     btn.title = `${layer.name} · depth z ${layer.z >= 0 ? '+' : '−'}${Math.abs(layer.z).toFixed(2)}`;
     btn.addEventListener('click', () => {
-      cancelDemo();
+      pauseShow();
       stage.scenery.toggleLayer(index);
       activePresetId = null;
       updateSceneryUI();
@@ -140,11 +161,16 @@ function buildUI() {
     ui.layerList.appendChild(btn);
   });
 
+}
+
+function renderCastUI() {
+  ui.castList.innerHTML = '';
   actors.forEach((actor) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cast-btn';
     btn.dataset.actor = actor.id;
+    btn.dataset.kind = actor.kind;
     const avatar = document.createElement('span');
     avatar.className = 'cast-avatar';
     avatar.textContent = actor.name[0];
@@ -160,12 +186,13 @@ function buildUI() {
     key.textContent = 'Tab';
     btn.append(avatar, nameWrap, key);
     btn.addEventListener('click', () => {
-      cancelDemo();
       selectActor(actor);
       btn.blur();
     });
     ui.castList.appendChild(btn);
   });
+  selectedActor = actors.find((actor) => actor.visible) || actors[0] || null;
+  updateCastUI();
 }
 
 function updateCameraUI() {
@@ -183,6 +210,61 @@ function updateCurtainUI() {
   ui.curtainBtn.classList.toggle('closed', !open);
 }
 
+function populateSceneSelect() {
+  ui.showSceneSelect.innerHTML = '';
+  if (!show) {
+    ui.showSceneSelect.disabled = true;
+    return;
+  }
+  const scenes = show.script.scenes;
+  scenes.forEach((scene, index) => {
+    const option = document.createElement('option');
+    option.value = String(index);
+    option.textContent = scene.name;
+    ui.showSceneSelect.appendChild(option);
+  });
+  ui.showSceneSelect.disabled = !showReady || scenes.length <= 1;
+}
+
+function updateShowUI() {
+  if (!show) {
+    ui.showTitle.textContent = 'Loading…';
+    ui.showStatus.textContent = 'Loading script…';
+    ui.showPlayBtn.disabled = true;
+    ui.showRestartBtn.disabled = true;
+    ui.showPrevBtn.disabled = true;
+    ui.showNextBtn.disabled = true;
+    ui.showSceneSelect.disabled = true;
+    ui.showProgressFill.style.width = '0%';
+    return;
+  }
+  const st = show.getStatus();
+  ui.showTitle.textContent = st.title;
+  const ended = st.state === 'ended';
+  ui.showPlayBtn.textContent = st.paused ? 'Play' : (ended ? 'Replay' : 'Pause');
+  ui.showPlayBtn.disabled = !showReady;
+  ui.showRestartBtn.disabled = !showReady || st.sceneIndex < 0;
+  const multi = st.sceneCount > 1;
+  ui.showPrevBtn.disabled = !showReady || !multi;
+  ui.showNextBtn.disabled = !showReady || !multi;
+  ui.showSceneSelect.disabled = !showReady || !multi;
+  if (st.sceneIndex >= 0) ui.showSceneSelect.value = String(st.sceneIndex);
+
+  const phase = st.paused ? 'Paused'
+    : st.state === 'opening' ? 'Raising curtain'
+    : st.state === 'performing' ? 'Performing'
+    : st.state === 'closing' ? 'Lowering curtain'
+    : st.state === 'ended' ? 'Show ended'
+    : 'Ready';
+  let status = `${phase} · ${st.sceneIndex + 1}/${st.sceneCount} ${st.sceneName}`;
+  if (st.state === 'performing') {
+    status += ` · ${st.sceneTime.toFixed(1)}s / ${st.duration.toFixed(1)}s`;
+  }
+  ui.showStatus.textContent = status;
+  const pct = st.state === 'opening' ? 0 : st.progress * 100;
+  ui.showProgressFill.style.width = `${pct.toFixed(1)}%`;
+}
+
 function updateSceneryUI() {
   for (const btn of ui.presetList.querySelectorAll('.chip')) {
     btn.classList.toggle('active', btn.dataset.preset === activePresetId);
@@ -195,28 +277,37 @@ function updateSceneryUI() {
 
 function updateCastUI() {
   for (const btn of ui.castList.querySelectorAll('.cast-btn')) {
-    btn.classList.toggle('active', btn.dataset.actor === selectedActor.id);
+    btn.classList.toggle('active', selectedActor != null && btn.dataset.actor === selectedActor.id);
   }
   updateActorStatus();
 }
 
 function updateActorStatus() {
   const a = selectedActor;
+  if (!a) {
+    ui.actorStatus.innerHTML = 'No actor selected.';
+    return;
+  }
   const depth = `${a.z >= 0 ? '+' : '−'}${Math.abs(a.z).toFixed(2)}`;
   const lift = `${a.lift >= 0 ? '+' : '−'}${Math.abs(a.lift).toFixed(2)}`;
   const facing = a.facing > 0 ? 'right' : 'left';
   const role = a.kind === 'ragdoll' ? 'Ragdoll marionette' : 'Cutout on a stick';
-  ui.actorStatus.innerHTML = `${a.name} · ${role} · ${a.strings.length} strings<br>z ${depth} · facing ${facing} · jig lift ${lift}`;
+  const action = a.performer && a.performer.current ? ` · action ${a.performer.current.name}` : '';
+  ui.actorStatus.innerHTML = `${a.name} · ${role}${action}<br>z ${depth} · facing ${facing} · jig lift ${lift}`;
 }
 
 function selectActor(actor) {
+  if (!actor) return;
   selectedActor = actor;
   updateCastUI();
 }
 
 function cycleActor() {
-  const index = actors.indexOf(selectedActor);
-  selectActor(actors[(index + 1) % actors.length]);
+  const visible = actors.filter((actor) => actor.visible);
+  const list = visible.length ? visible : actors;
+  if (!list.length) return;
+  const index = list.indexOf(selectedActor);
+  selectActor(list[(index + 1) % list.length]);
 }
 
 function setCamera(index) {
@@ -230,7 +321,8 @@ function setCamera(index) {
 }
 
 function toggleCurtain() {
-  cancelDemo();
+  pauseShow();
+  curtain.speed = 0.42;
   curtain.toggle();
   updateCurtainUI();
 }
@@ -259,6 +351,7 @@ function isTypingTarget(target) {
 }
 
 window.addEventListener('keydown', (event) => {
+  if (presentationMode) return;
   if (isTypingTarget(event.target)) return;
   const focusedButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
   if ((event.code === 'Space' || event.code === 'Enter') && focusedButton) return;
@@ -297,7 +390,10 @@ window.addEventListener('keydown', (event) => {
   if (handled.includes(event.code)) {
     event.preventDefault();
     keys.add(event.code);
-    if (!event.repeat) cancelDemo();
+    if (!event.repeat) {
+      pauseShow();
+      selectedActor?.performer?.cancel();
+    }
   }
 });
 
@@ -334,6 +430,7 @@ function pickActor(mx, my) {
   let best = null;
   let bestNorm = 1;
   for (const actor of actors) {
+    if (!actor.visible) continue;
     const p = actorScreenAnchor(actor);
     if (!p) continue;
     const radius = Math.max(56, p.scale * (actor.kind === 'cutout' ? 1.12 : 1.08));
@@ -372,6 +469,7 @@ function endDrag(event) {
 }
 
 canvas.addEventListener('pointerdown', (event) => {
+  if (presentationMode) return;
   if (event.button !== undefined && event.button !== 0) return;
   const rect = canvas.getBoundingClientRect();
   const mx = event.clientX - rect.left;
@@ -379,8 +477,9 @@ canvas.addEventListener('pointerdown', (event) => {
   const hit = pickActor(mx, my);
   if (!hit) return;
   event.preventDefault();
-  cancelDemo();
+  pauseShow();
   selectActor(hit);
+  hit.performer?.cancel();
   const anchor = actorScreenAnchor(hit);
   drag = {
     actor: hit,
@@ -404,6 +503,7 @@ canvas.addEventListener('pointerdown', (event) => {
 });
 
 canvas.addEventListener('pointermove', (event) => {
+  if (presentationMode) return;
   const rect = canvas.getBoundingClientRect();
   if (drag && drag.pointerId === event.pointerId) {
     const actor = drag.actor;
@@ -447,6 +547,7 @@ canvas.addEventListener('lostpointercapture', (event) => {
 });
 
 canvas.addEventListener('dblclick', () => {
+  if (presentationMode) return;
   toggleFullscreen();
 });
 
@@ -464,6 +565,70 @@ ui.fullscreenBtn.addEventListener('click', () => {
   ui.fullscreenBtn.blur();
 });
 
+ui.showPlayBtn.addEventListener('click', () => {
+  manualMode = false;
+  if (show && showReady) {
+    if (show.isEnded) show.start();
+    else show.togglePause();
+    updateShowUI();
+  }
+  ui.showPlayBtn.blur();
+});
+
+ui.showRestartBtn.addEventListener('click', () => {
+  manualMode = false;
+  if (show && showReady) {
+    show.restartScene();
+    updateShowUI();
+  }
+  ui.showRestartBtn.blur();
+});
+
+ui.showPrevBtn.addEventListener('click', () => {
+  manualMode = false;
+  if (show && showReady) {
+    show.previousScene();
+    updateShowUI();
+  }
+  ui.showPrevBtn.blur();
+});
+
+ui.showNextBtn.addEventListener('click', () => {
+  manualMode = false;
+  if (show && showReady) {
+    show.nextScene();
+    updateShowUI();
+  }
+  ui.showNextBtn.blur();
+});
+
+ui.showSceneSelect.addEventListener('change', () => {
+  manualMode = false;
+  if (show && showReady) {
+    const index = Number(ui.showSceneSelect.value);
+    if (Number.isFinite(index)) {
+      show.requestScene(index);
+      updateShowUI();
+    }
+  }
+  ui.showSceneSelect.blur();
+});
+
+ui.showScriptSelect.addEventListener('change', () => initShow(ui.showScriptSelect.value));
+
+ui.soundBtn.addEventListener('click', async () => {
+  if (!sound.context) await sound.enable();
+  else if (sound.enabled) sound.mute(true);
+  else { await sound.enable(); sound.mute(false); }
+  ui.soundBtn.textContent = sound.enabled ? 'Mute audio' : 'Enable audio';
+  ui.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
+  if (show) sound.setPaused(show.paused);
+});
+ui.soundVolume.addEventListener('input', () => {
+  sound.volume = Number(ui.soundVolume.value);
+  if (sound.master) sound.master.gain.setTargetAtTime(sound.enabled ? sound.volume : 0, sound.context.currentTime, 0.03);
+});
+
 document.addEventListener('fullscreenchange', () => {
   const label = ui.fullscreenBtn.firstChild;
   if (label && label.nodeType === Node.TEXT_NODE) {
@@ -473,29 +638,15 @@ document.addEventListener('fullscreenchange', () => {
 
 window.addEventListener('resize', resize);
 
-function updateDemo() {
-  if (demoCancelled) return;
-  if (!demoOpened && time > 0.85) {
-    demoOpened = true;
-    curtain.open();
-    updateCurtainUI();
-  }
-  if (!demoScenery && time > 1.45) {
-    demoScenery = true;
-    stage.setSceneryPreset('storybook');
-    activePresetId = 'storybook';
-    updateSceneryUI();
-  }
-}
-
 let lastTime = performance.now();
 
 function frame(now) {
   const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
   lastTime = now;
-  time += dt;
+  const advancing = !show?.paused || manualMode;
+  if (advancing) time += dt;
 
-  updateDemo();
+  if (show && showReady) show.update(dt);
   applyKeyboardInput();
   if (drag) {
     if (performance.now() - drag.lastMoveTime > 110) {
@@ -503,22 +654,110 @@ function frame(now) {
     }
   }
   rig.update(dt);
-  stage.update(dt);
-  curtain.update(dt);
-  for (const actor of actors) actor.update(dt);
+  fitStageCamera();
+  if (advancing) {
+    stage.update(dt);
+    curtain.update(dt);
+    for (const actor of actors) actor.update(dt);
+    if (show && showReady) show.updateProps(dt);
+  }
 
   renderer.begin(rig.camera);
   const items = [];
   for (const actor of actors) actor.buildItems(renderer, items);
-  stage.render(renderer, items, curtain, time);
+  if (show && showReady) show.buildItems(renderer, items);
+  stage.render(renderer, items, curtain, time, actors, show?.dialogue);
 
   statusClock += dt;
   if (statusClock > 0.12) {
     statusClock = 0;
     updateActorStatus();
+    updateCurtainUI();
+    updateShowUI();
   }
 
   requestAnimationFrame(frame);
+}
+
+const fallbackScript = {
+  title: 'Free Play',
+  loop: true,
+  curtain: { openDuration: 0.01, closeDuration: 0.01 },
+  scenes: [
+    {
+      name: 'Free Play',
+      duration: 3600,
+      scenery: 'storybook',
+      camera: 'front',
+      props: [],
+      actors: [
+        { name: 'Pip', type: 'marionette', x: -1.75, z: 2.45, facing: 'right' },
+        { name: 'Corvus', type: 'cutout', x: 2.1, z: 2.72, y: 2.95, width: 2.02, facing: 'left' }
+      ]
+    }
+  ]
+};
+
+async function loadScript(path) {
+  try {
+    const response = await fetch(`/scripts/${path}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    if (presentationMode) throw error;
+    console.warn(`Could not load scripts/${path}; falling back to free play.`, error);
+    return fallbackScript;
+  }
+}
+
+async function initShow(path = ui.showScriptSelect.value) {
+  showReady = false;
+  sound.stop();
+  sound.setPaused(false);
+  ui.showScriptSelect.disabled = true;
+  try {
+    const script = await loadScript(path);
+    if (presentationMode) script.loop = false;
+    show = new ShowDirector({
+      script,
+      stage,
+      curtain,
+      rig,
+      textures: puppetTextures,
+      stickTexture,
+      sound,
+      callbacks: {
+        setCamera: (camera) => setCamera(camera),
+        onScenery: (presetId) => {
+          activePresetId = presetId;
+          updateSceneryUI();
+        },
+        onSceneChange: (scene, sceneActors, sceneProps) => {
+          endDrag(null);
+          manualMode = false;
+          actors = sceneActors;
+          props = sceneProps;
+          renderCastUI();
+          populateSceneSelect();
+          updateShowUI();
+        },
+        onPhase: () => updateShowUI()
+      }
+    });
+    showReady = true;
+    curtain.close();
+    curtain.progress = 0;
+    curtain.openEase = 0;
+    populateSceneSelect();
+    show.start();
+    updateShowUI();
+  } catch (error) {
+    console.error('Could not start the show script:', error);
+    showReady = false;
+    ui.showStatus.textContent = `Script error: ${error.message}`;
+  } finally {
+    ui.showScriptSelect.disabled = false;
+  }
 }
 
 buildUI();
@@ -528,16 +767,21 @@ activePresetId = 'empty';
 updateSceneryUI();
 updateCameraUI();
 updateCurtainUI();
-updateCastUI();
+renderCastUI();
+updateShowUI();
 
 window.theatre = {
   renderer,
   rig,
   stage,
   curtain,
-  actors,
-  pip,
-  corvus,
+  sound,
+  get actors() { return actors; },
+  get props() { return props; },
+  get show() { return show; },
+  presentationMode,
+  get pip() { return actors.find((actor) => actor.name === 'Pip') || null; },
+  get corvus() { return actors.find((actor) => actor.name === 'Corvus') || null; },
   selectActor,
   setCamera,
   toggleCurtain,
@@ -545,3 +789,14 @@ window.theatre = {
 };
 
 requestAnimationFrame(frame);
+if (presentationMode) {
+  try {
+    const path = resolveShowPath(requestedShow);
+    initShow(path);
+  } catch (error) { console.error('Could not select presentation show:', error); }
+  // Browsers require a gesture to unlock sound; there is no overlay or control UI.
+  const unlock = () => { sound.enable().then(() => sound.setPaused(show?.paused ?? false)).catch(console.warn); };
+  window.addEventListener('pointerdown', unlock, { once: true });
+  window.addEventListener('keydown', unlock, { once: true });
+  sound.enable().catch(() => {});
+} else initShow();

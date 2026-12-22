@@ -1,0 +1,631 @@
+import { RagdollActor, CutoutActor } from '../actors/actors.js';
+import { createPerformer, normalizeActionSpec } from '../actors/performance.js';
+import { createProps } from '../scene/props.js';
+import { SCENERY_PRESETS } from '../scene/scenery.js';
+import { normalizeLighting } from '../scene/lighting.js';
+import { DialogueCards, normalizeDialogue } from '../scene/dialogue.js';
+import { normalizeSound } from '../audio/sound.js';
+
+const TYPE_ALIASES = {
+  marionette: 'ragdoll',
+  puppet: 'ragdoll',
+  ragdoll: 'ragdoll',
+  limbed: 'ragdoll',
+  cutout: 'cutout',
+  crow: 'cutout',
+  bird: 'cutout',
+  stick: 'cutout',
+  flat: 'cutout'
+};
+
+function slugify(value) {
+  return String(value ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'actor';
+}
+
+function normalizeFacing(value) {
+  if (value == null) return 1;
+  if (typeof value === 'number') return value < 0 ? -1 : 1;
+  const s = String(value).toLowerCase().trim();
+  if (s === '-1' || s.startsWith('l')) return -1;
+  return 1;
+}
+
+export function normalizeScript(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('Script JSON must be an object with a "scenes" array.');
+  }
+  const scenesRaw = Array.isArray(raw.scenes) ? raw.scenes : null;
+  if (!scenesRaw || scenesRaw.length === 0) {
+    throw new Error('Script must define at least one scene in "scenes".');
+  }
+  const title = raw.title ? String(raw.title) : 'Untitled Show';
+  const globalCurtain = normalizeCurtain(raw.curtain, {});
+  const scenes = scenesRaw.map((scene, index) => normalizeScene(scene, index, globalCurtain));
+  return {
+    title,
+    loop: raw.loop === true,
+    curtain: globalCurtain,
+    scenes
+  };
+}
+
+function normalizeCurtain(curtain, fallback) {
+  const base = {
+    openDuration: fallback.openDuration ?? 1.6,
+    closeDuration: fallback.closeDuration ?? 1.4
+  };
+  if (!curtain || typeof curtain !== 'object') return base;
+  if (curtain.openDuration != null) {
+    const v = Number(curtain.openDuration);
+    if (Number.isFinite(v) && v >= 0) base.openDuration = v;
+  }
+  if (curtain.closeDuration != null) {
+    const v = Number(curtain.closeDuration);
+    if (Number.isFinite(v) && v >= 0) base.closeDuration = v;
+  }
+  if (curtain.open != null && curtain.openDuration == null) {
+    const v = Number(curtain.open);
+    if (Number.isFinite(v) && v >= 0) base.openDuration = v;
+  }
+  if (curtain.close != null && curtain.closeDuration == null) {
+    const v = Number(curtain.close);
+    if (Number.isFinite(v) && v >= 0) base.closeDuration = v;
+  }
+  return base;
+}
+
+function normalizeScene(scene, index, globalCurtain) {
+  if (!scene || typeof scene !== 'object') {
+    throw new Error(`Scene ${index + 1} must be an object.`);
+  }
+  const name = String(scene.name ?? scene.title ?? scene.id ?? `Scene ${index + 1}`);
+  const id = scene.id ? String(scene.id) : slugify(name);
+
+  let scenery = scene.scenery ?? scene.sceneryPreset ?? scene.preset ?? 'empty';
+  if (scenery && typeof scenery === 'object') scenery = scenery.preset ?? scenery.id ?? 'empty';
+  scenery = String(scenery);
+  if (!SCENERY_PRESETS.some((p) => p.id === scenery)) {
+    console.warn(`Scene "${name}" references unknown scenery preset "${scenery}", using "empty".`);
+    scenery = 'empty';
+  }
+
+  const camera = scene.camera != null ? scene.camera : null;
+  const curtain = normalizeCurtain(scene.curtain, globalCurtain);
+  const lighting = normalizeLighting(scene.lighting ?? { mode: 'full', color: '#ffffff' });
+  const lightingCues = (scene.lightingCues ?? []).map(normalizeLighting).sort((a,b)=>a.at-b.at);
+
+  const actorsRaw = Array.isArray(scene.actors) ? scene.actors : [];
+  const actors = [];
+  const names = new Set();
+  const ids = new Set();
+  actorsRaw.forEach((actor, actorIndex) => {
+    const normalized = normalizeActor(actor, actorIndex, name);
+    const lowerName = normalized.name.toLowerCase();
+    if (names.has(lowerName)) {
+      throw new Error(`Scene "${name}" has more than one actor named "${normalized.name}".`);
+    }
+    names.add(lowerName);
+    let actorId = normalized.id;
+    if (!actorId || ids.has(actorId)) {
+      actorId = `${slugify(normalized.name)}-${actorIndex + 1}`;
+    }
+    ids.add(actorId);
+    normalized.id = actorId;
+    actors.push(normalized);
+  });
+
+  const propsRaw = Array.isArray(scene.props) ? scene.props : [];
+  const props = propsRaw.map((prop, propIndex) => normalizeProp(prop, propIndex, name));
+  const dialogue = [
+    ...(scene.dialogue ?? []),
+    ...actorsRaw.flatMap(actor => (actor.dialogue ?? []).map(cue => ({ ...cue, actor: actor.name })))
+  ].map(normalizeDialogue).sort((a,b) => a.at-b.at);
+  for (const cue of dialogue) {
+    if (!actors.some(a => a.name.toLowerCase() === String(cue.actor).toLowerCase() || a.id === cue.actor)) throw new Error(`Scene "${name}" dialogue references unknown actor "${cue.actor}".`);
+  }
+  const soundCues = (scene.soundCues ?? []).map(normalizeSound).sort((a,b) => a.at-b.at);
+  const music = scene.music ?? null;
+  if (music && (!Number.isFinite(Number(music.volume ?? 0.3)) || Number(music.volume ?? 0.3) < 0 || Number(music.volume ?? 0.3) > 1 || !Number.isFinite(Number(music.tempo ?? 104)) || Number(music.tempo ?? 104) <= 0)) throw new Error(`Scene "${name}" has invalid music settings.`);
+  for (const cue of [lighting, ...lightingCues]) for (const spot of cue.spots) {
+    if (spot.actor && !actors.some(a => a.name.toLowerCase() === String(spot.actor).toLowerCase() || a.id === spot.actor)) {
+      throw new Error(`Scene "${name}" spotlight references unknown actor "${spot.actor}".`);
+    }
+  }
+
+  let maxEnd = 0;
+  for (const cue of [...dialogue, ...soundCues]) maxEnd = Math.max(maxEnd, cue.at + cue.duration);
+  for (const cue of lightingCues) maxEnd = Math.max(maxEnd, cue.at + cue.duration);
+  for (const actor of actors) {
+    for (const action of actor.actions) {
+      maxEnd = Math.max(maxEnd, action.at + action.duration);
+    }
+  }
+
+  let duration;
+  if (scene.duration != null) {
+    duration = Number(scene.duration);
+    if (!Number.isFinite(duration) || duration <= 0) {
+      throw new Error(`Scene "${name}" has an invalid "duration".`);
+    }
+    if (maxEnd > duration + 0.02) {
+      console.warn(`Scene "${name}" duration ${duration}s is shorter than its last action (${maxEnd.toFixed(2)}s); extending.`);
+      duration = maxEnd + 0.15;
+    }
+  } else {
+    duration = Math.max(1.5, maxEnd + 0.8);
+  }
+
+  return {
+    id,
+    name,
+    duration,
+    scenery,
+    camera,
+    curtain,
+    lighting,
+    lightingCues,
+    dialogue,
+    soundCues,
+    music,
+    actors,
+    props,
+    source: scene
+  };
+}
+
+function normalizeActor(actor, index, sceneName) {
+  if (!actor || typeof actor !== 'object') {
+    throw new Error(`Scene "${sceneName}" actor ${index + 1} must be an object.`);
+  }
+  const name = actor.name != null ? String(actor.name).trim() : (actor.id != null ? String(actor.id).trim() : '');
+  if (!name) {
+    throw new Error(`Scene "${sceneName}" actor ${index + 1} needs a "name".`);
+  }
+  const typeRaw = actor.type ?? actor.kind ?? (
+    String(actor.actor ?? actor.puppet ?? '').toLowerCase() === 'crow' ? 'cutout' : 'marionette'
+  );
+  const typeKey = String(typeRaw).toLowerCase().trim();
+  const type = TYPE_ALIASES[typeKey];
+  if (!type) {
+    throw new Error(`Scene "${sceneName}" actor "${name}" has unknown type "${typeRaw}". Use "marionette" or "cutout".`);
+  }
+  const x = actor.x != null ? Number(actor.x) : 0;
+  const z = actor.z != null ? Number(actor.z) : 2.2;
+  if (!Number.isFinite(x) || !Number.isFinite(z)) {
+    throw new Error(`Scene "${sceneName}" actor "${name}" has invalid x/z position.`);
+  }
+  const y = actor.y != null ? Number(actor.y) : (type === 'cutout' ? 2.95 : null);
+  if (y != null && !Number.isFinite(y)) {
+    throw new Error(`Scene "${sceneName}" actor "${name}" has an invalid y position.`);
+  }
+  const width = actor.width != null ? Number(actor.width) : (type === 'cutout' ? 2.02 : null);
+  if (width != null && (!Number.isFinite(width) || width <= 0)) {
+    throw new Error(`Scene "${sceneName}" actor "${name}" has an invalid width.`);
+  }
+  const hidden = actor.hidden === true || actor.startHidden === true || actor.offstage === true || Boolean(actor.offstage);
+  const actionsRaw = Array.isArray(actor.actions) ? actor.actions : [];
+  const actions = actionsRaw.map((action, actionIndex) => {
+    try {
+      return normalizeActionSpec(action);
+    } catch (error) {
+      throw new Error(`Scene "${sceneName}" actor "${name}" action ${actionIndex + 1}: ${error.message}`);
+    }
+  }).sort((a, b) => a.at - b.at);
+
+  return {
+    id: actor.id != null ? slugify(actor.id) : slugify(name),
+    name,
+    type,
+    character: actor.character ?? actor.puppet ?? 'pip',
+    x,
+    y,
+    z,
+    width,
+    facing: normalizeFacing(actor.facing),
+    visible: actor.visible !== false && !hidden,
+    carryHand: actor.carryHand === 'left' ? 'left' : 'right',
+    actions
+  };
+}
+
+function normalizeProp(prop, index, sceneName) {
+  if (!prop || typeof prop !== 'object') {
+    throw new Error(`Scene "${sceneName}" prop ${index + 1} must be an object.`);
+  }
+  const name = prop.name != null ? String(prop.name) : `Prop ${index + 1}`;
+  const type = prop.type ?? prop.kind ?? 'letter';
+  const x = prop.x != null ? Number(prop.x) : 0;
+  const z = prop.z != null ? Number(prop.z) : 1.6;
+  const y = prop.y != null ? Number(prop.y) : 0;
+  const width = prop.width != null ? Number(prop.width) : null;
+  if (width != null && (!Number.isFinite(width) || width <= 0)) {
+    throw new Error(`Scene "${sceneName}" prop "${name}" has an invalid width.`);
+  }
+  if (![x, y, z].every(Number.isFinite)) {
+    throw new Error(`Scene "${sceneName}" prop "${name}" has an invalid position.`);
+  }
+  return {
+    ...prop,
+    id: prop.id != null ? slugify(prop.id) : slugify(name),
+    name,
+    type: String(type),
+    x,
+    y,
+    z,
+    width
+  };
+}
+
+export class ShowDirector {
+  constructor(options) {
+    this.script = normalizeScript(options.script);
+    this.stage = options.stage;
+    this.curtain = options.curtain;
+    this.rig = options.rig;
+    this.textures = options.textures;
+    this.stickTexture = options.stickTexture;
+    this.callbacks = options.callbacks || {};
+    this.sound = options.sound ?? null;
+    this.dialogue = new DialogueCards();
+    this.actors = [];
+    this.props = [];
+    this.schedules = [];
+    this.scene = null;
+    this.sceneIndex = -1;
+    this.state = 'idle';
+    this.sceneTime = 0;
+    this.elapsed = 0;
+    this.paused = false;
+    this.pendingSceneIndex = null;
+    this.ctx = null;
+  }
+
+  get sceneCount() {
+    return this.script.scenes.length;
+  }
+
+  get currentScene() {
+    return this.scene;
+  }
+
+  get progress() {
+    if (!this.scene || this.scene.duration <= 0) return 0;
+    return Math.min(1, Math.max(0, this.sceneTime / this.scene.duration));
+  }
+
+  get isEnded() {
+    return this.state === 'ended';
+  }
+
+  start() {
+    this.paused = false;
+    this.beginScene(0);
+  }
+
+  makeContext() {
+    return {
+      actors: this.actors,
+      props: this.props,
+      getActor: (name) => this.findActor(name),
+      lighting: this.stage.lighting
+    };
+  }
+
+  findActor(name) {
+    if (!name) return null;
+    const key = String(name).trim().toLowerCase();
+    return this.actors.find((actor) =>
+      actor.name.toLowerCase() === key || actor.id.toLowerCase() === key
+    ) || null;
+  }
+
+  createActor(def) {
+    let actor;
+    if (def.type === 'ragdoll') {
+      actor = new RagdollActor({
+        id: def.id,
+        name: def.name,
+        x: def.x,
+        z: def.z,
+        facing: def.facing,
+        visible: def.visible,
+        carryHand: def.carryHand,
+        textures: this.textures[def.character] || this.textures.pip
+      });
+      actor.homeX = def.x;
+      actor.homeZ = def.z;
+      actor.homeY = 0.88;
+    } else {
+      const y = def.y ?? 2.95;
+      actor = new CutoutActor({
+        id: def.id,
+        name: def.name,
+        x: def.x,
+        z: def.z,
+        y,
+        width: def.width ?? 2.02,
+        facing: def.facing,
+        visible: def.visible,
+        carryHand: def.carryHand,
+        texture: this.textures.crow,
+        stickTexture: this.stickTexture
+      });
+      actor.homeX = def.x;
+      actor.homeZ = def.z;
+      actor.homeY = y;
+    }
+    actor.performer = createPerformer(actor);
+    actor.character = def.character;
+    return actor;
+  }
+
+  loadScene(index) {
+    const scene = this.script.scenes[index];
+    if (!scene) return;
+    this.sceneIndex = index;
+    this.scene = scene;
+    this.sceneTime = 0;
+    this.elapsed = 0;
+    this.pendingSceneIndex = null;
+    this.stage.setSceneryPreset(scene.scenery, true);
+    this.stage.lighting.reset(scene.lighting);
+    this.dialogue.reset();
+    this.nextDialogue = 0;
+    this.nextSoundCue = 0;
+    this.sound?.setMusic(scene.music);
+    this.nextLightingCue = 0;
+    this.saberContacts = new Map();
+    if (this.callbacks.onScenery) this.callbacks.onScenery(scene.scenery);
+    this.actors = scene.actors.map((def) => this.createActor(def));
+    this.props = createProps(scene.props);
+    for (let i = 0; i < scene.props.length; i++) {
+      const def = scene.props[i];
+      if (!def.carriedBy) continue;
+      const carrier = this.findActor(def.carriedBy);
+      if (!carrier) throw new Error(`Prop "${def.name}" references unknown carrier "${def.carriedBy}".`);
+      const prop = this.props[i];
+      prop.carriedBy = carrier;
+      carrier.carriedProp = prop;
+      carrier.carryHand = def.hand === 'left' ? 'left' : 'right';
+      const point = carrier.getCarryPoint();
+      prop.renderX = point.x; prop.renderY = point.y; prop.renderZ = point.z + 0.06;
+    }
+    this.ctx = this.makeContext();
+    this.schedules = scene.actors.map((def) => ({
+      actions: def.actions,
+      next: 0
+    }));
+    if (scene.camera != null && this.callbacks.setCamera) {
+      this.callbacks.setCamera(scene.camera);
+    }
+    if (this.callbacks.onSceneChange) {
+      this.callbacks.onSceneChange(scene, this.actors, this.props);
+    }
+  }
+
+  beginScene(index) {
+    this.loadScene(index);
+    const scene = this.scene;
+    if (!scene) return;
+    this.state = 'opening';
+    const openDuration = Math.max(0, scene.curtain.openDuration);
+    this.curtain.speed = openDuration > 0.01 ? 1 / openDuration : 100;
+    this.curtain.open();
+    if (openDuration <= 0.01) {
+      this.curtain.progress = 1;
+      this.curtain.openEase = 1;
+    }
+    if (this.callbacks.onPhase) this.callbacks.onPhase('opening', scene, this);
+  }
+
+  requestScene(index) {
+    const count = this.sceneCount;
+    if (count === 0 || !Number.isFinite(index)) return;
+    this.setPaused(false);
+    const target = ((Math.round(index) % count) + count) % count;
+    if (this.state === 'idle' || this.state === 'ended') {
+      this.paused = false;
+      this.beginScene(target);
+      return;
+    }
+    if (this.state === 'opening' && this.curtain.progress < 0.03) {
+      this.pendingSceneIndex = null;
+      this.paused = false;
+      this.beginScene(target);
+      return;
+    }
+    this.pendingSceneIndex = target;
+    this.state = 'closing';
+    const scene = this.scene;
+    const closeDuration = Math.max(0, scene?.curtain?.closeDuration ?? this.script.curtain.closeDuration ?? 1.4);
+    this.curtain.speed = closeDuration > 0.01 ? 1 / closeDuration : 100;
+    if (closeDuration <= 0.01) {
+      this.curtain.close();
+      this.curtain.progress = 0;
+      this.curtain.openEase = 0;
+    } else {
+      this.curtain.close();
+    }
+    if (this.callbacks.onPhase) this.callbacks.onPhase('closing', scene, this);
+  }
+
+  restartScene() {
+    if (this.sceneIndex < 0) return;
+    this.paused = false;
+    this.requestScene(this.sceneIndex);
+  }
+
+  nextScene() {
+    if (this.sceneCount === 0) return;
+    this.paused = false;
+    const next = this.sceneIndex + 1;
+    if (next >= this.sceneCount) {
+      if (this.script.loop) this.requestScene(0);
+      else if (this.sceneIndex >= 0) this.restartScene();
+      return;
+    }
+    this.requestScene(next);
+  }
+
+  previousScene() {
+    if (this.sceneCount === 0) return;
+    this.paused = false;
+    const prev = this.sceneIndex - 1;
+    this.requestScene(prev < 0 ? this.sceneCount - 1 : prev);
+  }
+
+  togglePause() {
+    if (this.state === 'ended') {
+      this.start();
+      return false;
+    }
+    return this.setPaused(!this.paused);
+  }
+
+  setPaused(value) {
+    const next = Boolean(value);
+    if (this.paused === next) return this.paused;
+    this.paused = next;
+    this.sound?.setPaused(next);
+    for (const actor of this.actors) actor.performer.paused = next;
+    if (this.callbacks.onPhase) this.callbacks.onPhase('paused', this.scene, this);
+    return this.paused;
+  }
+
+  startDueActions() {
+    while (this.nextDialogue < this.scene.dialogue.length && this.scene.dialogue[this.nextDialogue].at <= this.sceneTime + 1e-5) {
+      const cue = this.scene.dialogue[this.nextDialogue++];
+      this.dialogue.start(cue, this.findActor(cue.actor));
+    }
+    while (this.nextSoundCue < this.scene.soundCues.length && this.scene.soundCues[this.nextSoundCue].at <= this.sceneTime + 1e-5) {
+      this.sound?.effect(this.scene.soundCues[this.nextSoundCue++]);
+    }
+    while (this.nextLightingCue < this.scene.lightingCues.length && this.scene.lightingCues[this.nextLightingCue].at <= this.sceneTime + 1e-5) {
+      this.stage.lighting.cue(this.scene.lightingCues[this.nextLightingCue++]);
+    }
+    for (let i = 0; i < this.actors.length; i++) {
+      const schedule = this.schedules[i];
+      if (!schedule) continue;
+      const actor = this.actors[i];
+      while (schedule.next < schedule.actions.length && schedule.actions[schedule.next].at <= this.sceneTime + 1e-5) {
+        const spec = schedule.actions[schedule.next];
+        schedule.next++;
+        if (actor.performer) actor.performer.start(spec, this.ctx);
+      }
+    }
+  }
+
+  advanceScene() {
+    if (this.pendingSceneIndex != null) {
+      const target = this.pendingSceneIndex;
+      this.pendingSceneIndex = null;
+      this.beginScene(target);
+      return;
+    }
+    const next = this.sceneIndex + 1;
+    if (next < this.sceneCount) {
+      this.beginScene(next);
+    } else if (this.script.loop) {
+      this.beginScene(0);
+    } else {
+      this.state = 'ended';
+      this.sound?.stop();
+      if (this.callbacks.onPhase) this.callbacks.onPhase('ended', this.scene, this);
+    }
+  }
+
+  update(dt) {
+    if (this.paused || this.state === 'idle' || this.state === 'ended') return;
+    const step = Math.min(dt, 0.1);
+    this.elapsed += step;
+    if (this.state === 'opening') {
+      const openDuration = this.scene?.curtain?.openDuration ?? 0;
+      if (this.curtain.progress >= 0.995 || openDuration <= 0.01) {
+        this.state = 'performing';
+        this.sceneTime = 0;
+        if (this.callbacks.onPhase) this.callbacks.onPhase('performing', this.scene, this);
+        this.startDueActions();
+      }
+      return;
+    }
+    if (this.state === 'performing') {
+      this.sceneTime += step;
+      this.startDueActions();
+      if (this.sceneTime >= this.scene.duration) {
+        this.sceneTime = this.scene.duration;
+        this.state = 'closing';
+        const closeDuration = Math.max(0, this.scene.curtain.closeDuration);
+        this.curtain.speed = closeDuration > 0.01 ? 1 / closeDuration : 100;
+        if (closeDuration <= 0.01) {
+          this.curtain.close();
+          this.curtain.progress = 0;
+          this.curtain.openEase = 0;
+        } else {
+          this.curtain.close();
+        }
+        if (this.callbacks.onPhase) this.callbacks.onPhase('closing', this.scene, this);
+      }
+      return;
+    }
+    if (this.state === 'closing') {
+      const closeDuration = this.scene?.curtain?.closeDuration ?? 1.4;
+      if (this.curtain.progress <= 0.005 || closeDuration <= 0.01) {
+        this.advanceScene();
+      }
+    }
+  }
+
+  updateProps(dt) {
+    for (const prop of this.props) prop.update(dt);
+    this.stage.lighting.update(dt);
+    this.dialogue.update(dt);
+    this.sound?.update(dt);
+    const sabers = this.props.filter(p => p.grip && p.carriedBy?.visible);
+    for (let i=0;i<sabers.length;i++) for (let j=i+1;j<sabers.length;j++) {
+      const a=sabers[i], b=sabers[j];
+      const A=a.getBladeSegment(), B=b.getBladeSegment();
+      const hit=bladeContact(A,B);
+      const key=`${a.id}:${b.id}`, old=this.saberContacts.get(key) ?? { touching:false, time:-10 };
+      if (hit && !old.touching && this.elapsed-old.time>0.25) {
+        this.stage.lighting.flash({ color:'#dcefff', duration:0.18, intensity:0.9, point:hit });
+        this.sound?.effect({ effect:'saberClash', volume:0.7, duration:0.25 });
+        old.time=this.elapsed;
+      }
+      old.touching=Boolean(hit);this.saberContacts.set(key,old);
+    }
+  }
+
+  buildItems(renderer, items) {
+    for (const prop of this.props) prop.buildItems(renderer, items);
+  }
+
+  getStatus() {
+    const scene = this.scene;
+    return {
+      title: this.script.title,
+      state: this.state,
+      paused: this.paused,
+      sceneIndex: this.sceneIndex,
+      sceneCount: this.sceneCount,
+      sceneName: scene ? scene.name : '',
+      sceneTime: this.sceneTime,
+      duration: scene ? scene.duration : 0,
+      progress: this.progress
+    };
+  }
+}
+
+function bladeContact(a,b) {
+  if (Math.abs(a.base[2]-b.base[2])>0.6) return null;
+  const cross=(x,y)=>x[0]*y[1]-x[1]*y[0];
+  const r=a.tip.map((v,i)=>v-a.base[i]),s=b.tip.map((v,i)=>v-b.base[i]);
+  const delta=b.base.map((v,i)=>v-a.base[i]),den=cross(r,s);
+  if(Math.abs(den)<1e-6)return null;
+  const t=cross(delta,s)/den,u=cross(delta,r)/den;
+  if(t<0||t>1||u<0||u>1)return null;
+  return a.base.map((v,i)=>v+r[i]*t);
+}

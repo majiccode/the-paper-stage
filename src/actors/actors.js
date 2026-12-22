@@ -10,12 +10,23 @@ class Actor {
     this.name = options.name;
     this.kind = options.kind;
     this.x = options.x;
+    this.homeX = options.homeX ?? options.x;
     this.y = options.y ?? 0;
+    this.homeY = options.homeY ?? options.y ?? 0;
     this.z = options.z;
-    this.targetX = options.x;
-    this.targetZ = options.z;
-    this.jigX = options.x;
-    this.facing = 1;
+    this.homeZ = options.homeZ ?? options.z;
+    this.targetX = this.homeX;
+    this.targetZ = this.homeZ;
+    this.jigX = this.homeX;
+    this.facing = options.facing ?? 1;
+    this.visible = options.visible ?? true;
+    this.performer = null;
+    this.carriedProp = null;
+    this.carryHand = options.carryHand ?? 'right';
+    this.scriptedMoving = false;
+    this.scriptedMoveDir = 0;
+    this.gaitRate = 8.4;
+    this.maxStep = 3.3;
     this.lift = 0;
     this.liftTarget = 0;
     this.pullL = 0;
@@ -53,21 +64,27 @@ class Actor {
 
     const dragMove = this.dragActive ? this.dragMoving : 0;
     if (dragMove !== 0) this.moveDir = dragMove;
+    if (this.scriptedMoving) this.moveDir = this.scriptedMoveDir;
 
     const dx = this.targetX - this.jigX;
-    const maxStep = (this.dragActive ? 20 : 3.3) * dt;
+    const maxStep = (this.dragActive ? 20 : this.maxStep) * dt;
     this.jigX += clamp(dx, -maxStep, maxStep);
     this.z += (this.targetZ - this.z) * Math.min(1, dt * 4.2);
     this.lift += (this.liftTarget - this.lift) * Math.min(1, dt * 6.5);
     this.pullL += (this.pullLTarget - this.pullL) * Math.min(1, dt * (this.pullLTarget > this.pullL ? 11 : 5.5));
     this.pullR += (this.pullRTarget - this.pullR) * Math.min(1, dt * (this.pullRTarget > this.pullR ? 11 : 5.5));
 
-    const moving =
+    const scriptedMove = this.scriptedMoving && this.scriptedMoveDir !== 0;
+    const moving = scriptedMove ||
       (inp.moveX !== 0 && Math.abs(this.targetX - this.jigX) > 0.025) ||
       dragMove !== 0;
     const gaitTarget = moving ? 1 : 0;
     this.gait += (gaitTarget - this.gait) * Math.min(1, dt * 5.5);
-    this.gaitPhase += dt * (moving ? 8.4 : 2.2);
+    this.gaitPhase += dt * (moving ? this.gaitRate : 2.2);
+  }
+
+  updatePerformer(dt) {
+    if (this.performer && !this.performer.paused) this.performer.update(dt);
   }
 
   runPhysics(dt, fn) {
@@ -129,8 +146,11 @@ export class RagdollActor extends Actor {
       this.partList.push(p);
     }
     this.x = this.parts.pelvis.x;
+    this.poseTargets = null;
+    this.poseStrength = 0.16;
     this.constraints = [];
     this.buildConstraints();
+    this.homeY = 0.88;
     this.attachMap = {
       head: 'head',
       back: 'chest',
@@ -194,6 +214,55 @@ export class RagdollActor extends Actor {
     add('hipR', 'footR', 0.55, 'max');
   }
 
+  setPoseTargets(targets, strength = 0.16) {
+    this.poseTargets = targets;
+    this.poseStrength = strength;
+  }
+
+  clearPoseTargets() {
+    this.poseTargets = null;
+  }
+
+  teleport(x, z, options = {}) {
+    for (const [name, lx, ly] of this.pose) {
+      const p = this.parts[name];
+      const py = options.y != null ? options.y + (ly - 0.88) : ly;
+      p.x = p.px = x + lx;
+      p.y = p.py = py;
+    }
+    this.targetX = this.jigX = x;
+    this.targetZ = this.z = z;
+    this.lift = this.liftTarget = 0;
+    this.pullL = this.pullLTarget = 0;
+    this.pullR = this.pullRTarget = 0;
+    this.gait = 0;
+    this.moveDir = 0;
+    this.scriptedMoving = false;
+    this.scriptedMoveDir = 0;
+    this.maxStep = 3.3;
+    this.gaitRate = 8.4;
+    this.poseTargets = null;
+    this.x = x;
+    this.y = this.parts.pelvis.y;
+    for (const str of this.strings) {
+      str.resetRope(str.anchorFor(this), this.getAttachPoint(str), str.baseLength);
+    }
+  }
+
+  getHandPosition(side = 'right') {
+    const p = this.parts[side === 'left' ? 'handL' : 'handR'];
+    return { x: p.x, y: p.y, z: this.z };
+  }
+
+  getCarryPoint() {
+    const p = this.getHandPosition(this.carryHand);
+    return { x: p.x, y: p.y + 0.13, z: p.z };
+  }
+
+  getReceivePoint() {
+    return { x: this.x + this.facing * 0.32, y: this.y + 0.34, z: this.z };
+  }
+
   getAttachPoint(str) {
     const p = this.parts[this.attachMap[str.name]];
     return { x: p.x, y: p.y };
@@ -208,6 +277,8 @@ export class RagdollActor extends Actor {
 
   update(dt) {
     this.time += dt;
+    this.updatePerformer(dt);
+    if (!this.visible) return;
     this.applyInput(dt);
     this.runPhysics(dt, (h) => this.substep(h));
     this.x = this.parts.pelvis.x;
@@ -244,6 +315,22 @@ export class RagdollActor extends Actor {
       this.parts.kneeR.x += kick * swingR * 0.35;
       this.parts.handL.x -= kick * swingL * 0.16;
       this.parts.handR.x -= kick * swingR * 0.16;
+    }
+
+    if (this.poseTargets) {
+      const strength = this.poseStrength ?? 0.16;
+      for (const name in this.poseTargets) {
+        const part = this.parts[name];
+        const target = this.poseTargets[name];
+        if (!part || !target) continue;
+        const k = target.k ?? strength;
+        const dx = (target.x - part.x) * k;
+        const dy = (target.y - part.y) * k;
+        part.x += dx;
+        part.y += dy;
+        part.px += dx * 0.4;
+        part.py += dy * 0.4;
+      }
     }
 
     const iterations = 8;
@@ -289,11 +376,12 @@ export class RagdollActor extends Actor {
         p.px += (p.x - p.px) * -0.18;
         p.px = p.px * 0.92 + p.x * 0.08;
       }
-      if (p.x < -6.7) {
-        p.x = -6.7;
+      const limit = this.performer?.current || this.performer?.held ? STAGE.halfWidth + 4 : 6.7;
+      if (p.x < -limit) {
+        p.x = -limit;
         p.px = p.x + (p.px - p.x) * -0.15;
-      } else if (p.x > 6.7) {
-        p.x = 6.7;
+      } else if (p.x > limit) {
+        p.x = limit;
         p.px = p.x + (p.px - p.x) * -0.15;
       }
     }
@@ -348,6 +436,7 @@ export class RagdollActor extends Actor {
   }
 
   buildItems(renderer, items) {
+    if (!this.visible) return;
     const T = this.textures;
     const P = this.parts;
     const z = this.z;
@@ -358,6 +447,7 @@ export class RagdollActor extends Actor {
       items.push({
         z: zOrder,
         order: 4,
+        shadow: { texture, corners },
         draw: () => renderer.drawSpriteCard(texture, corners, thickness, edgeColor)
       });
     };
@@ -397,7 +487,9 @@ export class CutoutActor extends Actor {
       right: { x: this.x + this.sep, y: cy, px: this.x + this.sep, py: cy, radius: 0.3, invMass: 1 }
     };
     this.y = cy;
+    this.homeY = cy;
     this.angle = 0;
+    this.scriptedRoot = null;
     this.liftTarget = 0;
     this.walkSpeed = 1.35;
     this.depthSpeed = 1.05;
@@ -422,6 +514,55 @@ export class CutoutActor extends Actor {
     const upx = -uy;
     const upy = ux;
     return { cx, cy, ux, uy, upx, upy, len };
+  }
+
+  setRootTarget(target) {
+    this.scriptedRoot = target;
+  }
+
+  clearRootTarget() {
+    this.scriptedRoot = null;
+  }
+
+  teleport(x, z, options = {}) {
+    const cy = options.y ?? this.y ?? this.homeY;
+    const L = this.parts.left;
+    const R = this.parts.right;
+    L.x = L.px = x - this.sep;
+    L.y = L.py = cy;
+    R.x = R.px = x + this.sep;
+    R.y = R.py = cy;
+    this.targetX = this.jigX = x;
+    this.targetZ = this.z = z;
+    this.lift = this.liftTarget = 0;
+    this.pullL = this.pullLTarget = 0;
+    this.pullR = this.pullRTarget = 0;
+    this.gait = 0;
+    this.moveDir = 0;
+    this.scriptedMoving = false;
+    this.scriptedMoveDir = 0;
+    this.scriptedRoot = null;
+    this.maxStep = 3.3;
+    this.gaitRate = 8.4;
+    this.x = x;
+    this.y = cy;
+    this.angle = 0;
+    for (const str of this.strings) {
+      str.resetRope(str.anchorFor(this), this.getAttachPoint(str), str.baseLength);
+    }
+  }
+
+  getHandPosition(side = 'right') {
+    const dir = side === 'left' ? -1 : 1;
+    return { x: this.x + this.facing * dir * 0.24, y: this.y, z: this.z };
+  }
+
+  getCarryPoint() {
+    return { x: this.x + this.facing * 0.3, y: this.y + 0.08, z: this.z };
+  }
+
+  getReceivePoint() {
+    return { x: this.x + this.facing * 0.18, y: this.y, z: this.z };
   }
 
   getAttachPoint(str) {
@@ -453,6 +594,8 @@ export class CutoutActor extends Actor {
 
   update(dt) {
     this.time += dt;
+    this.updatePerformer(dt);
+    if (!this.visible) return;
     this.applyInput(dt);
     this.runPhysics(dt, (h) => this.substep(h));
     const b = this.basis();
@@ -482,6 +625,30 @@ export class CutoutActor extends Actor {
       const flutter = Math.sin(this.gaitPhase * 0.9) * this.gait * this.moveDir * 9 * dt * dt;
       L.y += flutter;
       R.y -= flutter * 0.4;
+    }
+
+    if (this.scriptedRoot) {
+      const t = this.scriptedRoot;
+      const ang = t.angle ?? 0;
+      const ux = Math.cos(ang);
+      const uy = Math.sin(ang);
+      const sep = this.sep;
+      const flutter = t.flutter ?? 0;
+      const phase = this.time * (t.flutterRate ?? 13) + (t.phase ?? 0);
+      const fl = Math.sin(phase) * flutter;
+      const k = t.strength ?? 0.16;
+      const targets = [
+        [L, t.x - ux * sep, t.y - uy * sep + fl],
+        [R, t.x + ux * sep, t.y + uy * sep - fl]
+      ];
+      for (const [part, tx, ty] of targets) {
+        const dx = (tx - part.x) * k;
+        const dy = (ty - part.y) * k;
+        part.x += dx;
+        part.y += dy;
+        part.px += dx * 0.4;
+        part.py += dy * 0.4;
+      }
     }
 
     const rest = this.sep * 2;
@@ -514,12 +681,14 @@ export class CutoutActor extends Actor {
         p.y = 0.35;
         p.py = p.y + (p.py - p.y) * -0.1;
       }
-      if (p.x < -6.5) p.x = -6.5;
-      if (p.x > 6.5) p.x = 6.5;
+      const limit = this.performer?.current || this.performer?.held ? STAGE.halfWidth + 4 : 6.5;
+      if (p.x < -limit) p.x = -limit;
+      if (p.x > limit) p.x = limit;
     }
   }
 
   buildItems(renderer, items) {
+    if (!this.visible) return;
     const b = this.basis();
     const z = this.z;
     const f = this.facing;
@@ -566,6 +735,7 @@ export class CutoutActor extends Actor {
     items.push({
       z,
       order: 4,
+      shadow: { texture: this.texture, corners },
       draw: () => renderer.drawSpriteCard(this.texture, corners, 0.05, '#b78858')
     });
 

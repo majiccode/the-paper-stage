@@ -63,6 +63,11 @@ body.ui-hidden .ui-layer * {
   pointer-events: none !important;
 }
 
+body.presentation-mode .ui-layer { display: none; }
+body.presentation-mode #stage-canvas { cursor: none; }
+html:fullscreen .ui-layer { display: none; }
+html:fullscreen #stage-canvas { cursor: none; }
+
 .brand {
   position: absolute;
   top: 22px;
@@ -288,6 +293,91 @@ kbd {
   font-weight: 600;
 }
 
+.show-section .label-note {
+  max-width: 150px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.show-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.show-controls .chip {
+  padding: 4px 9px;
+  font-size: 10px;
+}
+
+.show-controls .chip:disabled {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+}
+
+.show-controls .show-play {
+  border-color: rgba(240, 205, 140, 0.45);
+  color: var(--gold-bright);
+}
+
+.show-select {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(233, 194, 130, 0.2);
+  background: rgba(9, 4, 5, 0.55);
+  color: #eddcbf;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  outline: none;
+  cursor: pointer;
+}
+
+.show-select:focus {
+  border-color: rgba(240, 205, 140, 0.6);
+}
+
+.show-select:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.show-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 226, 180, 0.1);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.show-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b47a3c, #f1d192);
+  box-shadow: 0 0 10px rgba(255, 196, 110, 0.5);
+  transition: width 0.12s linear;
+}
+
+.show-status {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: #cdbb9f;
+  font-variant-numeric: tabular-nums;
+  min-height: 13px;
+}
+
+.audio-controls { align-items: center; margin-top: 8px; }
+.audio-controls label { color: var(--muted); font-size: 9px; }
+.audio-controls input { width: 76px; accent-color: var(--gold); }
+
 .layer-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -400,7 +490,7 @@ kbd {
   flex: none;
 }
 
-.cast-btn[data-actor='corvus'] .cast-avatar {
+.cast-btn[data-kind='cutout'] .cast-avatar {
   color: #f6e4c3;
   background: radial-gradient(circle at 35% 30%, #596c93, #262f48 62%, #11151f);
 }

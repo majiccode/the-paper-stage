@@ -1,0 +1,203 @@
+# The Paper Stage
+
+A WebGL cardboard puppet theatre with Verlet puppets, visible strings, scenery layers, and JSON-scripted shows. No build step or external libraries are required.
+
+## Run
+
+```sh
+npm run dev
+```
+
+Open `http://127.0.0.1:4173/`. To choose another port, use `PORT=4180 npm run dev`.
+
+## Presentation links
+
+Open a show with no controls and an edge-to-edge stage:
+
+- `/?show=starwars` or `/show=starwars` — Out of the Darkness.
+- `/?show=rescue` — A Paper Galaxy.
+- `/?show=demo` — the original show.
+- `/?show=starwars/spotlight.json` — a specific file under `scripts/`.
+
+Presentation mode hides all UI, disables puppet manipulation, crops the stage to cover the viewport without borders, and plays once through the final curtain close even if the script normally loops. Query links also work on static hosting; `/show=...` links require the included server's route or an equivalent hosting rewrite. The normal Fullscreen button uses the same borderless stage framing. Browser-native fullscreen still requires a user gesture; URL presentation already fills the browser viewport.
+
+Audio is attempted automatically in presentation mode. If the browser blocks autoplay, click anywhere on the stage or press a key to unlock it; no control overlay is shown.
+
+## Write a show
+
+The show selector defaults to **Star Wars — Out of the Darkness**: Vader's blackout reveal, the Rebels' entrance, a lightsaber duel, and a five-spotlight curtain call. **Star Wars — A Paper Galaxy** and **The Paper Stage — Original Show** are also available.
+
+Edit `scripts/starwars/rescue.json` or `scripts/demo.json` and reload the page.
+
+## Scripted lighting
+
+Edit `scripts/starwars/spotlight.json` for the lighting demonstration. Each scene has an initial `lighting` state and timed `lightingCues`, using the same scene clock as actor actions. Omitted lighting defaults to a full white wash.
+
+```json
+{
+  "lighting": { "mode": "blackout" },
+  "lightingCues": [
+    {
+      "at": 2,
+      "duration": 1.5,
+      "mode": "spots",
+      "ambient": 0,
+      "spots": [
+        {
+          "id": "vader-special",
+          "actor": "Darth Vader",
+          "color": "#a6c7ff",
+          "intensity": 1,
+          "radius": 1.7,
+          "softness": 0.4,
+          "shadow": 0.85,
+          "position": { "x": -1.5, "y": 4, "z": 8 }
+        }
+      ]
+    },
+    { "at": 10, "duration": 2, "mode": "blackout" },
+    { "at": 15, "duration": 2.5, "mode": "full", "color": "#c8ddff", "intensity": 0.8 },
+    { "at": 23, "duration": 0.16, "mode": "flash", "color": "#ffffff", "intensity": 0.9 }
+  ]
+}
+```
+
+- `blackout` fades the stage, scenery, actors, props, and footlights into darkness. The theatre frame and curtains remain visible.
+- `full` provides a coloured stage wash. `intensity` or `ambient` controls brightness from 0 to 1.
+- `spots` replaces the current spotlight set. List several spots to light different actors. Stable `id` values allow the same spot to fade and change colour/size between cues. Spots removed by a cue fade out.
+- `actor` makes a spotlight follow that actor and disappear when they leave. Alternatively, use spot `x`, `y`, and `z` for a fixed target.
+- `radius` is in stage units; `softness` ranges from 0.01 to 0.95. `color` is a six-digit hex colour. `position` is the physical lamp location used for projected shadows.
+- `shadow` ranges from 0 (off) to 1. Puppet and prop silhouettes are projected from each lamp onto the stage floor and visible scenery flats, clipped to the receiving surface. This is paper-card projected shadowing, matching the theatre's 2D construction.
+- `duration` is fade time for wash/spot/blackout cues, and pulse length for `flash` cues. Zero-duration fades are immediate.
+- Lighting fades and flashes freeze when the show is paused.
+
+### Lightsaber contact
+
+Actors carrying lightsabers can use `{ "action": "duel", "to": "Luke", "duration": 10, "tempo": 1.3 }`. Give both duelists matching start times and tempo, place them roughly 1.8 stage units apart, and use similar depths. The action moves the sword arm and blade angle through attack/block cycles.
+
+Actual blade-segment intersections trigger brief blue-white stage flashes and a glow at the contact point. A separation/debounce check prevents a continuously touching pair from flashing every frame. Manual `flash` cues are also available for other effects.
+
+## Dialogue and audio
+
+`src/scene/dialogue.js` draws large paper dialogue cards suspended on two strings. They drop above their actor's head, remain readable, then retract quickly. Cards follow the actor, respect their lighting and visibility, and freeze with the show.
+
+```json
+{
+  "dialogue": [
+    { "at": 4, "actor": "Darth Vader", "text": "Your escape ends here.", "duration": 3.5, "drop": 0.45, "pull": 0.2 }
+  ],
+  "music": { "theme": "imperial", "tempo": 92, "volume": 0.3 },
+  "soundCues": [
+    { "at": 2.5, "effect": "vaderBreath", "duration": 1.2, "volume": 0.6 },
+    { "at": 4.5, "effect": "saberIgnite", "duration": 0.8, "volume": 0.5 }
+  ]
+}
+```
+
+Dialogue can also be placed in an actor's `dialogue` array; the actor name is then inferred. `duration` includes drop and pull times. A new line replaces that actor's current card. Dialogue is displayed text, not recorded character voices.
+
+The included Star Wars play has original dialogue for all five characters and an **original synthesized space-adventure score**, not the film soundtrack. Themes `imperial` and `rebel` provide darker and brighter arrangements. Music and effects are generated locally using Web Audio in `src/audio/sound.js`.
+
+Effects: `saberIgnite`, `saberHum`, `saberClash`, `saberSwing`, `blaster`, `vaderBreath`, `chewbacca`, `door`, and `applause`. Blade contact automatically plays `saberClash` alongside the lighting flash.
+
+To use an audio file, specify `music: { "src": "/audio/your-score.mp3", "volume": 0.35, "loop": true }`, or a sound cue with `src` instead of `effect`. Files must be supplied at those URLs. In the normal UI, click **Enable audio**, then use mute and volume controls. Audio pauses with the show and stops when a scene/show is replaced or the show ends.
+
+### Asset organization
+
+```text
+src/actors/starwars/
+  luke.js, vader.js, chewbacca.js, han.js, leia.js
+  shared.js     Shared paper-puppet drawing helpers
+  index.js      Cast texture registry
+src/scene/scenery/starwars/
+  tatooine.js, deathstar.js, endor.js
+  shared.js     Canvas flat helpers
+  index.js      Scenery registry
+src/scene/props/starwars/
+  lightsaber.js, blaster.js, plans.js
+  index.js      Prop registry and sizes
+scripts/starwars/
+  rescue.json   Scene timelines
+```
+
+Each character has its own costume definition and texture factory. Shared geometry and character details live in `shared.js`. Each location owns its scenery layers in a separate file.
+
+Use actor `character: "luke"`, `"vader"`, `"chewbacca"`, `"han"`, or `"leia"` to select the new artwork. These are all articulated marionettes and support the existing action presets. The original marionette defaults to `"pip"`.
+
+Star Wars props: `lightsaberBlue`, `lightsaberGreen`, `lightsaberRed`, `blaster`, `bowcaster`, and `deathstarPlans`. Set `carriedBy` to an actor's name to equip a prop from the start, with optional `hand: "left"` or `"right"`. Lightsabers are anchored at their hilts and tilt as the puppet gestures. The duel is choreographed using movement, pointing, waving, jumping, and crouching presets.
+
+```json
+{
+  "title": "A Small Adventure",
+  "loop": false,
+  "curtain": { "openDuration": 1.5, "closeDuration": 1.3 },
+  "scenes": [
+    {
+      "name": "The Garden",
+      "scenery": "storybook",
+      "camera": "front",
+      "props": [
+        { "name": "letter", "type": "letter", "x": 0, "z": 3 }
+      ],
+      "actors": [
+        {
+          "name": "Pip",
+          "type": "marionette",
+          "x": -2,
+          "z": 3,
+          "facing": "right",
+          "actions": [
+            { "at": 0, "duration": 2, "action": "wave" },
+            { "at": 2.5, "duration": 2, "action": "walkTo", "x": 0 },
+            { "at": 5, "duration": 2, "action": "pickUp", "prop": "letter" },
+            { "at": 7.5, "duration": 2, "action": "giveTo", "to": "Corvus" }
+          ]
+        },
+        { "name": "Corvus", "type": "cutout", "x": 1, "y": 2.5, "z": 3 }
+      ]
+    }
+  ]
+}
+```
+
+All times are in seconds. The scene clock begins after the curtain opens. Scenery and cast are prepared behind the closed curtain; when the scene finishes, the curtain closes before the next scene is prepared.
+
+Scene `duration` is optional: it defaults to the last action's end plus a short pause. An explicit duration shorter than the action timeline is extended. Each actor performs one action at a time; a later scheduled action replaces its current action. Actors and props are recreated for each scene.
+
+### Scene and cast settings
+
+- Scenery: `storybook`, `forest`, `village`, `pageant`, `tatooine`, `deathstar`, `endor`, or `empty`.
+- Camera: `front`, `stalls`, `dress`, `upper`, or `balcony`.
+- Actor types: `marionette` (limbed puppet) and `cutout` (crow on a stick).
+- Actor position: `x` is across the stage, `z` is depth, and cutout `y` is centre height. Larger `z` places the actor in front of more scenery; `z: 3` is a useful starting point.
+- Facing: `"left"` or `"right"`. Use `startHidden: true` for an actor awaiting an entrance.
+- Props: `letter`, `flower`, `lantern`, `crown`, `book`, `orb`, `key`, and `box`. Optional `width` sets their size; prop `y` is the supporting surface height.
+- Curtain timings can also be overridden inside an individual scene.
+
+### Actions
+
+| Group | Presets | Parameters |
+| --- | --- | --- |
+| Entrances and exits | `enterLeft`, `enterRight`, `exitLeft`, `exitRight` | `speed: "walk"` or `"run"`; entrance `x`/`z` optionally override the actor's home position |
+| Travel | `walkTo`, `runTo`, `flyTo` | Destination `x`, `z`; `flyTo` also accepts `y` |
+| Posture | `collapse`, `lieDown`, `sitDown`, `crouchDown`, `standUp` | Low postures persist until the next action; use `standUp` to rise |
+| Gestures | `nod`, `wave`, `turnLeft`, `turnRight`, `jump`, `talk`, `dance`, `bow`, `curtsy`, `clap`, `cheer`, `shrug` | `wave` accepts `arm: "left"` or `"right"`; `jump` accepts `height` |
+| Attention | `point`, `lookAt` | `to` names another actor; `point` also accepts `direction: "left"`, `"right"`, or `"up"` |
+| Interaction | `pickUp`, `giveTo` | `pickUp` accepts `prop` by name, otherwise chooses the nearest available prop; `giveTo` transfers the carried prop to actor `to` |
+| Timing | `wait` | Leaves the existing held pose intact |
+
+Every action accepts `at` and `duration`; each preset supplies a default duration if omitted. `flyTo` holds its destination, and low postures hold their final pose, unless `hold: false` is supplied. Gesture variation is seeded by actor identity. Cutouts use bobbing, tilting, and fluttering equivalents for limbed gestures.
+
+## Controls
+
+The Show section provides pause/play, scene restart, previous/next scenes, a scene selector, and progress. Replay starts the whole show again after it ends.
+
+Pause freezes the show, actors, props, scenery, and curtain. Moving a puppet or changing scenery/curtain enters manual mode and pauses the script timeline. Dragging or using movement keys cancels that actor's current action so it can be manipulated; Play resumes the remaining scheduled cues.
+
+- Drag a puppet to move it.
+- Arrow keys: horizontal movement and depth.
+- `W` / `S`: lift; `Q` / `E`: pull strings.
+- `Tab`: select another actor; `Space`: toggle curtain.
+- `1`–`5`: camera positions; `F`: fullscreen; `H`: hide controls.
+
+For browser debugging, `window.theatre` exposes the current `show`, `actors`, `props`, renderer, stage, curtain, and camera rig.

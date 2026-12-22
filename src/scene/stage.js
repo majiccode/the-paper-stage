@@ -1,6 +1,8 @@
 import { clamp, hexA, mulberry32, vnorm } from '../core/math.js';
 import { SceneryManager, FLAT_HALF_WIDTH } from './scenery.js';
 import { makeSceneryTextures } from './sceneryTextures.js';
+import { makeStarWarsScenery } from './scenery/starwars/index.js';
+import { StageLighting } from './lighting.js';
 import {
   makeBackCurtainTexture,
   makeFloorTexture,
@@ -46,11 +48,12 @@ function buildSeats() {
 
 export class Stage {
   constructor() {
-    const scenery = makeSceneryTextures();
+    const scenery = [...makeSceneryTextures(), ...makeStarWarsScenery()];
     this.scenery = new SceneryManager(
-      scenery.map((def, i) => ({ name: def.name, z: STAGE.layerZ[i], texture: def.texture }))
+      scenery.map((def, i) => ({ name: def.name, z: def.z ?? STAGE.layerZ[i], texture: def.texture }))
     );
     this.backCurtain = makeBackCurtainTexture();
+    this.lighting = new StageLighting();
     this.floorTexture = makeFloorTexture();
     this.seatTexture = makeSeatTexture();
     this.seats = buildSeats();
@@ -73,12 +76,16 @@ export class Stage {
     this.scenery.update(dt);
   }
 
-  render(renderer, extraItems, curtain, time) {
+  render(renderer, extraItems, curtain, time, actors = [], dialogue = null) {
     const camera = renderer.camera;
     renderer.clear('#060304');
 
     this.drawFloor(renderer);
     this.drawApron(renderer);
+    const cards = (extraItems ?? []).filter(item => item.shadow).map(item => item.shadow);
+    this.lighting.drawShadows(renderer, cards, actors, {
+      floor: true, corners: [[-8.55,0,-3.2],[8.55,0,-3.2],[8.55,0,5.2],[-8.55,0,5.2]]
+    });
 
     const items = this.items;
     items.length = 0;
@@ -97,6 +104,10 @@ export class Stage {
           ],
           { segments: 18 }
         );
+        this.lighting.drawShadows(renderer, cards, actors, {
+          z: STAGE.zBack, texture: this.backCurtain,
+          corners: [[-8.6,6.95,STAGE.zBack],[8.6,6.95,STAGE.zBack],[8.6,0,STAGE.zBack],[-8.6,0,STAGE.zBack]]
+        });
       }
     });
 
@@ -104,7 +115,13 @@ export class Stage {
       items.push({
         z: layer.z,
         order: 2,
-        draw: () => layer.render(renderer)
+        draw: () => {
+          layer.render(renderer);
+          if (layer.present) this.lighting.drawShadows(renderer, cards, actors, {
+            z: layer.z, texture: layer.texture,
+            corners: [[layer.x-8.25,6.8,layer.z],[layer.x+8.25,6.8,layer.z],[layer.x+8.25,0,layer.z],[layer.x-8.25,0,layer.z]]
+          });
+        }
       });
     }
 
@@ -112,20 +129,19 @@ export class Stage {
       for (const item of extraItems) items.push(item);
     }
 
-    items.push({
-      z: STAGE.zCurtain,
-      order: 8,
-      draw: () => curtain.render(renderer)
-    });
-
     items.sort((a, b) => a.z - b.z || a.order - b.order);
     for (const item of items) item.draw();
 
     this.drawFootlights(renderer, time);
-    this.drawProscenium(renderer);
-    this.drawSeats(renderer);
+    this.lighting.render(renderer, actors);
+    dialogue?.render(renderer, this.lighting);
+    curtain.render(renderer);
+    if (!this.presentationMode) {
+      this.drawProscenium(renderer);
+      this.drawSeats(renderer);
+    }
 
-    renderer.drawScreenVignette(0.5);
+    renderer.drawScreenVignette(this.presentationMode ? 0.12 : 0.5);
     renderer.fillScreenVerticalGradient([
       { y: 0, color: [4, 1, 3, 0.28] },
       { y: renderer.height * 0.18, color: [4, 1, 3, 0] },

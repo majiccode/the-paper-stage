@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080304" />
     <title>The Paper Stage — Puppet Theatre Engine</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <canvas id="stage-canvas" aria-label="A fullscreen puppet theatre stage with velvet curtain, cardboard scenery and marionettes"></canvas>
@@ -27,6 +27,29 @@
           <span>Director</span>
           <span class="panel-rule"></span>
         </div>
+
+        <section class="control-section show-section">
+          <div class="section-label">Show <span id="show-title" class="label-note">Loading…</span></div>
+          <select id="show-script-select" class="show-select" aria-label="Choose a show">
+            <option value="starwars/spotlight.json">Star Wars — Out of the Darkness</option>
+            <option value="starwars/rescue.json">Star Wars — A Paper Galaxy</option>
+            <option value="demo.json">The Paper Stage — Original Show</option>
+          </select>
+          <div class="show-controls">
+            <button id="show-play-btn" class="chip show-play" type="button" disabled>Pause</button>
+            <button id="show-restart-btn" class="chip" type="button" disabled>Restart</button>
+            <button id="show-prev-btn" class="chip" type="button" aria-label="Previous scene" disabled>‹</button>
+            <button id="show-next-btn" class="chip" type="button" aria-label="Next scene" disabled>›</button>
+          </div>
+          <select id="show-scene-select" class="show-select" aria-label="Show scene" disabled></select>
+          <div class="show-progress" aria-hidden="true"><div id="show-progress-fill" class="show-progress-fill"></div></div>
+          <div id="show-status" class="show-status">Loading script…</div>
+          <div class="show-controls audio-controls">
+            <button id="sound-btn" class="chip" type="button" aria-pressed="false">Enable audio</button>
+            <label for="sound-volume">Volume</label>
+            <input id="sound-volume" type="range" min="0" max="1" step="0.05" value="0.55" aria-label="Audio volume" />
+          </div>
+        </section>
 
         <section class="control-section">
           <div class="section-label">Grand Drape</div>
@@ -68,6 +91,6 @@
       <div class="corner-note">Hand-written WebGL · Verlet cloth &amp; strings · No libraries</div>
     </div>
 
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

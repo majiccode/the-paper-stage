@@ -1,5 +1,6 @@
 import { hexA, mulberry32, TAU } from '../core/math.js';
 import { canvasTexture, roundRectPath, speckle, strokeFill } from '../scene/textureUtils.js';
+import { makeStarWarsTextures } from './starwars/index.js';
 
 const INK = '#32201a';
 
@@ -872,6 +873,7 @@ function makeCrow() {
 
 export function makePuppetTextures() {
   return {
+    ...makeStarWarsTextures(),
     pip: {
       head: makeHead(),
       torso: makeTorso(),

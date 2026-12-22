@@ -37,6 +37,13 @@ export class PuppetString {
 
   restLength(actor) {
     let len = this.baseLength - actor.lift * this.liftScale - this.currentPull(actor) * this.pullScale;
+    // A scripted puppeteer pays out string as the pose moves below its home height.
+    if (actor.poseTargets || actor.scriptedRoot) {
+      const anchor = this.anchorFor(actor);
+      const target = actor.poseTargets?.[actor.attachMap?.[this.name]];
+      const attach = target || actor.getAttachPoint(this);
+      len = Math.max(len, Math.hypot(anchor.x - attach.x, anchor.y - attach.y) + this.slack);
+    }
     if (this.gaitSide && actor.gait > 0.001) {
       const phase = actor.gaitPhase + (this.gaitSide === 'left' ? 0 : Math.PI);
       len -= actor.gait * 0.14 * Math.max(0, Math.sin(phase));
@@ -143,8 +150,7 @@ export function renderStrings(renderer, actor, strings, zOffset = 0.075) {
       if (p) pts.push(p);
     }
     if (pts.length < 2) continue;
-    renderer.strokeScreenPath(pts, 'rgba(8,5,5,0.4)', width * 2.3, 1);
-    renderer.strokeScreenPath(pts, 'rgba(244,233,210,0.82)', width, 1);
-    renderer.strokeScreenPath(pts, 'rgba(255,250,235,0.4)', width * 0.4, 1);
+    renderer.strokeScreenPath(pts, 'rgba(8,5,5,0.15)', width * 1.5, 1);
+    renderer.strokeScreenPath(pts, 'rgba(208,203,193,0.28)', width * 0.75, 1);
   }
 }
