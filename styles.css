@@ -767,3 +767,12 @@ kbd {
 .editor-cue { padding: 8px 0; border-top: 1px solid var(--panel-line-soft); }
 .prop-position-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0; font-size: 12px; }
 .prop-position-grid input { width: 100%; margin-top: 4px; }
+.brand-logo { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; pointer-events: auto; text-shadow: inherit; }
+.brand-logo:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 3px; }
+.brand-credit { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.brand-splash { width: min(600px, calc(100vw - 32px)); padding: clamp(28px, 6vw, 60px); text-align: center; border: 1px solid var(--gold); border-radius: 16px; color: var(--ink); background: radial-gradient(ellipse at top, #6c2032, #200c17 75%); box-shadow: 0 24px 100px #0009; }
+.brand-splash::backdrop { background: #080306bb; backdrop-filter: blur(5px); }
+.splash-kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-bright); }
+.brand-splash h2 { font: normal clamp(32px, 7vw, 60px)/1.1 var(--serif); margin: 24px 0 18px; }
+.brand-splash p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.splash-credit { margin: 28px 0; color: var(--gold-bright); font-size: 15px; }

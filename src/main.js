@@ -20,6 +20,14 @@ renderer.camera = rig.camera;
 const stage = new Stage();
 const curtain = new VelvetCurtain();
 const sound = new TheatreSound();
+const brandSplash = document.getElementById('brand-splash');
+document.getElementById('brand-splash-btn').addEventListener('click', () => brandSplash.showModal());
+document.getElementById('brand-splash-close').addEventListener('click', () => brandSplash.close());
+brandSplash.addEventListener('click', event => {
+  if (event.target !== brandSplash) return;
+  const rect = brandSplash.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) brandSplash.close();
+});
 const requestedShow = new URLSearchParams(location.search).get('show')
   ?? (location.pathname.startsWith('/show=') ? decodeURIComponent(location.pathname.slice(6)) : null);
 const presentationMode = requestedShow !== null;
@@ -494,7 +502,7 @@ function isTypingTarget(target) {
 }
 
 window.addEventListener('keydown', (event) => {
-  if (editor?.dialog.open) return;
+  if (editor?.dialog.open || brandSplash.open) return;
   if (presentationMode) return;
   if (isTypingTarget(event.target)) return;
   const focusedButton = document.activeElement && document.activeElement.tagName === 'BUTTON';

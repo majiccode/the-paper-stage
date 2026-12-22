@@ -38,7 +38,8 @@
     <div id="ui" class="ui-layer">
       <header class="brand">
         <div class="brand-kicker">A cardboard theatre in seven depths</div>
-        <h1>The Paper Stage</h1>
+        <h1><button id="brand-splash-btn" class="brand-logo" type="button" aria-haspopup="dialog">The Paper Stage</button></h1>
+        <div class="brand-credit">© Paul Adams</div>
         <div class="brand-camera">
           <span class="camera-dot"></span>
           <span id="camera-name">Stage Front</span>
@@ -156,6 +157,13 @@
     </div>
 
 
+    <dialog id="brand-splash" class="brand-splash" aria-labelledby="brand-splash-title">
+      <div class="splash-kicker">Welcome to the theatre</div>
+      <h2 id="brand-splash-title">The Paper Stage</h2>
+      <p>Paper puppets. A little stage. Endless stories.</p>
+      <div class="splash-credit">© Paul Adams</div>
+      <button id="brand-splash-close" class="chip" type="button">Return to the stage</button>
+    </dialog>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
