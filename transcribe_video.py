@@ -228,14 +228,14 @@ def build_script(
         os.makedirs(frames_dir, exist_ok=True)
 
         print("[1/4] Extracting audio ...")
-        extract_audio(video, wav_path)
+        extract_audio(video, wav_path, max_seconds=max_seconds)
 
         print("[2/4] Transcribing dialog ...")
         dialog = transcribe(wav_path, model_size=whisper_model)
         print(f"      {len(dialog)} dialog segments")
 
         print("[3/4] Sampling frames & generating stage directions ...")
-        frames = sample_frames(video, interval, frames_dir)
+        frames = sample_frames(video, interval, frames_dir, max_seconds=max_seconds)
         stage_dirs: list[dict] = []
         batch_size = 2
         for start in range(0, len(frames), batch_size):
@@ -294,6 +294,7 @@ def main() -> None:
         ollama_model=args.ollama_model,
         cast_hint=cast_hint,
         out_path=args.out,
+        max_seconds=args.max_seconds,
     )
 
 

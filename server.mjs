@@ -42,11 +42,21 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const body = await readFile(filePath);
-    res.writeHead(200, {
+    const range = req.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+    let start = 0, end = body.length - 1;
+    if (range) {
+      start = range[1] ? Number(range[1]) : Math.max(0, body.length - Number(range[2]));
+      end = range[1] && range[2] ? Math.min(Number(range[2]), end) : end;
+      if (start > end || start >= body.length) { res.writeHead(416, { 'Content-Range': `bytes */${body.length}` }); res.end(); return; }
+    }
+    res.writeHead(range ? 206 : 200, {
       'Content-Type': types[extname(filePath).toLowerCase()] || 'application/octet-stream',
-      'Cache-Control': 'no-store'
+      'Cache-Control': 'no-store',
+      'Accept-Ranges': 'bytes',
+      'Content-Length': end - start + 1,
+      ...(range ? { 'Content-Range': `bytes ${start}-${end}/${body.length}` } : {})
     });
-    res.end(body);
+    res.end(req.method === 'HEAD' ? undefined : body.subarray(start, end + 1));
   } catch (error) {
     res.writeHead(error?.code === 'ENOENT' ? 404 : 500, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end(error?.code === 'ENOENT' ? 'Not found' : 'Server error');

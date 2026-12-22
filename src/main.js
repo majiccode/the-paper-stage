@@ -21,7 +21,7 @@ const requestedShow = new URLSearchParams(location.search).get('show')
 const presentationMode = requestedShow !== null;
 const SHOW_ALIASES = {
   starwars: 'starwars/spotlight.json', spotlight: 'starwars/spotlight.json',
-  rescue: 'starwars/rescue.json', demo: 'demo.json'
+  rescue: 'starwars/rescue.json', demo: 'demo.json', amy: 'amy/valerie.json', valerie: 'amy/valerie.json'
 };
 function resolveShowPath(value) {
   const path = SHOW_ALIASES[value] ?? value.replace(/^\/?scripts\//, '');
@@ -633,9 +633,32 @@ ui.soundBtn.addEventListener('click', async () => {
   if (show) sound.setPaused(show.paused);
 });
 ui.soundVolume.addEventListener('input', () => {
-  sound.volume = Number(ui.soundVolume.value);
-  if (sound.master) sound.master.gain.setTargetAtTime(sound.enabled ? sound.volume : 0, sound.context.currentTime, 0.03);
+  sound.setVolume(Number(ui.soundVolume.value));
 });
+let audioObjectURL = null;
+const audioFileStatus = document.getElementById('sound-file-status');
+document.getElementById('sound-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const previousURL = audioObjectURL;
+  audioObjectURL = URL.createObjectURL(file);
+  sound.overrideSrc = audioObjectURL;
+  if (show?.musicStarted) sound.replaceTrack(show.scene.music, Math.max(0, show.sceneTime - (show.scene.music?.at ?? 0)), show.paused || show.state !== 'performing');
+  if (previousURL) URL.revokeObjectURL(previousURL);
+  audioFileStatus.textContent = file.name;
+  try { await sound.enable(); } catch (error) { audioFileStatus.textContent = error.message; }
+  ui.soundBtn.textContent = sound.enabled ? 'Mute audio' : 'Enable audio';
+  ui.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
+});
+document.getElementById('sound-file-reset').addEventListener('click', () => {
+  sound.overrideSrc = null;
+  if (show?.musicStarted) sound.replaceTrack(show.scene.music, Math.max(0, show.sceneTime - (show.scene.music?.at ?? 0)), show.paused || show.state !== 'performing');
+  if (audioObjectURL) URL.revokeObjectURL(audioObjectURL);
+  audioObjectURL = null;
+  document.getElementById('sound-file').value = '';
+  audioFileStatus.textContent = 'Using the show’s soundtrack';
+});
+sound.onFileError = message => { audioFileStatus.textContent = message; };
 
 document.addEventListener('fullscreenchange', () => {
   const label = ui.fullscreenBtn.firstChild;
@@ -710,7 +733,13 @@ async function loadScript(path) {
   try {
     const response = await fetch(new URL(`../scripts/${path}`, import.meta.url), { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
+    const script = await response.json();
+    const assetRoot = new URL('../', import.meta.url);
+    for (const scene of script.scenes ?? []) {
+      if (scene.music?.src) scene.music.src = new URL(scene.music.src, assetRoot).href;
+      for (const cue of scene.soundCues ?? []) if (cue.src) cue.src = new URL(cue.src, assetRoot).href;
+    }
+    return script;
   } catch (error) {
     if (presentationMode) throw error;
     console.warn(`Could not load scripts/${path}; falling back to free play.`, error);

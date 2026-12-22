@@ -120,15 +120,20 @@ function normalizeScene(scene, index, globalCurtain) {
 
   const propsRaw = Array.isArray(scene.props) ? scene.props : [];
   const props = propsRaw.map((prop, propIndex) => normalizeProp(prop, propIndex, name));
+  const music = scene.music ? { ...scene.music, at: Number(scene.music.at ?? 0) } : null;
+  if (music && (!Number.isFinite(music.at) || music.at < 0)) throw new Error(`Scene "${name}" has an invalid music start time.`);
   const dialogue = [
-    ...(scene.dialogue ?? []),
+    ...(scene.dialogue ?? []).map(cue => ({ actor: scene.dialogueActor, ...cue })),
     ...actorsRaw.flatMap(actor => (actor.dialogue ?? []).map(cue => ({ ...cue, actor: actor.name })))
-  ].map(normalizeDialogue).sort((a,b) => a.at-b.at);
+  ].map(cue => {
+    const normalized = normalizeDialogue(cue);
+    if (cue.sungAt != null) normalized.at += music?.at ?? 0;
+    return normalized;
+  }).sort((a,b) => a.at-b.at);
   for (const cue of dialogue) {
     if (!actors.some(a => a.name.toLowerCase() === String(cue.actor).toLowerCase() || a.id === cue.actor)) throw new Error(`Scene "${name}" dialogue references unknown actor "${cue.actor}".`);
   }
   const soundCues = (scene.soundCues ?? []).map(normalizeSound).sort((a,b) => a.at-b.at);
-  const music = scene.music ?? null;
   if (music && (!Number.isFinite(Number(music.volume ?? 0.3)) || Number(music.volume ?? 0.3) < 0 || Number(music.volume ?? 0.3) > 1 || !Number.isFinite(Number(music.tempo ?? 104)) || Number(music.tempo ?? 104) <= 0)) throw new Error(`Scene "${name}" has invalid music settings.`);
   for (const cue of [lighting, ...lightingCues]) for (const spot of cue.spots) {
     if (spot.actor && !actors.some(a => a.name.toLowerCase() === String(spot.actor).toLowerCase() || a.id === spot.actor)) {
@@ -207,6 +212,8 @@ function normalizeActor(actor, index, sceneName) {
     throw new Error(`Scene "${sceneName}" actor "${name}" has an invalid width.`);
   }
   const hidden = actor.hidden === true || actor.startHidden === true || actor.offstage === true || Boolean(actor.offstage);
+  const headScale = Number(actor.headScale ?? 1);
+  if (!Number.isFinite(headScale) || headScale <= 0 || headScale > 4) throw new Error(`Actor "${name}" has an invalid headScale.`);
   const actionsRaw = Array.isArray(actor.actions) ? actor.actions : [];
   const actions = actionsRaw.map((action, actionIndex) => {
     try {
@@ -226,6 +233,7 @@ function normalizeActor(actor, index, sceneName) {
     z,
     width,
     facing: normalizeFacing(actor.facing),
+    headScale,
     visible: actor.visible !== false && !hidden,
     carryHand: actor.carryHand === 'left' ? 'left' : 'right',
     actions
@@ -301,6 +309,15 @@ export class ShowDirector {
     return this.state === 'ended';
   }
 
+  get syncAudio() {
+    return this.scene?.music?.sync === true && this.sound?.music?.src && this.sound.musicFile && !this.sound.musicFile.error;
+  }
+
+  startMusic() {
+    this.musicStarted = true;
+    this.sound?.setMusic(this.scene.music);
+  }
+
   start() {
     this.paused = false;
     this.beginScene(0);
@@ -334,7 +351,8 @@ export class ShowDirector {
         facing: def.facing,
         visible: def.visible,
         carryHand: def.carryHand,
-        textures: this.textures[def.character] || this.textures.pip
+        textures: this.textures[def.character] || this.textures.pip,
+        headScale: def.headScale
       });
       actor.homeX = def.x;
       actor.homeZ = def.z;
@@ -376,7 +394,8 @@ export class ShowDirector {
     this.dialogue.reset();
     this.nextDialogue = 0;
     this.nextSoundCue = 0;
-    this.sound?.setMusic(scene.music);
+    this.sound?.stop();
+    this.musicStarted = false;
     this.nextLightingCue = 0;
     this.saberContacts = new Map();
     if (this.callbacks.onScenery) this.callbacks.onScenery(scene.scenery);
@@ -384,11 +403,17 @@ export class ShowDirector {
     this.props = createProps(scene.props);
     for (let i = 0; i < scene.props.length; i++) {
       const def = scene.props[i];
+      if (def.heldBy) {
+        const holder = this.findActor(def.heldBy);
+        if (!holder) throw new Error(`Prop "${def.name}" references unknown holder "${def.heldBy}".`);
+        this.props[i].heldBy = holder;
+      }
       if (!def.carriedBy) continue;
       const carrier = this.findActor(def.carriedBy);
       if (!carrier) throw new Error(`Prop "${def.name}" references unknown carrier "${def.carriedBy}".`);
       const prop = this.props[i];
       prop.carriedBy = carrier;
+      prop.carrierHand = def.hand === 'left' ? 'left' : 'right';
       carrier.carriedProp = prop;
       carrier.carryHand = def.hand === 'left' ? 'left' : 'right';
       const point = carrier.getCarryPoint();
@@ -547,13 +572,20 @@ export class ShowDirector {
       if (this.curtain.progress >= 0.995 || openDuration <= 0.01) {
         this.state = 'performing';
         this.sceneTime = 0;
+        if ((this.scene.music?.at ?? 0) === 0) this.startMusic();
         if (this.callbacks.onPhase) this.callbacks.onPhase('performing', this.scene, this);
         this.startDueActions();
       }
       return;
     }
     if (this.state === 'performing') {
-      this.sceneTime += step;
+      const file = this.syncAudio && this.sound.musicFile;
+      const musicAt = this.scene.music?.at ?? 0;
+      this.sceneTime = file && !file.ended && this.musicStarted ? musicAt + file.currentTime : this.sceneTime + step;
+      if (!this.musicStarted && this.sceneTime >= musicAt) {
+        this.startMusic();
+        if (this.syncAudio) this.sceneTime = musicAt;
+      }
       this.startDueActions();
       if (this.sceneTime >= this.scene.duration) {
         this.sceneTime = this.scene.duration;
@@ -582,7 +614,8 @@ export class ShowDirector {
   updateProps(dt) {
     for (const prop of this.props) prop.update(dt);
     this.stage.lighting.update(dt);
-    this.dialogue.update(dt);
+    if (this.scene.music?.sync === true && this.state === 'performing') this.dialogue.sync(this.scene.dialogue, name => this.findActor(name), this.sceneTime);
+    else this.dialogue.update(dt);
     this.sound?.update(dt);
     const sabers = this.props.filter(p => p.grip && p.carriedBy?.visible);
     for (let i=0;i<sabers.length;i++) for (let j=i+1;j<sabers.length;j++) {

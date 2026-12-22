@@ -112,6 +112,8 @@ export class RagdollActor extends Actor {
   constructor(options) {
     super({ ...options, kind: 'ragdoll' });
     this.textures = options.textures;
+    this.headScale = options.headScale ?? 1;
+    this.singing = false;
     this.pose = [
       ['head', 0, 1.98, 0.21, 0.9],
       ['neck', 0, 1.6, 0.08, 0.6],
@@ -415,7 +417,7 @@ export class RagdollActor extends Actor {
   headCorners(z) {
     const head = this.parts.head;
     const neck = this.parts.neck;
-    const size = 0.8;
+    const size = 0.8 * this.headScale;
     const half = size / 2;
     const tilt = clamp((head.x - neck.x) * 1.05, -0.3, 0.3);
     const ct = Math.cos(tilt);
@@ -460,10 +462,19 @@ export class RagdollActor extends Actor {
     addCard(T.thighR, this.boneCorners(T.thighR, P.hipR, P.kneeR, z - 0.012, 0.04, 0.035), z - 0.012);
     addCard(T.shinR, this.boneCorners(T.shinR, P.kneeR, P.footR, z - 0.014, 0.035, 0.01), z - 0.014);
     addCard(T.torso, this.boneCorners(T.torso, P.neck, P.pelvis, z, 0.02, 0.065), z, 0.03);
-    addCard(T.head, this.headCorners(z + 0.028), z + 0.028, 0.032);
+    const headTexture = this.singing && T.singingHead && Math.sin(this.time * 13) > -0.5 ? T.singingHead : T.head;
+    addCard(headTexture, this.headCorners(z + 0.028), z + 0.028, 0.032);
 
     addCard(T.upperArmR, this.boneCorners(T.upperArmR, P.shoulderR, P.elbowR, z + 0.04, 0.035, 0.04), z + 0.04);
     addCard(T.forearmR, this.boneCorners(T.forearmR, P.elbowR, P.handR, z + 0.044, 0.035, 0.03), z + 0.044);
+
+    if (this.playingInstrument === 'drums') {
+      items.push({ z: z + 0.08, order: 4, draw: () => {
+        for (const [hand, sign] of [[P.handL, -1], [P.handR, 1]]) {
+          renderer.fillPolyWorld([[hand.x - 0.012, hand.y, z + 0.08], [hand.x + 0.012, hand.y, z + 0.08], [hand.x + sign * 0.14 + 0.012, hand.y - 0.29, z + 0.08], [hand.x + sign * 0.14 - 0.012, hand.y - 0.29, z + 0.08]], '#e4c58b', 1);
+        }
+      } });
+    }
 
     items.push({
       z: z + 0.075,

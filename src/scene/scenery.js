@@ -13,6 +13,7 @@ export const SCENERY_PRESETS = [
   { id: 'tatooine', name: 'Tatooine', layers: [7, 8, 9] },
   { id: 'deathstar', name: 'Death Star', layers: [10, 11, 12] },
   { id: 'endor', name: 'Endor', layers: [13, 14] },
+  { id: 'soulclub', name: 'Soul Club', layers: [15, 16, 17, 18, 19] },
   { id: 'empty', name: 'Bare Boards', layers: [] }
 ];
 

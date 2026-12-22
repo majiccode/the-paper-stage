@@ -17,6 +17,7 @@ Open a show with no controls and an edge-to-edge stage:
 - `/?show=starwars` or `/show=starwars` — Out of the Darkness.
 - `/?show=rescue` — A Paper Galaxy.
 - `/?show=demo` — the original show.
+- `/?show=amy` or `/?show=valerie` — Amy Winehouse, live at the Paper Soul Club.
 - `/?show=starwars/spotlight.json` — a specific file under `scripts/`.
 
 Presentation mode hides all UI, disables puppet manipulation, crops the stage to cover the viewport without borders, and plays once through the final curtain close even if the script normally loops. Query links also work on static hosting; `/show=...` links require the included server's route or an equivalent hosting rewrite. The normal Fullscreen button uses the same borderless stage framing. Browser-native fullscreen still requires a user gesture; URL presentation already fills the browser viewport.
@@ -27,7 +28,70 @@ Audio is attempted automatically in presentation mode. If the browser blocks aut
 
 ## Write a show
 
-The show selector defaults to **Star Wars — Out of the Darkness**: Vader's blackout reveal, the Rebels' entrance, a lightsaber duel, and a five-spotlight curtain call. **Star Wars — A Paper Galaxy** and **The Paper Stage — Original Show** are also available.
+The show selector defaults to **Amy Winehouse — Valerie**. **Star Wars — Out of the Darkness**, **Star Wars — A Paper Galaxy**, and **The Paper Stage — Original Show** are also available.
+
+### Amy Winehouse — Valerie
+
+`scripts/amy/valerie.json` defines a 270-second soul-club performance. Amy walks from stage left to the microphone over five seconds, waves for two seconds, bows for two seconds, then settles beside the stand. Music and the supporting cast start at scene time 10 seconds. After the MP3 finishes, all seven actors move to the front, wave, bow, curtsy and wave again; the lights fade at 267 seconds before the curtain closes. The show features two backing dancers, a warm 3.4-unit spotlight (twice the previous 1.7-unit special), and a subtle background wash. Five scenery depths create a 1920s-inspired soul revue with velvet, a bulb-lined marquee, gold Art Deco portals and sconces, drum/keyboard backline, piano, saxophone, music stands, side drapes and foreground monitors. Her reference-inspired paper likeness has textured swept beehive hair, a red flower, hazel almond-shaped eyes, arched brows, bold winged eyeliner, fuller lips, hoop earrings, tattoos, a fitted dress, bare legs, red heels, and `headScale: 2`.
+
+The `sing` action adds hip/shoulder sway, alternating knee bends, head movement and an animated singing mouth while the right hand rocks the 1920s ring microphone stand around its floor base and follows its moving grip. The left hand carries a drink. `heldBy` connects a floor-standing prop to its performer; `carriedBy` attaches a prop to its specified `hand`.
+
+Amy’s choreography changes across five sixteen-beat phrases, including slower sways, deeper knee bends, crouches, dips and a small drink toast. Seeded, overlapping movement frequencies vary the drink hand and sway without changing the performance on every replay. During crouches her microphone hand slides down the stand.
+
+### Reusable soul-revue cast
+
+The backing dancers and four supporting musicians are regular marionettes, available to any show. Select their `character` and action in the scene’s `actors` array:
+
+| Character | Performance action | Instrument prop |
+| --- | --- | --- |
+| `soulDancer` | `soulDance` | — |
+| `soulDancerRuby` / `soulDancerPearl` | `soulDance` | — |
+| `soulDrummer` | `playDrums` | `drumKit` |
+| `soulBassist` | `playBass` | `doubleBass` |
+| `soulGuitarist` | `playGuitar` | `guitar` |
+| `soulKeyboardist` | `playKeys` | `stageKeyboard` |
+
+Musicians have distinct paper faces and revue suits. Their actions animate drumsticks, alternating drum hits, bass plucking/fretting, guitar strumming and keyboard playing. All actions accept `at`, `duration` and `tempo`. Set the action’s `prop` to its instrument name, and use instrument `heldBy` to associate it with the musician while leaving it positioned on stage. Dancers with matching `at`, `tempo` and `phase` perform in sync. Ruby has a dark curled bob, warm skin, teal fringe dress and gold trim; Pearl has a copper updo, lighter skin, plum fringe dress and pearl-toned jewelry. Their eight smoothly blended routines include step-touches, knee lifts, side kicks, low sweeps, overhead waves and dips. Shared left/right travel preserves their spacing; `partnerSide: -1` and `1` add mirrored movement during selected phrases. Their actions begin with music, after Amy’s entrance.
+
+```json
+{
+  "props": [
+    { "name": "House bass", "type": "doubleBass", "x": -2.6, "z": 0.2, "heldBy": "Bassist" }
+  ],
+  "actors": [
+    { "name": "Bassist", "character": "soulBassist", "x": -3, "z": 0, "actions": [
+      { "at": 0, "duration": 60, "action": "playBass", "prop": "House bass", "tempo": 106 }
+    ] },
+    { "name": "Dancer A", "character": "soulDancerRuby", "x": 2, "z": 1, "actions": [
+      { "at": 0, "duration": 60, "action": "soulDance", "tempo": 106, "phase": 0 }
+    ] },
+    { "name": "Dancer B", "character": "soulDancerPearl", "x": 3.6, "z": 1, "actions": [
+      { "at": 0, "duration": 60, "action": "soulDance", "tempo": 106, "phase": 0 }
+    ] }
+  ]
+}
+```
+
+Reusable musician artwork is in `src/actors/soulband.js`; instrument artwork is in `src/scene/props/instruments.js`.
+
+The soundtrack is included as **`assets/valerie.mp3`**, referenced by `music.src: "assets/valerie.mp3"`. Relative audio paths resolve from the application root, so they work both locally and under a GitHub Pages repository path. The included server supports byte-range requests. `music.at: 10` delays the track until Amy has completed her entrance and greeting. Music pauses with the performance. Click **Enable audio** in the controls, or click the stage in presentation mode to unlock browser audio.
+
+Use **Background audio file** to choose another local MP3, or **Use show audio** to restore the scripted soundtrack. The file selection lasts for the current browser session and applies to subsequent shows. File URLs remain configurable through `music.src`. Include the `assets/` folder when publishing the project to static hosting.
+
+All supplied lyrics are stored in scene `dialogue` cues, with `dialogueActor: "Amy Winehouse"`, and displayed on speech boards lowered and raised on two strings above her enlarged head. `sungAt` and `sungUntil` specify vocal times in the bundled MP3; the board begins lowering `drop` seconds before `sungAt` and begins retracting at `sungUntil`. Timings were derived from local Whisper word transcription with additional passes over repeated choruses. Singing recognition is imperfect, so individual boundaries remain editable; supplied lyric text is preserved. Mouth movement is stylized rather than phoneme-level lip sync.
+
+`music.sync: true` uses the audio element’s playback clock plus `music.at` for scene cues and speech-board progress, including buffering and late audio enablement. `sungAt` and `sungUntil` remain relative to the MP3’s start; the director adds `music.at` automatically. Ordinary action and lighting `at` times remain relative to the scene. Without enabled/available audio, the show uses its regular scene clock. Once the track ends, the scene clock continues through the final fade and curtain. Other shows keep their usual timeline behavior.
+
+To find timestamps for another track, install `faster-whisper` and `av`, then run:
+
+```sh
+python3 transcribe_lyrics.py assets/valerie.mp3 --out /tmp/valerie-words.json --prompt "Amy Winehouse singing Valerie"
+python3 transcribe_lyrics.py assets/valerie.mp3 --out /tmp/valerie-chorus.json --start 130 --end 137 --prompt "Valerie"
+```
+
+The first run downloads the `small.en` model. Output includes segment and word start/end times and word confidence. Use those times to update `sungAt`/`sungUntil`; repeated refrains can benefit from short-clip passes.
+
+Amy uses pronounced hip sway, alternating knee bends and heel lifts. The two backing dancers stand together and share a `soulDance` action, `tempo` and `phase` for synchronized eight-beat sequences of step-touches, knee lifts, low side sweeps and overhead arm waves. Character artwork lives in `src/actors/amy.js`, scenery in `src/scene/scenery/soulclub.js`, and props in `src/scene/props/soul.js`.
 
 Edit `scripts/starwars/rescue.json` or `scripts/demo.json` and reload the page.
 
@@ -168,7 +232,7 @@ Scene `duration` is optional: it defaults to the last action's end plus a short 
 
 ### Scene and cast settings
 
-- Scenery: `storybook`, `forest`, `village`, `pageant`, `tatooine`, `deathstar`, `endor`, or `empty`.
+- Scenery: `storybook`, `forest`, `village`, `pageant`, `tatooine`, `deathstar`, `endor`, `soulclub`, or `empty`.
 - Camera: `front`, `stalls`, `dress`, `upper`, or `balcony`.
 - Actor types: `marionette` (limbed puppet) and `cutout` (crow on a stick).
 - Actor position: `x` is across the stage, `z` is depth, and cutout `y` is centre height. Larger `z` places the actor in front of more scenery; `z: 3` is a useful starting point.
@@ -184,6 +248,8 @@ Scene `duration` is optional: it defaults to the last action's end plus a short 
 | Travel | `walkTo`, `runTo`, `flyTo` | Destination `x`, `z`; `flyTo` also accepts `y` |
 | Posture | `collapse`, `lieDown`, `sitDown`, `crouchDown`, `standUp` | Low postures persist until the next action; use `standUp` to rise |
 | Gestures | `nod`, `wave`, `turnLeft`, `turnRight`, `jump`, `talk`, `dance`, `bow`, `curtsy`, `clap`, `cheer`, `shrug` | `wave` accepts `arm: "left"` or `"right"`; `jump` accepts `height` |
+| Singing | `sing` | `prop` names a stationary microphone, `hand` selects its gripping hand, `tempo` sets beats/minute, `vocals: false` keeps the sway with a resting mouth |
+| Soul choreography | `soulDance` | Matching `at`, `tempo` (beats/minute) and `phase` (beats) synchronize dancers through eight eight-beat patterns and left/right travel; `partnerSide` enables mirrored phrases |
 | Attention | `point`, `lookAt` | `to` names another actor; `point` also accepts `direction: "left"`, `"right"`, or `"up"` |
 | Interaction | `pickUp`, `giveTo` | `pickUp` accepts `prop` by name, otherwise chooses the nearest available prop; `giveTo` transfers the carried prop to actor `to` |
 | Timing | `wait` | Leaves the existing held pose intact |

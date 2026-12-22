@@ -1,6 +1,9 @@
 import { hexA, mulberry32, TAU } from '../core/math.js';
 import { canvasTexture, roundRectPath, speckle, strokeFill } from '../scene/textureUtils.js';
 import { makeStarWarsTextures } from './starwars/index.js';
+import { makeAmyTextures } from './amy.js';
+import { makeSoulMusicianTextures } from './soulband.js';
+import { makeSoulDancerTextures } from './souldancers.js';
 
 const INK = '#32201a';
 
@@ -874,6 +877,14 @@ function makeCrow() {
 export function makePuppetTextures() {
   return {
     ...makeStarWarsTextures(),
+    amy: makeAmyTextures(),
+    soulDancer: makeSoulDancerTextures('ruby'),
+    soulDancerRuby: makeSoulDancerTextures('ruby'),
+    soulDancerPearl: makeSoulDancerTextures('pearl'),
+    soulDrummer: makeSoulMusicianTextures('drummer'),
+    soulBassist: makeSoulMusicianTextures('bassist'),
+    soulGuitarist: makeSoulMusicianTextures('guitarist'),
+    soulKeyboardist: makeSoulMusicianTextures('keyboardist'),
     pip: {
       head: makeHead(),
       torso: makeTorso(),

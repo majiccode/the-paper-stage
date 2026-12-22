@@ -13,6 +13,7 @@ export class TheatreSound {
     this.music = null; this.clock = 0; this.nextBeat = 0; this.beat = 0;
     this.voices = new Set(); this.files = new Set(); this.volume = 0.55;
     this.effectCount = 0; this.musicNotes = 0;
+    this.musicFile = null; this.overrideSrc = null;
   }
   async enable() {
     this.context ??= new AudioContext();
@@ -20,7 +21,8 @@ export class TheatreSound {
     this.enabled = true;
     this.master.gain.setTargetAtTime(this.volume, this.context.currentTime, 0.03);
     if (!this.paused) await this.context.resume();
-    if (this.music?.src && !this.files.size && !this.paused) this.file(this.music.src, this.music.volume ?? 0.35, this.music.loop !== false);
+    if (this.music?.src && !this.musicFile && !this.paused) this.playMusicFile();
+    for (const file of this.files) { file.muted = false; if (!this.paused && !file.ended) file.play().catch(() => {}); }
   }
   mute(value) {
     this.enabled = !value;
@@ -30,8 +32,8 @@ export class TheatreSound {
   stop() {
     for (const voice of this.voices) { try { voice.stop(); } catch {} }
     this.voices.clear();
-    for (const file of this.files) { file.pause(); file.src = ''; }
-    this.files.clear(); this.music = null;
+    for (const file of this.files) { file.onErrorActive = false; file.pause(); file.removeAttribute('src'); file.load(); }
+    this.files.clear(); this.music = null; this.musicFile = null;
   }
   setPaused(value) {
     this.paused = value;
@@ -40,16 +42,39 @@ export class TheatreSound {
       operation.catch(() => {});
     }
     for (const file of this.files) { if (value) file.pause(); else if (this.enabled) file.play().catch(() => {}); }
+    if (!value && this.enabled && this.music?.src && !this.musicFile) this.playMusicFile();
   }
   setMusic(spec) {
-    this.stop(); this.music = spec; this.clock = 0; this.nextBeat = 0; this.beat = 0;
+    this.stop(); this.music = this.overrideSrc ? { ...spec, src: this.overrideSrc, loop: false } : spec; this.clock = 0; this.nextBeat = 0; this.beat = 0;
     this.setPaused(false);
-    if (spec?.src && this.enabled) this.file(spec.src, spec.volume ?? 0.35, spec.loop !== false);
+    if (this.music?.src && this.enabled && !this.musicFile) this.playMusicFile();
   }
-  file(src, volume, loop = false) {
+  replaceTrack(spec, clock, paused) {
+    this.setMusic(spec); this.clock = clock; this.setPaused(Boolean(paused));
+    if (this.musicFile) this.seekMusic();
+  }
+  seekMusic() {
+    const file = this.musicFile;
+    if (!file || !Number.isFinite(file.duration)) return;
+    file.currentTime = file.loop ? this.clock % file.duration : Math.min(this.clock, file.duration);
+  }
+  playMusicFile() {
+    this.musicFile = this.file(this.music.src, this.music.volume ?? 0.35, this.music.loop !== false, true);
+    this.musicFile.addEventListener('loadedmetadata', () => this.seekMusic(), { once: true });
+  }
+  setVolume(value) {
+    this.volume = value;
+    if (this.master) this.master.gain.setTargetAtTime(this.enabled ? value : 0, this.context.currentTime, 0.03);
+    for (const file of this.files) file.volume = file.trackVolume * value;
+  }
+  file(src, volume, loop = false, music = false) {
     const file = new Audio(src); file.volume = volume * this.volume; file.loop = loop; file.muted = !this.enabled;
-    this.files.add(file); file.addEventListener('ended', () => this.files.delete(file));
-    file.play().catch(error => console.warn(`Audio file unavailable: ${src}`, error));
+    file.trackVolume = volume;
+    file.onErrorActive = true;
+    this.files.add(file); file.addEventListener('ended', () => { if (!music) this.files.delete(file); });
+    file.addEventListener('error', () => { if (file.onErrorActive) this.onFileError?.(`Could not load audio: ${src}. Choose a background MP3.`); });
+    if (!this.paused) file.play().catch(error => { if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') this.onFileError?.(`Could not play audio: ${src}`); });
+    return file;
   }
   tone(frequency, endFrequency, duration, volume, type = 'sine', delay = 0) {
     if (!this.enabled || !this.context || this.paused) return;
@@ -90,8 +115,14 @@ export class TheatreSound {
     }
   }
   update(dt) {
-    if (!this.music || this.music.src || !this.enabled || this.paused) return;
+    if (!this.music || this.paused) return;
     this.clock += dt;
+    if (this.music.src) {
+      if (this.music.sync && this.musicFile && !this.musicFile.error && !this.musicFile.ended) this.clock = this.musicFile.currentTime;
+      else if (!this.music.sync && this.musicFile?.readyState >= 2 && !this.musicFile.paused && Math.abs(this.musicFile.currentTime - this.clock) > 0.3) this.seekMusic();
+      return;
+    }
+    if (!this.enabled) return;
     const beatDuration = 60 / (this.music.tempo ?? 104);
     if (this.clock < this.nextBeat) return;
     this.nextBeat = this.clock + beatDuration;

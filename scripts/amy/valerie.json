@@ -1,0 +1,142 @@
+{
+  "title": "Amy Winehouse — Valerie",
+  "loop": false,
+  "curtain": { "openDuration": 1.8, "closeDuration": 2 },
+  "scenes": [
+    {
+      "name": "Valerie · Live at the Paper Soul Club",
+      "scenery": "soulclub",
+      "camera": "front",
+      "duration": 270,
+      "music": { "at": 10, "src": "assets/valerie.mp3", "volume": 0.85, "loop": false, "tempo": 106, "sync": true },
+      "lighting": {
+        "mode": "spots", "ambient": 0.23, "color": "#c6b7de",
+        "spots": [
+          { "id": "amy-special", "actor": "Amy Winehouse", "radius": 3.4, "color": "#ffe7bb", "intensity": 1, "softness": 0.45, "shadow": 0.45, "position": { "x": 0, "y": 6, "z": 8 } },
+          { "id": "left-backing", "actor": "Ruby", "radius": 1.8, "color": "#b8c5ff", "intensity": 0.3, "shadow": 0.15 },
+          { "id": "right-backing", "actor": "Pearl", "radius": 1.8, "color": "#ffb8cd", "intensity": 0.3, "shadow": 0.15 }
+        ]
+      },
+      "lightingCues": [
+        { "at": 249, "duration": 2, "mode": "full", "color": "#ffe8c4", "intensity": 0.8 },
+        { "at": 267, "duration": 3, "mode": "blackout" }
+      ],
+      "props": [
+        { "name": "1920s microphone", "type": "vintageMicrophone", "x": 0.38, "z": 3.38, "heldBy": "Amy Winehouse", "hand": "right", "holdHeight": 1.58 },
+        { "name": "Amy’s drink", "type": "drink", "carriedBy": "Amy Winehouse", "hand": "left" },
+        { "name": "Revue drums", "type": "drumKit", "x": -5.5, "z": 0.05, "heldBy": "Drummer" },
+        { "name": "Upright bass", "type": "doubleBass", "x": -3.35, "z": 0.08, "heldBy": "Double Bassist" },
+        { "name": "Jazz guitar", "type": "guitar", "x": -1.9, "y": 0.59, "z": 0.12, "angle": -0.8, "heldBy": "Guitarist" },
+        { "name": "Revue keyboard", "type": "stageKeyboard", "x": 0.65, "y": 0.24, "z": 0.1, "heldBy": "Keyboard Player" }
+      ],
+      "actors": [
+        { "name": "Amy Winehouse", "character": "amy", "headScale": 2, "x": 0, "z": 3.2, "startHidden": true,
+          "actions": [
+            { "at": 0, "duration": 5, "action": "enterLeft", "x": 0, "z": 3.2 },
+            { "at": 5, "duration": 2, "action": "wave", "arm": "right" },
+            { "at": 7, "duration": 2, "action": "bow" },
+            { "at": 9, "duration": 3.58, "action": "sing", "prop": "1920s microphone", "hand": "right", "tempo": 106, "vocals": false },
+            { "at": 12.58, "duration": 223.12, "action": "sing", "prop": "1920s microphone", "hand": "right", "tempo": 106 },
+            { "at": 235.7, "duration": 13.3, "action": "sing", "prop": "1920s microphone", "hand": "right", "tempo": 106, "vocals": false },
+            { "at": 249, "duration": 4, "action": "walkTo", "x": 0, "z": 4 },
+            { "at": 253, "duration": 3, "action": "wave", "arm": "right" },
+            { "at": 256, "duration": 3, "action": "bow" },
+            { "at": 259, "duration": 3, "action": "curtsy" },
+            { "at": 263, "duration": 4, "action": "wave", "arm": "right" }
+          ]
+        },
+        { "name": "Ruby", "character": "soulDancerRuby", "x": 2.4, "z": 0.6, "actions": [
+          { "at": 10, "duration": 238, "action": "soulDance", "tempo": 106, "phase": 0, "partnerSide": -1 },
+          { "at": 249, "duration": 4, "action": "walkTo", "x": 1.7, "z": 4 },
+          { "at": 253, "duration": 3, "action": "wave" }, { "at": 256, "duration": 3, "action": "bow" },
+          { "at": 259, "duration": 3, "action": "curtsy" }, { "at": 263, "duration": 4, "action": "wave" }
+        ] },
+        { "name": "Pearl", "character": "soulDancerPearl", "x": 4, "z": 0.6, "actions": [
+          { "at": 10, "duration": 238, "action": "soulDance", "tempo": 106, "phase": 0, "partnerSide": 1 },
+          { "at": 249, "duration": 4, "action": "walkTo", "x": 3.4, "z": 4 },
+          { "at": 253, "duration": 3, "action": "wave" }, { "at": 256, "duration": 3, "action": "bow" },
+          { "at": 259, "duration": 3, "action": "curtsy" }, { "at": 263, "duration": 4, "action": "wave" }
+        ] },
+        { "name": "Drummer", "character": "soulDrummer", "x": -5.5, "z": -0.15, "actions": [
+          { "at": 10, "duration": 238, "action": "playDrums", "prop": "Revue drums", "tempo": 106 },
+          { "at": 249, "duration": 4, "action": "walkTo", "x": -5.6, "z": 3.8 },
+          { "at": 253, "duration": 3, "action": "wave" }, { "at": 256, "duration": 3, "action": "bow" },
+          { "at": 259, "duration": 3, "action": "curtsy" }, { "at": 263, "duration": 4, "action": "wave" }
+        ] },
+        { "name": "Double Bassist", "character": "soulBassist", "x": -3.75, "z": -0.12, "actions": [
+          { "at": 10, "duration": 238, "action": "playBass", "prop": "Upright bass", "tempo": 106 },
+          { "at": 249, "duration": 4, "action": "walkTo", "x": -3.7, "z": 3.8 },
+          { "at": 253, "duration": 3, "action": "wave" }, { "at": 256, "duration": 3, "action": "bow" },
+          { "at": 259, "duration": 3, "action": "curtsy" }, { "at": 263, "duration": 4, "action": "wave" }
+        ] },
+        { "name": "Guitarist", "character": "soulGuitarist", "x": -1.9, "z": -0.1, "actions": [
+          { "at": 10, "duration": 238, "action": "playGuitar", "prop": "Jazz guitar", "tempo": 106 },
+          { "at": 249, "duration": 4, "action": "walkTo", "x": -1.8, "z": 3.8 },
+          { "at": 253, "duration": 3, "action": "wave" }, { "at": 256, "duration": 3, "action": "bow" },
+          { "at": 259, "duration": 3, "action": "curtsy" }, { "at": 263, "duration": 4, "action": "wave" }
+        ] },
+        { "name": "Keyboard Player", "character": "soulKeyboardist", "x": 0.65, "z": -0.12, "actions": [
+          { "at": 10, "duration": 238, "action": "playKeys", "prop": "Revue keyboard", "tempo": 106 },
+          { "at": 249, "duration": 4, "action": "walkTo", "x": 5.3, "z": 3.8 },
+          { "at": 253, "duration": 3, "action": "wave" }, { "at": 256, "duration": 3, "action": "bow" },
+          { "at": 259, "duration": 3, "action": "curtsy" }, { "at": 263, "duration": 4, "action": "wave" }
+        ] }
+      ],
+      "dialogueActor": "Amy Winehouse",
+      "dialogue": [
+        { "sungAt": 2.58, "sungUntil": 6.5, "text": "Well sometimes I go out by myself" },
+        { "sungAt": 7.28, "sungUntil": 9.54, "text": "And I look across the water" },
+        { "sungAt": 12.9, "sungUntil": 16.68, "text": "And I think of all the things, what you're doing" },
+        { "sungAt": 17.16, "sungUntil": 20.05, "text": "And in my head I paint a picture" },
+        { "sungAt": 23.62, "sungUntil": 25.46, "text": "'Cause since I've come on home" },
+        { "sungAt": 26.18, "sungUntil": 28.36, "text": "Well my body's been a mess" },
+        { "sungAt": 28.66, "sungUntil": 30.7, "text": "And I've missed your ginger hair" },
+        { "sungAt": 31.34, "sungUntil": 33.9, "text": "And the way you like to dress" },
+        { "sungAt": 34.6, "sungUntil": 36.08, "text": "Won't you come on over" },
+        { "sungAt": 37.18, "sungUntil": 40.1, "text": "Stop making a fool out of me" },
+        { "sungAt": 41.36, "sungUntil": 45.54, "text": "Why don't you come on over, Valerie?" },
+        { "sungAt": 48.32, "sungUntil": 49.88, "text": "Valerie" },
+        { "sungAt": 53.78, "sungUntil": 55.18, "text": "Valerie" },
+        { "sungAt": 57.94, "sungUntil": 59.34, "text": "Valerie" },
+        { "sungAt": 63.16, "sungUntil": 66.18, "text": "Did you have to go to jail" },
+        { "sungAt": 66.45, "sungUntil": 70.34, "text": "Put your house on up for sale, did you get a good lawyer?" },
+        { "sungAt": 73.84, "sungUntil": 76.26, "text": "I hope you didn't catch a tan" },
+        { "sungAt": 76.55, "sungUntil": 80.38, "text": "I hope you'll find the right man who'll fix it for ya" },
+        { "sungAt": 83.04, "sungUntil": 86.22, "text": "Are you shopping anywhere" },
+        { "sungAt": 86.22, "sungUntil": 90.12, "text": "Changed the color of your hair, are you busy?" },
+        { "sungAt": 93.52, "sungUntil": 96.1, "text": "And did you have to pay that fine" },
+        { "sungAt": 96.45, "sungUntil": 100.76, "text": "That you were dodging all the time, are you still dizzy?" },
+        { "sungAt": 103.98, "sungUntil": 105.92, "text": "Since I've come on home" },
+        { "sungAt": 106.58, "sungUntil": 108.56, "text": "Well my body's been a mess" },
+        { "sungAt": 108.86, "sungUntil": 111.04, "text": "And I've missed your ginger hair" },
+        { "sungAt": 111.45, "sungUntil": 113.7, "text": "And the way you like to dress" },
+        { "sungAt": 114.55, "sungUntil": 116.44, "text": "Won't you come on over?" },
+        { "sungAt": 117.32, "sungUntil": 121.1, "text": "Stop making a fool out of me" },
+        { "sungAt": 121.9, "sungUntil": 125.36, "text": "Why don't you come on over, Valerie?" },
+        { "sungAt": 128.62, "sungUntil": 129.66, "text": "Valerie" },
+        { "sungAt": 132.8, "sungUntil": 134.2, "text": "Valerie" },
+        { "sungAt": 137.44, "sungUntil": 139.28, "text": "Valerie" },
+        { "sungAt": 143.04, "sungUntil": 147.12, "text": "Well sometimes I go out by myself" },
+        { "sungAt": 147.6, "sungUntil": 150.4, "text": "And I look across the water" },
+        { "sungAt": 153.4, "sungUntil": 157.28, "text": "And I think of all the things, what you're doing" },
+        { "sungAt": 157.28, "sungUntil": 160.56, "text": "And in my head I paint a picture" },
+        { "sungAt": 163.78, "sungUntil": 165.64, "text": "Since I've come on home" },
+        { "sungAt": 166.36, "sungUntil": 168.42, "text": "Well my body's been a mess" },
+        { "sungAt": 168.7, "sungUntil": 170.86, "text": "And I've missed your ginger hair" },
+        { "sungAt": 171.18, "sungUntil": 173.6, "text": "And the way you like to dress" },
+        { "sungAt": 174.55, "sungUntil": 176.36, "text": "Won't you come on over?" },
+        { "sungAt": 177.28, "sungUntil": 180.64, "text": "Stop making a fool out of me" },
+        { "sungAt": 181.88, "sungUntil": 185.1, "text": "Why don't you come on over, Valerie?" },
+        { "sungAt": 189.78, "sungUntil": 191.7, "text": "Valerie" },
+        { "sungAt": 194.04, "sungUntil": 195, "text": "Valerie" },
+        { "sungAt": 198.8, "sungUntil": 199.76, "text": "Valerie" },
+        { "sungAt": 203.9, "sungUntil": 204.74, "text": "Valerie" },
+        { "sungAt": 208.32, "sungUntil": 209.36, "text": "Valerie" },
+        { "sungAt": 214.4, "sungUntil": 215.06, "text": "Valerie" },
+        { "sungAt": 216, "sungUntil": 216.92, "text": "Valerie" },
+        { "sungAt": 218.28, "sungUntil": 219.24, "text": "Valerie" },
+        { "sungAt": 221.98, "sungUntil": 225.36, "text": "Why don't you come on over, Valerie?" }
+      ]
+    }
+  ]
+}

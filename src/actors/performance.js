@@ -115,7 +115,8 @@ const DEFAULT_DURATIONS = {
   nod: 1.2, wave: 2.2, turnLeft: 0.7, turnRight: 0.7, jump: 1.2,
   talk: 3.5, dance: 4, bow: 2.2, curtsy: 2.2,
   giveTo: 2.4, pickUp: 2.2, clap: 2.4, cheer: 2.2, shrug: 1.6,
-  point: 1.8, lookAt: 1.2, wait: 1, duel: 6
+  point: 1.8, lookAt: 1.2, wait: 1, duel: 6, sing: 8, soulDance: 8,
+  playDrums: 8, playBass: 8, playGuitar: 8, playKeys: 8
 };
 
 const NAME_ALIASES = {
@@ -158,6 +159,13 @@ const NAME_ALIASES = {
   speak: 'talk',
   chatter: 'talk',
   dance: 'dance',
+  sing: 'sing',
+  singing: 'sing',
+  souldance: 'soulDance',
+  playdrums: 'playDrums',
+  playbass: 'playBass',
+  playguitar: 'playGuitar',
+  playkeys: 'playKeys',
   bow: 'bow',
   curtsy: 'curtsy',
   giveto: 'giveTo',
@@ -228,8 +236,9 @@ export const SUPPORTED_ACTIONS = [
   'walkTo', 'runTo', 'flyTo',
   'collapse', 'lieDown', 'sitDown', 'crouchDown', 'standUp',
   'nod', 'wave', 'turnLeft', 'turnRight', 'jump',
-  'talk', 'dance', 'bow', 'curtsy',
-  'giveTo', 'pickUp', 'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait', 'duel'
+  'talk', 'dance', 'sing', 'soulDance', 'bow', 'curtsy',
+  'giveTo', 'pickUp', 'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait', 'duel',
+  'playDrums', 'playBass', 'playGuitar', 'playKeys'
 ];
 
 export function normalizeActionSpec(raw) {
@@ -299,7 +308,124 @@ function initStationary(c, p) {
   }
 }
 
+function musicianHandler(role) {
+  return {
+    init(c, p) {
+      initStationary(c, p);
+      c.data.instrument = p.ctx.props.find(prop => prop.name === c.spec.prop || prop.heldBy === p.a);
+    },
+    update(c, p) {
+      if (!p.limbed) return;
+      const a = p.a, instrument = c.data.instrument;
+      const beat = c.t * (c.spec.tempo ?? 106) / 60 * TAU;
+      const offsets = baseOffsets();
+      const sway = Math.sin(beat / 4) * 0.045;
+      const rootX = c.data.rootX + sway, rootY = role === 'drums' ? 0.72 : 0.88;
+      offsets.head[0] = sway; offsets.head[1] -= 0.035 * Math.sin(beat);
+      offsets.chest[0] = sway * 0.4;
+      let left, right;
+      if (role === 'drums') {
+        left = { x: c.data.rootX - 0.36, y: 1.21 + 0.17 * Math.sin(beat) };
+        right = { x: c.data.rootX + 0.38, y: 1.23 + 0.21 * Math.sin(beat + Math.PI) };
+        offsets.kneeL = [-0.32, -0.27]; offsets.kneeR = [0.32, -0.27];
+        offsets.footL = [-0.38, -0.62]; offsets.footR = [0.38, -0.62 + 0.02 * Math.sin(beat)];
+      } else if (role === 'bass') {
+        const x = instrument?.homeX ?? c.data.rootX + 0.4;
+        left = { x, y: 1.63 + Math.sin(beat / 8) * 0.12 };
+        right = { x: x + 0.04 * Math.sin(beat * 2), y: 1.06 };
+      } else if (role === 'guitar') {
+        left = { x: c.data.rootX + 0.46, y: 1.39 + 0.04 * Math.sin(beat / 4) };
+        right = { x: c.data.rootX - 0.14, y: 1.02 + 0.1 * Math.sin(beat * 2) };
+      } else {
+        const x = instrument?.homeX ?? c.data.rootX;
+        left = { x: x - 0.3 + 0.08 * Math.sin(beat / 2), y: 1.11 + 0.025 * Math.sin(beat * 2) };
+        right = { x: x + 0.3 + 0.1 * Math.sin(beat / 3), y: 1.11 - 0.025 * Math.sin(beat * 2) };
+      }
+      reachArm(offsets, 'L', left, rootX, rootY, 1);
+      reachArm(offsets, 'R', right, rootX, rootY, 1);
+      p.pose(c, offsets, { rootX, rootY, strength: 0.26 });
+      a.playingInstrument = role;
+    }
+  };
+}
+
 const handlers = {
+  playDrums: musicianHandler('drums'),
+  playBass: musicianHandler('bass'),
+  playGuitar: musicianHandler('guitar'),
+  playKeys: musicianHandler('keys'),
+  sing: {
+    init(c, p) {
+      initStationary(c, p);
+      c.data.microphone = p.ctx.props.find(prop => prop.name === c.spec.prop || prop.heldBy === p.a);
+      c.data.phase = (p.seed % 1000) / 1000 * TAU;
+    },
+    update(c, p) {
+      if (!p.limbed) return;
+      const a = p.a, offsets = baseOffsets();
+      const beat = c.t * (c.spec.tempo ?? 106) / 60 * TAU;
+      const beats = beat / TAU, phrase = Math.floor(beats / 16) % 5;
+      const phraseTime = beats % 16;
+      const phase = c.data.phase;
+      const variation = Math.sin(c.t * 0.73 + phase) * 0.025 + Math.sin(c.t * 1.37 + phase * 2) * 0.015;
+      const sway = Math.sin(beat / (phrase === 1 ? 4 : 2)) * (phrase === 3 ? 0.24 : 0.16) + variation;
+      const crouch = phrase === 2 ? smoothstep(3, 6, phraseTime) * (1 - smoothstep(10, 14, phraseTime)) * 0.25 : 0;
+      const dip = phrase === 4 ? Math.max(0, Math.sin(beat / 4)) * 0.1 : 0;
+      const rootX = c.data.rootX + sway;
+      const rootY = 0.82 + 0.035 * Math.cos(beat) - crouch - dip;
+      offsets.chest[0] += sway * 0.5; offsets.neck[0] += sway;
+      offsets.head[0] += sway * 1.4; offsets.head[1] -= 0.025 * Math.sin(beat);
+      offsets.chest[0] += crouch * 0.22; offsets.neck[0] += crouch * 0.4; offsets.head[0] += crouch * 0.55;
+      offsets.shoulderL[0] += sway * 0.5; offsets.shoulderR[0] += sway * 0.5;
+      offsets.shoulderL[1] += 0.022 * Math.sin(beat); offsets.shoulderR[1] -= 0.022 * Math.sin(beat);
+      offsets.hipL[1] += 0.035 * Math.sin(beat / 2); offsets.hipR[1] -= 0.035 * Math.sin(beat / 2);
+      for (const [side, sign] of [['L', -1], ['R', 1]]) {
+        const pulse = 0.5 + 0.5 * Math.sin(beat + (sign > 0 ? Math.PI : 0));
+        offsets[`knee${side}`][0] += sign * (0.07 + 0.11 * pulse + crouch * 0.5 + dip * 0.3) - sway * 0.5;
+        offsets[`knee${side}`][1] += 0.06 + 0.07 * pulse + crouch * 0.55 + dip * 0.3;
+        offsets[`foot${side}`][0] -= sway;
+        offsets[`foot${side}`][1] = 0.09 - rootY + 0.045 * pulse;
+      }
+      const mic = c.data.microphone;
+      if (mic) {
+        mic.angle = 0.1 * Math.sin(beat / 4) + 0.045 * Math.sin(beat / 2) + variation * 0.5;
+        const gripHeight = mic.holdHeight - crouch * 0.8 - dip * 0.5;
+        const grip = { x: mic.homeX - Math.sin(mic.angle) * gripHeight, y: mic.surfaceY + Math.cos(mic.angle) * gripHeight };
+        reachArm(offsets, c.spec.hand === 'left' ? 'L' : 'R', grip, rootX, rootY, 1);
+      }
+      const drinkSide = c.spec.hand === 'left' ? 'R' : 'L';
+      const sign = drinkSide === 'L' ? -1 : 1;
+      const drinkSwing = 0.09 * Math.sin(c.t * 1.63 + phase) + 0.045 * Math.sin(c.t * 2.91 + phase * 1.7);
+      const toast = phrase === 3 ? smoothstep(4, 6, phraseTime) * (1 - smoothstep(9, 11, phraseTime)) * 0.14 : 0;
+      offsets[`elbow${drinkSide}`] = [sign * (0.47 + drinkSwing * 0.4), 0.23 + 0.04 * Math.cos(c.t * 1.17 + phase) + toast * 0.5];
+      offsets[`hand${drinkSide}`] = [sign * (0.48 + drinkSwing), 0.42 + 0.07 * Math.sin(c.t * 1.31 + phase) + 0.035 * Math.sin(c.t * 2.23) + toast];
+      p.pose(c, offsets, { rootX, rootY, strength: 0.3 });
+      a.singing = c.spec.vocals !== false;
+    }
+  },
+  soulDance: {
+    init(c, p) { initStationary(c, p); },
+    update(c, p) {
+      if (!p.limbed) return;
+      const beats = c.t * (c.spec.tempo ?? 106) / 60 + (c.spec.phase ?? 0);
+      const phrase = Math.floor(beats / 8), local = beats % 8;
+      const next = soulDancePose(phrase % 8, beats, c.spec.partnerSide ?? 1);
+      const previous = soulDancePose((phrase + 7) % 8, beats, c.spec.partnerSide ?? 1);
+      const blend = phrase === 0 ? 1 : smoothstep(0, 0.8, local);
+      const offsets = {};
+      for (const key of STAND_KEYS) offsets[key] = previous.offsets[key].map((v, i) => lerp(v, next.offsets[key][i], blend));
+      const travel = Math.sin(beats * TAU / 32) * 0.38;
+      const step = Math.sin(beats * Math.PI);
+      for (const [side, sign] of [['L', 1], ['R', -1]]) {
+        offsets[`foot${side}`][0] += step * sign * 0.075;
+        offsets[`foot${side}`][1] += Math.max(0, step * sign) * 0.055;
+      }
+      const rootX = c.data.rootX + travel + lerp(previous.sway, next.sway, blend);
+      p.a.jigX = rootX;
+      p.a.targetX = rootX;
+      p.pose(c, offsets, { rootX, rootY: 0.88 - lerp(previous.dip, next.dip, blend), strength: 0.28 });
+    }
+  },
   duel: {
     init(c,p) { initStationary(c,p); c.data.target=p.ctx.getActor(c.spec.to); },
     update(c,p,u) {
@@ -435,6 +561,39 @@ const handlers = {
   }
 };
 
+function soulDancePose(pattern, beats, partnerSide) {
+  const ph = beats * TAU, swing = Math.sin(ph / 2);
+  const mirrored = pattern >= 4 ? partnerSide : 1;
+  const sway = swing * [0.2, 0.12, 0.24, 0.16, 0.23, 0.12, 0.2, 0.14][pattern] * mirrored;
+  const dip = 0.035 + (0.5 + 0.5 * Math.cos(ph)) * (pattern === 2 || pattern === 6 ? 0.17 : 0.07);
+  const offsets = baseOffsets();
+  offsets.chest[0] = -sway * 0.45; offsets.neck[0] = -sway * 0.65; offsets.head[0] = -sway * 0.8;
+  offsets.shoulderL[1] += 0.045 * swing; offsets.shoulderR[1] -= 0.045 * swing;
+  for (const [side, sign] of [['L', -1], ['R', 1]]) {
+    const pulse = Math.max(0, Math.sin(ph / 2 + (sign > 0 ? Math.PI : 0)));
+    offsets[`knee${side}`][0] += sign * (0.09 + dip) + swing * 0.08;
+    offsets[`knee${side}`][1] += 0.06 + dip;
+    offsets[`foot${side}`][0] += swing * 0.19 * mirrored;
+    offsets[`foot${side}`][1] += dip + pulse * 0.075;
+    if (pattern === 1 || pattern === 5) {
+      offsets[`knee${side}`][1] += pulse * 0.15;
+      offsets[`foot${side}`][1] += pulse * 0.2;
+      offsets[`foot${side}`][0] += sign * pulse * (pattern === 5 ? 0.27 : 0.12);
+      blendArmRaised(offsets, side, 0.5 + 0.4 * pulse, sign * swing * 0.4);
+    } else if (pattern === 3 || pattern === 7) {
+      blendArmRaised(offsets, side, 0.8 + 0.15 * Math.sin(ph / 4), sign * 0.3 + swing * 0.5);
+      if (pattern === 7) offsets[`hand${side}`][0] += mirrored * swing * 0.12;
+    } else if (pattern === 2 || pattern === 6) {
+      offsets[`elbow${side}`] = [sign * 0.56, 0.3 - dip * 0.4];
+      offsets[`hand${side}`] = [sign * 0.7 + swing * 0.1, 0.24 + sign * swing * 0.2];
+    } else {
+      offsets[`elbow${side}`] = [sign * 0.48, 0.35 + 0.08 * swing];
+      offsets[`hand${side}`] = [sign * 0.56 + swing * 0.2 * mirrored, 0.5 - sign * swing * 0.15];
+    }
+  }
+  return { offsets, sway, dip };
+}
+
 export class ActionPerformer {
   constructor(actor) {
     this.a = actor;
@@ -452,6 +611,8 @@ export class ActionPerformer {
 
   clearActor() {
     const a = this.a;
+    a.singing = false;
+    a.playingInstrument = null;
     a.scriptedMoving = false;
     a.scriptedMoveDir = 0;
     a.gaitRate = 8.4;

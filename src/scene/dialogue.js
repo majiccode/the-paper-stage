@@ -3,7 +3,12 @@ import { clamp } from '../core/math.js';
 
 export function normalizeDialogue(raw) {
   if (!raw || typeof raw.text !== 'string' || !raw.text.trim()) throw new Error('Dialogue needs non-empty text.');
-  const cue = { ...raw, text: raw.text.trim(), at: Number(raw.at ?? 0), duration: Number(raw.duration ?? 3.5), drop: Number(raw.drop ?? 0.45), pull: Number(raw.pull ?? 0.2) };
+  const drop = Number(raw.drop ?? 0.45), pull = Number(raw.pull ?? 0.2);
+  const sungAt = raw.sungAt == null ? null : Number(raw.sungAt);
+  const sungUntil = raw.sungUntil == null ? null : Number(raw.sungUntil);
+  if (sungAt !== null && (!Number.isFinite(sungAt) || !Number.isFinite(sungUntil) || sungAt < 0 || sungUntil <= sungAt)) throw new Error('Invalid sung dialogue timing.');
+  const at = Number(raw.at ?? (sungAt === null ? 0 : Math.max(0, sungAt - drop)));
+  const cue = { ...raw, text: raw.text.trim(), at, duration: Number(raw.duration ?? (sungAt === null ? 3.5 : sungUntil + pull - at)), drop, pull };
   if (![cue.at, cue.duration, cue.drop, cue.pull].every(Number.isFinite) || cue.at < 0 || cue.duration <= 0 || cue.drop <= 0 || cue.pull <= 0 || cue.drop + cue.pull >= cue.duration) throw new Error('Invalid dialogue timing.');
   return cue;
 }
@@ -43,6 +48,21 @@ export class DialogueCards {
     for (const card of this.cards) card.time += dt;
     this.cards = this.cards.filter(c => c.time < c.cue.duration);
   }
+  sync(cues, getActor, time) {
+    const active = new Map();
+    for (const cue of cues) {
+      if (cue.at > time) break;
+      active.set(cue.actor, cue);
+    }
+    const cards = [];
+    for (const cue of active.values()) {
+      if (time >= cue.at + cue.duration) continue;
+      const actor = getActor(cue.actor);
+      const card = this.cards.find(card => card.cue === cue);
+      cards.push(card ? { ...card, time: time - cue.at } : { cue, actor, time: time - cue.at, texture: makeCard(cue, actor) });
+    }
+    this.cards = cards;
+  }
   render(renderer, lighting) {
     for (const card of this.cards) {
       const { cue, actor, texture, time } = card;
@@ -50,7 +70,8 @@ export class DialogueCards {
       const brightness = lighting.ambient + lighting.spots.reduce((v, s) => v + (s.actor === actor.name ? s.intensity : 0), 0);
       if (brightness < 0.02) continue;
       const head = actor.parts.head ?? { y: actor.y + 0.4 };
-      const p = renderer.project(actor.x, head.y + 1.25, actor.z + 0.1);
+      const headClearance = 1.25 + Math.max(0, (actor.headScale ?? 1) - 1) * 0.4;
+      const p = renderer.project(actor.x, head.y + headClearance, actor.z + 0.1);
       const rig = renderer.project(actor.x, 7.45, actor.z);
       if (!p || !rig) continue;
       const down = clamp(time / cue.drop, 0, 1);

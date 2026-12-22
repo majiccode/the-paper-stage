@@ -1,6 +1,10 @@
 import { clamp, mulberry32, TAU } from '../core/math.js';
 import { canvasTexture, roundRectPath, speckle } from './textureUtils.js';
 import { STAR_WARS_PROPS } from './props/starwars/index.js';
+import { SOUL_PROPS } from './props/soul.js';
+import { INSTRUMENT_PROPS } from './props/instruments.js';
+
+const PERFORMANCE_PROPS = { ...SOUL_PROPS, ...INSTRUMENT_PROPS };
 
 const INK = '#32201a';
 
@@ -355,6 +359,10 @@ function makeTexture(type) {
 
 export function getPropTexture(type) {
   const key = String(type || 'letter').toLowerCase();
+  if (PERFORMANCE_PROPS[key]) {
+    if (!CACHE.has(key)) CACHE.set(key, PERFORMANCE_PROPS[key].make());
+    return CACHE.get(key);
+  }
   if (STAR_WARS_PROPS[key]) {
     if (!CACHE.has(key)) CACHE.set(key, STAR_WARS_PROPS[key].make());
     return CACHE.get(key);
@@ -412,7 +420,7 @@ export function createProp(def, index = 0) {
   const type = def.type ?? def.kind ?? 'letter';
   const key = String(type).toLowerCase();
   const texture = getPropTexture(key);
-  const width = def.width != null ? Number(def.width) : (STAR_WARS_PROPS[key]?.width ?? PROP_SIZES[key] ?? 0.5);
+  const width = def.width != null ? Number(def.width) : (PERFORMANCE_PROPS[key]?.width ?? STAR_WARS_PROPS[key]?.width ?? PROP_SIZES[key] ?? 0.5);
   return new Prop(def, texture, width, index);
 }
 
@@ -434,6 +442,8 @@ export class Prop {
     this.renderY = this.restY;
     this.renderZ = this.homeZ;
     this.carriedBy = null;
+    this.heldBy = null;
+    this.holdHeight = def.holdHeight ?? 1.55;
     this.carrierHand = 'right';
     this.lastCarrier = null;
     this.alpha = 1;
@@ -445,7 +455,8 @@ export class Prop {
     this.time += dt;
     const carrier = this.carriedBy;
     if (carrier) {
-      const point = carrier.getCarryPoint
+      const hand = carrier.getHandPosition?.(this.carrierHand);
+      const point = hand ? { ...hand, y: hand.y + 0.13 } : carrier.getCarryPoint
         ? carrier.getCarryPoint()
         : { x: carrier.x, y: carrier.y, z: carrier.z };
       const k = Math.min(1, dt * 16);
@@ -467,6 +478,11 @@ export class Prop {
   }
 
   getCorners() {
+    if (String(this.type).toLowerCase() === 'vintagemicrophone') {
+      const ct = Math.cos(this.angle), st = Math.sin(this.angle);
+      return [[-this.width / 2, this.height], [this.width / 2, this.height], [this.width / 2, 0], [-this.width / 2, 0]]
+        .map(([x, y]) => [this.renderX + x * ct - y * st, this.surfaceY + x * st + y * ct, this.renderZ]);
+    }
     const halfW = this.width / 2;
     const halfH = this.height / 2;
     const cx = this.renderX;
