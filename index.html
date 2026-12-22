@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080304" />
+    <title>The Paper Stage — Puppet Theatre Engine</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="stage-canvas" aria-label="A fullscreen puppet theatre stage with velvet curtain, cardboard scenery and marionettes"></canvas>
+
+    <div id="ui" class="ui-layer">
+      <header class="brand">
+        <div class="brand-kicker">A cardboard theatre in seven depths</div>
+        <h1>The Paper Stage</h1>
+        <div class="brand-camera">
+          <span class="camera-dot"></span>
+          <span id="camera-name">Stage Front</span>
+          <span class="sep">/</span>
+          <span id="camera-caption">House centre · close</span>
+        </div>
+      </header>
+
+      <aside class="director panel" aria-label="Director controls">
+        <div class="panel-heading">
+          <span>Director</span>
+          <span class="panel-rule"></span>
+        </div>
+
+        <section class="control-section">
+          <div class="section-label">Grand Drape</div>
+          <button id="curtain-btn" class="action-btn primary" type="button">
+            <span class="btn-icon" aria-hidden="true"></span>
+            <span id="curtain-label">Open curtain</span>
+            <kbd>Space</kbd>
+          </button>
+        </section>
+
+        <section class="control-section">
+          <div class="section-label">Scenery</div>
+          <div id="preset-list" class="chip-grid"></div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-label">Depth Layers <span class="label-note">click to slide</span></div>
+          <div id="layer-list" class="layer-list"></div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-label">Cast <span class="label-note">Tab to cycle</span></div>
+          <div id="cast-list" class="cast-list"></div>
+          <div id="actor-status" class="actor-status"></div>
+          <div class="mini-hint">
+            <strong>Mouse drag</strong> moves a puppet across the boards.<br />
+            <kbd>←</kbd><kbd>→</kbd> walk · <kbd>↑</kbd><kbd>↓</kbd> depth · <kbd>W</kbd><kbd>S</kbd> lift · <kbd>Q</kbd><kbd>E</kbd> strings
+          </div>
+        </section>
+      </aside>
+
+      <div class="top-actions">
+        <button id="fullscreen-btn" class="ghost-btn" type="button">Fullscreen <kbd>F</kbd></button>
+        <button id="hide-ui-btn" class="ghost-btn" type="button">Hide UI <kbd>H</kbd></button>
+      </div>
+
+      <nav id="camera-list" class="camera-bar panel" aria-label="Camera positions"></nav>
+
+      <div class="corner-note">Hand-written WebGL · Verlet cloth &amp; strings · No libraries</div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
