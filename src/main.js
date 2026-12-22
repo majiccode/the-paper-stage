@@ -700,7 +700,7 @@ const fallbackScript = {
 
 async function loadScript(path) {
   try {
-    const response = await fetch(`/scripts/${path}`, { cache: 'no-store' });
+    const response = await fetch(new URL(`../scripts/${path}`, import.meta.url), { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   } catch (error) {
