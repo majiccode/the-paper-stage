@@ -35,14 +35,14 @@ export function makeMonaLisaTexture() {
       // Blend the original smile's pixels around a painted mouth cavity.
       c.save(); c.beginPath(); c.ellipse(259, 198, 27, 13 + open * 14, -0.025, 0, TAU); c.clip();
       c.drawImage(image, 230, 202, 59, 19, 230, 188, 59, 33 + open * 11); c.restore();
-      oval(c, 259, 198 + open * 4, 21 + expression * 2, 2 + open * 12, '#422a24');
-      c.strokeStyle = '#78503c'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(259, 198 + open * 4, 22 + expression * 2, 3 + open * 12, -0.025, 0, TAU); c.stroke();
+      oval(c, 259, 198 + open * 5, 23 + expression * 2, 2 + open * 16, '#422a24');
+      c.strokeStyle = '#78503c'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(259, 198 + open * 5, 24 + expression * 2, 3 + open * 16, -0.025, 0, TAU); c.stroke();
       if (open > 0.32) {
-        c.save(); c.beginPath(); c.ellipse(259, 198 + open * 4, 20, 1 + open * 11, 0, 0, TAU); c.clip();
+        c.save(); c.beginPath(); c.ellipse(259, 198 + open * 5, 22, 1 + open * 15, 0, 0, TAU); c.clip();
         c.fillStyle = '#d8c59a'; c.fillRect(244, 195, 31, 3 + open * 2);
-        oval(c, 260, 204 + open * 8, 11, 3, '#95634e'); c.restore();
+        oval(c, 260, 204 + open * 11, 12, 4, '#c44f57'); c.restore();
       }
-      c.strokeStyle = '#d0a66a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(246, 204 + open * 14); c.quadraticCurveTo(258, 210 + open * 14, 272, 203 + open * 14); c.stroke();
+      c.strokeStyle = '#d0a66a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(246, 204 + open * 19); c.quadraticCurveTo(258, 210 + open * 19, 272, 203 + open * 19); c.stroke();
     }
     if (smile > 0.01 || tongue > 0.01) {
       c.save(); c.globalAlpha = Math.max(smile, tongue);
@@ -57,10 +57,10 @@ export function makeMonaLisaTexture() {
       if (tongue > 0.01) {
         c.save(); c.globalAlpha = tongue;
         const tip = 207 + tongue * 17;
-        const pink = c.createLinearGradient(0, 202, 0, tip); pink.addColorStop(0, '#985746'); pink.addColorStop(1, '#cf8a77');
+        const pink = c.createLinearGradient(0, 202, 0, tip); pink.addColorStop(0, '#a52b3e'); pink.addColorStop(1, '#ed6375');
         c.fillStyle = pink; c.beginPath(); c.moveTo(250, 205); c.quadraticCurveTo(259, 201, 269, 205);
         c.bezierCurveTo(270, tip + 5, 250, tip + 5, 250, 205); c.fill();
-        c.strokeStyle = '#794838'; c.lineWidth = 1.2; c.stroke();
+        c.strokeStyle = '#87273b'; c.lineWidth = 1.2; c.stroke();
         c.beginPath(); c.moveTo(259, 207); c.lineTo(260, tip - 3); c.stroke(); c.restore();
       }
     }
