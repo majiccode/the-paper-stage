@@ -31,5 +31,26 @@ export const INSTRUMENT_PROPS = {
     ctx.fillStyle = '#f4e7ca'; ctx.fillRect(24, 111, 550, 53); ctx.fillStyle = '#22222c';
     for (let x = 24; x < 575; x += 17) { ctx.fillRect(x, 111, 1, 53); if (Math.floor(x / 17) % 7 !== 0 && Math.floor(x / 17) % 7 !== 3) ctx.fillRect(x + 10, 111, 7, 32); }
     ctx.fillStyle = '#ba9762'; ctx.font = '16px Georgia'; ctx.fillText('PAPER SOUL · ELECTRIC KEYS', 30, 102);
+  }) },
+  banjo: { width: 0.85, make: () => texture(340, 520, ctx => {
+    ctx.fillStyle = '#985f3e'; ctx.fillRect(145, 25, 50, 300); ctx.fillStyle = '#cfb88e'; ctx.fillRect(120, 15, 100, 70);
+    ctx.beginPath(); ctx.arc(170, 340, 95, 0, Math.PI * 2); ctx.fillStyle = '#9f5835'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(170, 346, 75, 0, Math.PI * 2); ctx.fillStyle = '#cfb88e'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e0bc84'; ctx.fillRect(100, 440, 140, 12); ctx.fillStyle = '#33272b'; ctx.fillRect(145, 77, 50, 270);
+    ctx.strokeStyle = '#ebdcbf'; ctx.lineWidth = 1.5; for (let x = 148; x < 193; x += 4) { ctx.beginPath(); ctx.moveTo(x, 36); ctx.lineTo(x, 474); ctx.stroke(); }
+    ctx.strokeStyle = '#baa183'; for (let y = 95; y < 315; y += 17) { ctx.beginPath(); ctx.moveTo(145, y); ctx.lineTo(195, y); ctx.stroke(); }
+  }) },
+  saxophone: { width: 0.9, make: () => texture(400, 420, ctx => {
+    ctx.fillStyle = '#c9a86b'; ctx.beginPath(); ctx.moveTo(120, 140); ctx.lineTo(260, 140); ctx.lineTo(340, 200); ctx.lineTo(340, 260); ctx.lineTo(260, 320); ctx.lineTo(120, 260); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#282127'; ctx.fillRect(180, 150, 60, 100);
+    ctx.beginPath(); ctx.arc(200, 200, 40, 0, Math.PI * 2); ctx.fillStyle = '#b88a5a'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e0bc84'; ctx.fillRect(150, 320, 100, 14); ctx.fillStyle = '#33272b'; ctx.fillRect(180, 140, 60, 20);
+    ctx.strokeStyle = '#baa183'; ctx.lineWidth = 2; for (let y = 160; y < 300; y += 20) { ctx.beginPath(); ctx.moveTo(170, y); ctx.lineTo(230, y); ctx.stroke(); }
+  }) },
+  trumpet: { width: 0.75, make: () => texture(320, 340, ctx => {
+    ctx.fillStyle = '#e0c799'; ctx.beginPath(); ctx.moveTo(140, 120); ctx.lineTo(200, 120); ctx.lineTo(260, 160); ctx.lineTo(260, 220); ctx.lineTo(200, 260); ctx.lineTo(140, 220); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#c9a86b'; ctx.fillRect(160, 220, 60, 80); ctx.fillRect(200, 200, 20, 30);
+    ctx.beginPath(); ctx.arc(190, 190, 30, 0, Math.PI * 2); ctx.fillStyle = '#b88a5a'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#282127'; ctx.fillRect(175, 110, 30, 20);
   }) }
 };

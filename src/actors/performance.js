@@ -116,7 +116,7 @@ const DEFAULT_DURATIONS = {
   talk: 3.5, dance: 4, bow: 2.2, curtsy: 2.2,
   giveTo: 2.4, pickUp: 2.2, clap: 2.4, cheer: 2.2, shrug: 1.6,
   point: 1.8, lookAt: 1.2, wait: 1, duel: 6, sing: 8, soulDance: 8,
-  playDrums: 8, playBass: 8, playGuitar: 8, playKeys: 8, shoot: 3, charge: 2
+  playDrums: 8, playBass: 8, playGuitar: 8, playKeys: 8, playBanjo: 8, playSaxophone: 8, playTrumpet: 8, playTrombone: 8, shoot: 3, charge: 2
 };
 
 const NAME_ALIASES = {
@@ -166,6 +166,10 @@ const NAME_ALIASES = {
   playbass: 'playBass',
   playguitar: 'playGuitar',
   playkeys: 'playKeys',
+  playbanjo: 'playBanjo',
+  playsaxophone: 'playSaxophone',
+  playtrumpet: 'playTrumpet',
+  playtrombone: 'playTrombone',
   shoot: 'shoot',
   fire: 'shoot',
   charge: 'charge',
@@ -241,7 +245,7 @@ export const SUPPORTED_ACTIONS = [
   'nod', 'wave', 'turnLeft', 'turnRight', 'jump',
   'talk', 'dance', 'sing', 'soulDance', 'bow', 'curtsy',
   'giveTo', 'pickUp', 'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait', 'duel',
-  'playDrums', 'playBass', 'playGuitar', 'playKeys', 'shoot', 'charge'
+  'playDrums', 'playBass', 'playGuitar', 'playKeys', 'playBanjo', 'playSaxophone', 'playTrumpet', 'playTrombone', 'shoot', 'charge'
 ];
 
 export function normalizeActionSpec(raw) {
@@ -320,9 +324,9 @@ function musicianHandler(role) {
     update(c, p) {
       if (!p.limbed) return;
       const a = p.a, instrument = c.data.instrument;
-      const beat = c.t * (c.spec.tempo ?? 106) / 60 * TAU;
+      const beat = (c.t * (c.spec.tempo ?? 106) / 60 + (c.spec.phase ?? 0)) * TAU;
       const offsets = baseOffsets();
-      const sway = Math.sin(beat / 4) * 0.045;
+      const sway = Math.sin(beat / 4) * (c.spec.dance ? 0.14 : 0.045);
       const seated = role === 'keys' && c.spec.seated === true;
       const rootX = c.data.rootX + sway, rootY = role === 'drums' ? 0.72 : seated ? 0.63 : 0.88;
       offsets.head[0] = sway; offsets.head[1] -= 0.035 * Math.sin(beat);
@@ -337,12 +341,24 @@ function musicianHandler(role) {
         offsets.kneeL = [-0.32, -0.27]; offsets.kneeR = [0.32, -0.27];
         offsets.footL = [-0.38, -0.62]; offsets.footR = [0.38, -0.62 + 0.02 * Math.sin(beat)];
       } else if (role === 'bass') {
-        const x = instrument?.homeX ?? c.data.rootX + 0.4;
+        const x = instrument?.followHolder ? rootX + 0.35 : instrument?.homeX ?? c.data.rootX + 0.4;
         left = { x, y: 1.63 + Math.sin(beat / 8) * 0.12 };
         right = { x: x + 0.04 * Math.sin(beat * 2), y: 1.06 };
       } else if (role === 'guitar') {
         left = { x: c.data.rootX + 0.46, y: 1.39 + 0.04 * Math.sin(beat / 4) };
         right = { x: c.data.rootX - 0.14, y: 1.02 + 0.1 * Math.sin(beat * 2) };
+      } else if (role === 'banjo') {
+        const x = instrument?.homeX ?? c.data.rootX + 0.4;
+        left = { x: x - 0.05, y: 1.55 + 0.05 * Math.sin(beat / 3) };
+        right = { x: x + 0.15, y: 1.45 + 0.06 * Math.sin(beat / 2) };
+      } else if (role === 'saxophone') {
+        left = { x: c.data.rootX - 0.12, y: 1.55 + 0.03 * Math.sin(beat / 4) };
+        right = { x: c.data.rootX + 0.12, y: 1.55 + 0.03 * Math.sin(beat / 4 + 1) };
+        offsets.head[1] -= 0.15;
+      } else if (role === 'trumpet' || role === 'trombone') {
+        left = { x: c.data.rootX - 0.08, y: 1.5 + 0.02 * Math.sin(beat / 3) };
+        right = { x: rootX + 0.28 + (role === 'trombone' ? 0.16 * Math.sin(beat / 2) : 0), y: 1.55 + 0.04 * Math.sin(beat / 2) };
+        offsets.head[1] -= 0.12;
       } else {
         const x = c.spec.keysX ?? instrument?.homeX ?? c.data.rootX;
         const y = c.spec.keysY ?? 1.11;
@@ -354,8 +370,16 @@ function musicianHandler(role) {
           offsets.footL = [-0.35, -0.54]; offsets.footR = [0.37, -0.54 + 0.025 * Math.sin(beat / 2)];
         }
       }
+      // Hand targets use stage-local height, while pose() adds the riser elevation.
       reachArm(offsets, 'L', left, rootX, rootY, 1);
       reachArm(offsets, 'R', right, rootX, rootY, 1);
+      if (c.spec.dance && !seated && role !== 'drums') {
+        for (const [side, sign] of [['L', 1], ['R', -1]]) {
+          const step = Math.max(0, Math.sin(beat / 2) * sign);
+          offsets[`knee${side}`][1] += step * 0.12;
+          offsets[`foot${side}`][1] += step * 0.16;
+        }
+      }
       p.pose(c, offsets, { rootX, rootY, strength: 0.26 });
       a.playingInstrument = role;
       if (c.spec.vocals === true) {
@@ -371,6 +395,10 @@ const handlers = {
   playBass: musicianHandler('bass'),
   playGuitar: musicianHandler('guitar'),
   playKeys: musicianHandler('keys'),
+  playBanjo: musicianHandler('banjo'),
+  playSaxophone: musicianHandler('saxophone'),
+  playTrumpet: musicianHandler('trumpet'),
+  playTrombone: musicianHandler('trombone'),
   sing: {
     init(c, p) {
       initStationary(c, p);
@@ -417,7 +445,8 @@ const handlers = {
       offsets[`elbow${drinkSide}`] = [sign * (0.47 + drinkSwing * 0.4), 0.23 + 0.04 * Math.cos(c.t * 1.17 + phase) + toast * 0.5];
       offsets[`hand${drinkSide}`] = [sign * (0.48 + drinkSwing), 0.42 + 0.07 * Math.sin(c.t * 1.31 + phase) + 0.035 * Math.sin(c.t * 2.23) + toast];
       p.pose(c, offsets, { rootX, rootY, strength: 0.3 });
-      a.singing = c.spec.vocals !== false;
+      const time = c.spec.at + c.t;
+      a.singing = c.spec.vocals !== false && (!c.spec.vocalCues || c.spec.vocalCues.some(cue => time >= cue.at && time < cue.until));
     }
   },
   soulDance: {
@@ -772,7 +801,7 @@ export class ActionPerformer {
     const a = this.a;
     if (a.kind !== 'ragdoll') return;
     const rootX = options.rootX ?? c.data.rootX;
-    const rootY = options.rootY ?? c.data.rootY;
+    const rootY = (options.rootY ?? c.data.rootY) + (a.stageElevation ?? 0);
     const targets = {};
     for (const name of STAND_KEYS) {
       const off = offsets[name];

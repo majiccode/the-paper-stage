@@ -35,7 +35,8 @@ const presentationMode = requestedShow !== null;
 const SHOW_ALIASES = {
   starwars: 'starwars/spotlight.json', spotlight: 'starwars/spotlight.json',
   rescue: 'starwars/rescue.json', demo: 'demo.json', amy: 'amy/valerie.json', valerie: 'amy/valerie.json',
-  rocketman: 'rocketmen/rocketman.json', rocketmen: 'rocketmen/rocketman.json'
+  rocketman: 'rocketmen/rocketman.json', rocketmen: 'rocketmen/rocketman.json',
+  muppets: 'muppets/muppets.json'
 };
 function resolveShowPath(value) {
   const path = SHOW_ALIASES[value] ?? value.replace(/^\/?scripts\//, '');

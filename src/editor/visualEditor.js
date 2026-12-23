@@ -1188,7 +1188,7 @@ export class VisualSceneEditor {
     });
     panel.append(this.field('MP3 URL', srcInput));
     const picks = el('div', null, 've-chip-grid');
-    for (const src of ['assets/valerie.mp3', 'assets/starwars.mp3', 'assets/rocketman.mp3']) {
+    for (const src of ['assets/valerie.mp3', 'assets/starwars.mp3', 'assets/rocketman.mp3', 'assets/muppets.mp3']) {
       picks.append(btn(src.replace('assets/', ''), `ve-chip${music.src === src ? ' ve-active' : ''}`, () => {
         music.src = src;
         this.save();

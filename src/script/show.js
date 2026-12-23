@@ -14,7 +14,7 @@ const POSE_ACTIONS = new Set([
   'nod', 'wave', 'turnLeft', 'turnRight', 'jump',
   'talk', 'dance', 'sing', 'soulDance', 'bow', 'curtsy',
   'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait',
-  'playDrums', 'playBass', 'playGuitar', 'playKeys'
+  'playDrums', 'playBass', 'playGuitar', 'playKeys', 'playBanjo', 'playSaxophone', 'playTrumpet', 'playTrombone'
 ]);
 
 const TYPE_ALIASES = {
@@ -378,6 +378,8 @@ export class ShowDirector {
       actor.homeX = def.x;
       actor.homeZ = def.z;
       actor.homeY = 0.88;
+      actor.stageElevation = Math.max(0, (def.y ?? 0.88) - 0.88);
+      if (actor.stageElevation) actor.teleport(def.x, def.z, { y: 0.88 + actor.stageElevation });
     } else {
       const y = def.y ?? 2.95;
       actor = new CutoutActor({
@@ -663,7 +665,7 @@ export class ShowDirector {
       actor.x = x;
       actor.y = y;
     } else {
-      actor.teleport(x, z);
+      actor.teleport(x, z, { y: 0.88 + (actor.stageElevation ?? 0) });
       actor.x = x;
     }
     if (activeMotion) actor.performer?.seek?.(activeMotion.action, activeMotion.local, this.ctx, { data: activeMotion.data, x, y, z });

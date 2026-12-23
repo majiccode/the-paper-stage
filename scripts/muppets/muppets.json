@@ -1,0 +1,71 @@
+{
+  "title": "The Muppet Show — It's Time to Play the Music",
+  "loop": false,
+  "curtain": { "openDuration": 0, "closeDuration": 0 },
+  "scenes": [{
+    "name": "The Muppet Theatre · Full Company Revue",
+    "scenery": "muppets", "camera": "front", "duration": 79.005896,
+    "music": { "src": "assets/muppets.mp3", "at": 0, "volume": 0.9, "tempo": 112, "sync": true, "loop": false },
+    "lighting": { "mode": "full", "color": "#fff1dc", "intensity": 0.9 },
+    "lightingCues": [
+      { "at": 13.1, "duration": 1, "mode": "full", "color": "#fff5df", "intensity": 1 },
+      { "at": 28.66, "duration": 0.5, "mode": "spots", "ambient": 0.72, "color": "#e4d8e8", "spots": [{ "id": "critics", "x": 5.25, "y": 4.5, "z": 1, "color": "#ffe4bd", "intensity": 1, "radius": 2.2 }] },
+      { "at": 39.08, "duration": 1, "mode": "full", "color": "#ffe5cb", "intensity": 0.95 },
+      { "at": 49.26, "duration": 1, "mode": "full", "color": "#ffe9dd", "intensity": 1 },
+      { "at": 71, "duration": 1, "mode": "full", "color": "#ffefcc", "intensity": 0.95 }
+    ],
+    "props": [
+      { "name": "Kermit's five-string banjo", "type": "muppetBanjo", "x": -0.8, "y": 0.9, "z": 2.34, "heldBy": "Kermit the Frog", "followHolder": true, "holderOffsetY": -0.15 },
+      { "name": "Animal's Electric Mayhem drums", "type": "mayhemDrums", "x": -5.5, "y": 1.25, "z": -1.05, "heldBy": "Animal" },
+      { "name": "Rowlf's grand piano", "type": "muppetPiano", "x": -3.15, "y": 1.35, "z": -1.05, "heldBy": "Rowlf the Dog" },
+      { "name": "Dr. Teeth's electric keyboard", "type": "mayhemKeyboard", "x": -0.75, "y": 1.35, "z": -1.05, "heldBy": "Dr. Teeth" },
+      { "name": "Floyd's electric bass", "type": "electricBass", "x": 1.3, "y": 1.1, "z": -1.05, "heldBy": "Floyd Pepper", "followHolder": true, "holderOffsetY": -0.12 },
+      { "name": "Janice's electric guitar", "type": "electricGuitar", "x": 3.25, "y": 1.1, "z": -1.05, "heldBy": "Janice", "followHolder": true, "holderOffsetY": -0.12 },
+      { "name": "Zoot's saxophone", "type": "muppetSax", "x": 5.2, "y": 0.9, "z": -1.05, "heldBy": "Zoot", "followHolder": true, "holderOffsetY": 0.06 },
+      { "name": "Lips' trumpet", "type": "muppetTrumpet", "x": 6.2, "y": 1.4, "z": 0.3, "heldBy": "Lips", "followHolder": true, "holderOffsetY": 0.3, "holderOffsetX": 0.25 },
+      { "name": "Gonzo's comedy trombone", "type": "trombone", "x": 2.75, "y": 1.4, "z": 2.34, "heldBy": "Gonzo", "followHolder": true, "holderOffsetY": 0.25, "holderOffsetX": 0.28 },
+      { "name": "Swedish Chef's kitchen", "type": "chefTable", "x": -5.7, "z": 0.85 },
+      { "name": "Muppet Labs demonstration", "type": "labBench", "x": 1.8, "z": 0.85 }
+    ],
+    "actors": [
+      { "name": "Animal", "character": "animal", "x": -5.5, "y": 2.13, "z": -1.25, "headScale": 1.8, "actions": [{ "at": 0, "duration": 79.005896, "action": "playDrums", "prop": "Animal's Electric Mayhem drums", "tempo": 112, "phase": 0.25 }] },
+      { "name": "Rowlf the Dog", "character": "rowlf", "x": -3.25, "y": 2.13, "z": -1.25, "headScale": 1.8, "actions": [{ "at": 0, "duration": 79.005896, "action": "playKeys", "prop": "Rowlf's grand piano", "tempo": 112, "seated": true, "upperBodyLift": 0.2, "keysY": 0.88 }] },
+      { "name": "Dr. Teeth", "character": "drTeeth", "x": -0.75, "y": 2.13, "z": -1.25, "headScale": 1.8, "actions": [{ "at": 0, "duration": 79.005896, "action": "playKeys", "prop": "Dr. Teeth's electric keyboard", "tempo": 112, "dance": true, "keysY": 0.89 }] },
+      { "name": "Floyd Pepper", "character": "floyd", "x": 1.3, "y": 2.13, "z": -1.25, "headScale": 1.7, "actions": [{ "at": 0, "duration": 79.005896, "action": "playBass", "prop": "Floyd's electric bass", "tempo": 112, "dance": true, "phase": 0.5 }] },
+      { "name": "Janice", "character": "janice", "x": 3.25, "y": 2.13, "z": -1.25, "headScale": 1.8, "actions": [{ "at": 0, "duration": 79.005896, "action": "playGuitar", "prop": "Janice's electric guitar", "tempo": 112, "dance": true, "phase": 1 }] },
+      { "name": "Zoot", "character": "zoot", "x": 5.7, "y": 1.53, "z": -1.25, "headScale": 1.7, "actions": [{ "at": 0, "duration": 79.005896, "action": "playSaxophone", "prop": "Zoot's saxophone", "tempo": 112, "dance": true, "phase": 0.25 }] },
+      { "name": "Lips", "character": "lips", "x": 6.3, "z": 0.3, "headScale": 1.6, "actions": [{ "at": 0, "duration": 79.005896, "action": "playTrumpet", "prop": "Lips' trumpet", "tempo": 112, "dance": true }] },
+      { "name": "Swedish Chef", "character": "swedishChef", "x": -5.7, "z": 0.65, "headScale": 1.7, "actions": [{ "at": 0, "duration": 39.08, "action": "dance", "variant": 1 }, { "at": 39.08, "duration": 31.92, "action": "clap" }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Scooter", "character": "scooter", "x": -3.8, "z": 0.7, "headScale": 1.6, "actions": [{ "at": 0, "duration": 28.66, "action": "soulDance", "tempo": 112, "phase": 1 }, { "at": 28.66, "duration": 10.42, "action": "shrug" }, { "at": 39.08, "duration": 31.92, "action": "soulDance", "tempo": 112 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Beaker", "character": "beaker", "x": 0.7, "z": 0.65, "headScale": 1.7, "actions": [{ "at": 0, "duration": 43.08, "action": "dance", "variant": 2 }, { "at": 43.08, "duration": 14.58, "action": "talk" }, { "at": 57.66, "duration": 13.34, "action": "cheer" }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Dr. Bunsen Honeydew", "character": "bunsen", "x": 2.4, "z": 0.65, "headScale": 1.6, "actions": [{ "at": 0, "duration": 43.08, "action": "dance", "variant": 1 }, { "at": 43.08, "duration": 14.58, "action": "clap" }, { "at": 57.66, "duration": 13.34, "action": "dance", "variant": 0 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Sam the Eagle", "character": "samEagle", "x": 4.4, "z": 0.65, "headScale": 1.7, "actions": [{ "at": 0, "duration": 28.66, "action": "dance", "variant": 1 }, { "at": 28.66, "duration": 10.42, "action": "shrug" }, { "at": 39.08, "duration": 31.92, "action": "dance", "variant": 0 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Fozzie Bear", "character": "fozzie", "x": -4.3, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 28.66, "action": "soulDance", "tempo": 112 }, { "at": 28.66, "duration": 10.42, "action": "shrug" }, { "at": 39.08, "duration": 31.92, "action": "soulDance", "tempo": 112, "phase": 0.5 }, { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
+      { "name": "Kermit the Frog", "character": "kermit", "x": -1.6, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 71, "action": "playBanjo", "prop": "Kermit's five-string banjo", "tempo": 112, "dance": true, "vocals": true, "vocalCues": [{ "at": 13.1, "until": 28.66 }, { "at": 43.08, "until": 57.66 }, { "at": 66.06, "until": 70.62 }] }, { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
+      { "name": "Miss Piggy", "character": "missPiggy", "x": 0.9, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 71, "action": "sing", "tempo": 112, "vocalCues": [{ "at": 13.1, "until": 28.66 }, { "at": 43.08, "until": 57.66 }] }, { "at": 71, "duration": 3, "action": "curtsy" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
+      { "name": "Gonzo", "character": "gonzo", "x": 3.55, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 71, "action": "playTrombone", "prop": "Gonzo's comedy trombone", "tempo": 112, "dance": true }, { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
+      { "name": "Statler", "character": "statler", "type": "cutout", "stickOnly": true, "width": 1.2, "x": 4.55, "y": 4.37, "z": 1, "actions": [{ "at": 0, "duration": 28.66, "action": "nod", "cycles": 6 }, { "at": 28.66, "duration": 2.8, "action": "talk" }, { "at": 31.46, "duration": 1.78, "action": "nod" }, { "at": 33.24, "duration": 2.22, "action": "talk" }, { "at": 35.46, "duration": 35.54, "action": "nod", "cycles": 8 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Waldorf", "character": "waldorf", "type": "cutout", "stickOnly": true, "width": 1.2, "x": 5.93, "y": 4.37, "z": 1, "actions": [{ "at": 0, "duration": 31.66, "action": "nod", "cycles": 6 }, { "at": 31.66, "duration": 1, "action": "talk" }, { "at": 32.66, "duration": 2.8, "action": "nod" }, { "at": 35.46, "duration": 3.62, "action": "talk" }, { "at": 39.08, "duration": 31.92, "action": "nod", "cycles": 7 }, { "at": 71, "duration": 8.005896, "action": "wave" }] }
+    ],
+    "dialogueActor": "Kermit the Frog",
+    "dialogue": [
+      { "sungAt": 13.1, "sungUntil": 14.98, "text": "It's time to play the music!" },
+      { "sungAt": 15.56, "sungUntil": 16.98, "text": "It's time to light the lights!" },
+      { "sungAt": 17.62, "sungUntil": 20.34, "text": "It's time to meet the muffins on the muffin show tonight!" },
+      { "sungAt": 21.58, "sungUntil": 23.16, "text": "It's time to put on makeup!", "actor": "Miss Piggy" },
+      { "sungAt": 23.7, "sungUntil": 25.16, "text": "It's time to dress up right!", "actor": "Miss Piggy" },
+      { "sungAt": 25.8, "sungUntil": 28.66, "text": "It's time to raise the curtain on the muffin show tonight!", "actor": "Miss Piggy" },
+      { "sungAt": 28.66, "sungUntil": 31.46, "text": "Why do we always come here?", "actor": "Statler" },
+      { "sungAt": 31.66, "sungUntil": 32.66, "text": "I guess we'll never know", "actor": "Waldorf" },
+      { "sungAt": 33.24, "sungUntil": 35.46, "text": "It's like a kind of torture", "actor": "Statler" },
+      { "sungAt": 35.46, "sungUntil": 39.08, "text": "To have to watch the show", "actor": "Waldorf" },
+      { "sungAt": 43.08, "sungUntil": 45.12, "text": "But now it's getting started" },
+      { "sungAt": 45.12, "sungUntil": 47.28, "text": "Why don't you get me started?", "actor": "Miss Piggy" },
+      { "sungAt": 47.74, "sungUntil": 49.26, "text": "It's time to get things started" },
+      { "sungAt": 49.26, "sungUntil": 50.66, "text": "A more sensational, inspirational," },
+      { "sungAt": 51.92, "sungUntil": 53.3, "text": "Celebrational, gravitational" },
+      { "sungAt": 53.3, "sungUntil": 57.66, "text": "This is what we call a puppet show" },
+      { "sungAt": 66.06, "sungUntil": 70.62, "text": "Thank you, thank you, thank you." }
+    ]
+  }]
+}

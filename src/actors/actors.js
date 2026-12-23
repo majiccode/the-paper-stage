@@ -379,9 +379,9 @@ export class RagdollActor extends Actor {
     }
 
     for (const p of parts) {
-      if (p.y < p.radius) {
+      if (p.y < p.radius + (this.stageElevation ?? 0)) {
         const vy = p.y - p.py;
-        p.y = p.radius;
+        p.y = p.radius + (this.stageElevation ?? 0);
         if (vy < 0) p.py = p.y + vy * 0.16;
         p.px += (p.x - p.px) * -0.18;
         p.px = p.px * 0.92 + p.x * 0.08;
@@ -737,7 +737,7 @@ export class CutoutActor extends Actor {
     const bottomX = b.cx + b.ux * halfW * f * -0.08 - b.upx * halfH;
     const bottomY = b.cy - b.upy * halfH;
     const floorY = 0.025;
-    if (bottomY > floorY + 0.08) {
+    if (bottomY > floorY + 0.08 && !this.texture.noSupportStick) {
       const topY = Math.max(floorY + 0.06, bottomY - 0.03);
       const sw = this.stickOnly ? 0.11 : 0.075;
       const sx = bottomX - 0.12 * f;

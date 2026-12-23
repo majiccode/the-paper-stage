@@ -5,6 +5,7 @@ import { makeAmyTextures } from './amy.js';
 import { makeSoulMusicianTextures } from './soulband.js';
 import { makeSoulDancerTextures } from './souldancers.js';
 import { makeEltonJohnTextures } from './rocketman/eltonjohn.js';
+import { makeMuppetTextures } from './muppets/index.js';
 
 const INK = '#32201a';
 
@@ -887,6 +888,7 @@ export function makePuppetTextures() {
     soulBassist: makeSoulMusicianTextures('bassist'),
     soulGuitarist: makeSoulMusicianTextures('guitarist'),
     soulKeyboardist: makeSoulMusicianTextures('keyboardist'),
+    ...makeMuppetTextures(),
     pip: {
       head: makeHead(),
       torso: makeTorso(),

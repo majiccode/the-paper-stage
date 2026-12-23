@@ -4,8 +4,9 @@ import { STAR_WARS_PROPS } from './props/starwars/index.js';
 import { SOUL_PROPS } from './props/soul.js';
 import { INSTRUMENT_PROPS } from './props/instruments.js';
 import { ROCKETMAN_PROPS } from './props/rocketman.js';
+import { MUPPET_PROPS } from './props/muppets.js';
 
-const PERFORMANCE_PROPS = { ...SOUL_PROPS, ...INSTRUMENT_PROPS, ...ROCKETMAN_PROPS };
+const PERFORMANCE_PROPS = { ...SOUL_PROPS, ...INSTRUMENT_PROPS, ...ROCKETMAN_PROPS, ...MUPPET_PROPS };
 
 const INK = '#32201a';
 
@@ -445,6 +446,9 @@ export class Prop {
     this.carriedBy = null;
     this.heldBy = null;
     this.holdHeight = def.holdHeight ?? 1.55;
+    this.followHolder = def.followHolder === true;
+    this.holderOffsetX = Number(def.holderOffsetX ?? 0);
+    this.holderOffsetY = Number(def.holderOffsetY ?? 0);
     this.carryOffsetY = Number(def.carryOffsetY ?? 0);
     this.carrierHand = 'right';
     this.lastCarrier = null;
@@ -455,6 +459,13 @@ export class Prop {
 
   update(dt) {
     this.time += dt;
+    if (this.followHolder && this.heldBy) {
+      const actor = this.heldBy;
+      this.renderX = actor.x + this.holderOffsetX;
+      this.renderY = (actor.parts?.chest?.y ?? actor.y) + this.holderOffsetY;
+      this.renderZ = actor.z + 0.14;
+      return;
+    }
     const carrier = this.carriedBy;
     if (carrier) {
       const hand = carrier.getHandPosition?.(this.carrierHand);
