@@ -697,6 +697,39 @@ export class ActionPerformer {
     handler.update(c, this, 0);
   }
 
+  seek(spec, time, ctx, motion = null) {
+    if (this.a.carriedProp) this.a.carriedProp.saberPose = null;
+    this.ctx = ctx;
+    this.current = null;
+    this.held = null;
+    this.clearActor();
+    const handler = handlers[spec.action];
+    if (!handler) return;
+    const c = {
+      spec,
+      name: spec.action,
+      handler,
+      t: Math.max(0, Number(time) || 0),
+      duration: spec.duration,
+      data: {},
+      hold: false,
+      poseStrength: 0.16
+    };
+    this.current = c;
+    handler.init(c, this, null);
+    if (motion) {
+      Object.assign(c.data, motion.data);
+      this.a.teleport(motion.x, motion.z, { y: motion.y });
+    }
+    const u = clamp(c.t / c.duration, 0, 1);
+    handler.update(c, this, u);
+    if (c.t >= c.duration) {
+      this.current = null;
+      if (c.hold) this.held = c;
+      else this.clearActor();
+    }
+  }
+
   update(dt) {
     if (this.current) {
       const c = this.current;

@@ -6,6 +6,16 @@ import { normalizeLighting } from '../scene/lighting.js';
 import { DialogueCards, normalizeDialogue } from '../scene/dialogue.js';
 import { normalizeSound } from '../audio/sound.js';
 import { SPACE_CUTOUTS } from '../actors/starwars/spacecutouts.js';
+import { clamp, lerp, smoothstep } from '../core/math.js';
+import { STAGE } from '../scene/stage.js';
+
+const POSE_ACTIONS = new Set([
+  'collapse', 'lieDown', 'sitDown', 'crouchDown', 'standUp',
+  'nod', 'wave', 'turnLeft', 'turnRight', 'jump',
+  'talk', 'dance', 'sing', 'soulDance', 'bow', 'curtsy',
+  'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait',
+  'playDrums', 'playBass', 'playGuitar', 'playKeys'
+]);
 
 const TYPE_ALIASES = {
   marionette: 'ragdoll',
@@ -455,6 +465,209 @@ export class ShowDirector {
     if (this.callbacks.onSceneChange) {
       this.callbacks.onSceneChange(scene, this.actors, this.props);
     }
+  }
+
+  seek(time) {
+    if (!this.scene) return;
+    const t = clamp(Number(time) || 0, 0, this.scene.duration);
+    this.state = 'performing';
+    this.paused = true;
+    this.sceneTime = t;
+    this.elapsed = t;
+    this.pendingSceneIndex = null;
+    this.projectiles = [];
+    this.musicStarted = false;
+    this.saberContacts = new Map();
+    this.curtain.speed = 100;
+    this.curtain.open();
+    this.curtain.progress = 1;
+    this.curtain.openEase = 1;
+    this.dialogue.reset();
+    this.ctx = this.makeContext();
+    for (let i = 0; i < this.props.length; i++) {
+      const prop = this.props[i], def = this.scene.props[i];
+      if (!def) continue;
+      prop.homeX = def.x;
+      prop.homeZ = def.z;
+      prop.surfaceY = def.y;
+      prop.restY = def.y + prop.height / 2;
+      prop.renderX = prop.homeX;
+      prop.renderY = prop.restY;
+      prop.renderZ = prop.homeZ;
+      prop.carriedBy = null;
+      prop.heldBy = null;
+      prop.lastCarrier = null;
+      prop.saberPose = null;
+      prop.angle = def.angle ?? 0;
+    }
+    for (let i = 0; i < this.actors.length; i++) {
+      const actor = this.actors[i], def = this.scene.actors[i];
+      if (def) this.seekActor(actor, def, t);
+    }
+    for (let i = 0; i < this.props.length; i++) {
+      const prop = this.props[i], def = this.scene.props[i];
+      if (!def) continue;
+      if (def.heldBy) prop.heldBy = this.findActor(def.heldBy);
+      if (def.carriedBy) {
+        const carrier = this.findActor(def.carriedBy);
+        if (carrier) {
+          prop.carriedBy = carrier;
+          prop.carrierHand = def.hand === 'left' ? 'left' : 'right';
+          carrier.carriedProp = prop;
+          carrier.carryHand = prop.carrierHand;
+          const point = carrier.getCarryPoint();
+          prop.renderX = point.x;
+          prop.renderY = point.y;
+          prop.renderZ = point.z + 0.06;
+        }
+      }
+    }
+    this.stage.lighting.reset(this.scene.lighting);
+    for (const cue of this.scene.lightingCues) {
+      if (cue.at > t) break;
+      if (cue.mode !== 'flash') this.stage.lighting.reset(cue);
+    }
+    this.dialogue.sync(this.scene.dialogue, name => this.findActor(name), t);
+    const nextAt = (list) => {
+      const i = list.findIndex(cue => cue.at > t);
+      return i < 0 ? list.length : i;
+    };
+    this.schedules = this.scene.actors.map(def => {
+      const next = def.actions.findIndex(action => action.at > t);
+      return { actions: def.actions, next: next < 0 ? def.actions.length : next };
+    });
+    this.nextDialogue = nextAt(this.scene.dialogue);
+    this.nextLightingCue = nextAt(this.scene.lightingCues);
+    this.nextSoundCue = nextAt(this.scene.soundCues);
+    for (const actor of this.actors) {
+      if (actor.performer) actor.performer.paused = true;
+    }
+    this.sound?.setPaused(true);
+    if (this.callbacks.onPhase) this.callbacks.onPhase('paused', this.scene, this);
+  }
+
+  seekActor(actor, def, t) {
+    const cutout = actor.kind === 'cutout';
+    let x = def.x, z = def.z;
+    let y = cutout ? (def.y ?? 2.95) : 0.88;
+    let visible = def.visible;
+    let facing = def.facing ?? 1;
+    let activePose = null;
+    let activeMotion = null;
+    for (const action of def.actions) {
+      if (action.at > t) break;
+      const end = action.at + action.duration;
+      const u = clamp((t - action.at) / action.duration, 0, 1);
+      const k = smoothstep(0, 1, u);
+      if (action.action === 'enterLeft' || action.action === 'enterRight') {
+        const side = action.action === 'enterLeft' ? -1 : 1;
+        const startX = side * (STAGE.halfWidth + 2.8);
+        const destX = action.x != null ? action.x : def.x;
+        const destZ = action.z != null ? action.z : def.z;
+        const baseY = cutout ? (def.y ?? 2.95) : 0.88;
+        if (t < end) {
+          activeMotion = { action, local: t - action.at, data: { startX, endX: destX, endZ: destZ, baseY } };
+          activePose = null;
+          x = lerp(startX, destX, k);
+          z = destZ;
+          y = baseY;
+          visible = true;
+          facing = destX >= startX ? 1 : -1;
+        } else {
+          x = destX;
+          z = destZ;
+          y = baseY;
+          visible = true;
+          facing = destX >= startX ? 1 : -1;
+        }
+      } else if (action.action === 'exitLeft' || action.action === 'exitRight') {
+        const side = action.action === 'exitLeft' ? -1 : 1;
+        const startX = visible ? x : side * (STAGE.halfWidth + 3);
+        const startZ = z;
+        const endX = side * (STAGE.halfWidth + 3);
+        if (t < end) {
+          activeMotion = { action, local: t - action.at, data: { startX, startZ, endX, baseY: y } };
+          activePose = null;
+          x = lerp(startX, endX, k);
+          z = startZ;
+          visible = true;
+          facing = side;
+        } else {
+          x = endX;
+          z = startZ;
+          visible = false;
+          facing = side;
+        }
+      } else if (action.action === 'walkTo' || action.action === 'runTo') {
+        const startX = x, startZ = z;
+        const endX = action.x != null ? action.x : startX;
+        const endZ = action.z != null ? action.z : startZ;
+        if (t < end) {
+          activeMotion = { action, local: t - action.at, data: { startX, startZ, endX, endZ, baseY: y } };
+          activePose = null;
+          x = lerp(startX, endX, k);
+          z = lerp(startZ, endZ, k);
+        } else {
+          x = endX;
+          z = endZ;
+        }
+        if (endX > startX + 0.001) facing = 1;
+        else if (endX < startX - 0.001) facing = -1;
+      } else if (action.action === 'flyTo') {
+        const startX = x, startY = y, startZ = z;
+        const endX = action.x != null ? action.x : startX;
+        const endY = action.y != null ? action.y : startY;
+        const endZ = action.z != null ? action.z : startZ;
+        if (t < end) {
+          activeMotion = { action, local: t - action.at, data: { startX, startY, startZ, endX, endY, endZ } };
+          activePose = null;
+          x = lerp(startX, endX, k);
+          y = lerp(startY, endY, k);
+          z = lerp(startZ, endZ, k);
+        } else {
+          x = endX;
+          y = endY;
+          z = endZ;
+        }
+        visible = true;
+        facing = endX >= startX ? 1 : -1;
+      } else if (t < end && POSE_ACTIONS.has(action.action)) {
+        activePose = { action, local: t - action.at };
+        activeMotion = null;
+      }
+    }
+    if (actor.performer) {
+      actor.performer.cancel();
+      actor.performer.paused = true;
+      actor.performer.held = null;
+    }
+    actor.dragActive = false;
+    actor.dragMoving = 0;
+    actor.scriptedMoving = false;
+    actor.scriptedMoveDir = 0;
+    actor.lift = actor.liftTarget = 0;
+    actor.pullL = actor.pullLTarget = 0;
+    actor.pullR = actor.pullRTarget = 0;
+    actor.gait = 0;
+    actor.moveDir = 0;
+    actor.singing = false;
+    actor.playingInstrument = null;
+    actor.carriedProp = null;
+    actor.carryHand = def.carryHand ?? 'right';
+    actor.visible = visible;
+    actor.facing = facing;
+    actor.targetX = actor.jigX = x;
+    actor.targetZ = actor.z = z;
+    if (cutout) {
+      actor.teleport(x, z, { y });
+      actor.x = x;
+      actor.y = y;
+    } else {
+      actor.teleport(x, z);
+      actor.x = x;
+    }
+    if (activeMotion) actor.performer?.seek?.(activeMotion.action, activeMotion.local, this.ctx, { data: activeMotion.data, x, y, z });
+    if (activePose) actor.performer?.seek?.(activePose.action, activePose.local, this.ctx);
   }
 
   beginScene(index) {

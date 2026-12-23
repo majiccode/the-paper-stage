@@ -1,0 +1,2428 @@
+{
+  "audio": "assets/rocketman.mp3",
+  "model": "small.en",
+  "duration": 282.110875,
+  "segments": [
+    {
+      "start": 2.82,
+      "end": 19.88,
+      "text": "She packed my bags last night, pre-flight Zero hour, nine a.m., and I'm gonna be high",
+      "words": [
+        {
+          "start": 2.82,
+          "end": 3.78,
+          "word": "She",
+          "probability": 0.3962634205818176
+        },
+        {
+          "start": 3.78,
+          "end": 4.22,
+          "word": "packed",
+          "probability": 0.9842435121536255
+        },
+        {
+          "start": 4.22,
+          "end": 4.62,
+          "word": "my",
+          "probability": 0.9941164255142212
+        },
+        {
+          "start": 4.62,
+          "end": 5.3,
+          "word": "bags",
+          "probability": 0.9940146803855896
+        },
+        {
+          "start": 5.3,
+          "end": 5.62,
+          "word": "last",
+          "probability": 0.9881183505058289
+        },
+        {
+          "start": 5.62,
+          "end": 6.36,
+          "word": "night,",
+          "probability": 0.9989326596260071
+        },
+        {
+          "start": 6.82,
+          "end": 6.84,
+          "word": "pre",
+          "probability": 0.19489823281764984
+        },
+        {
+          "start": 6.84,
+          "end": 7.26,
+          "word": "-flight",
+          "probability": 0.7686467468738556
+        },
+        {
+          "start": 7.26,
+          "end": 11.36,
+          "word": "Zero",
+          "probability": 0.40008261799812317
+        },
+        {
+          "start": 11.36,
+          "end": 11.86,
+          "word": "hour,",
+          "probability": 0.4836139976978302
+        },
+        {
+          "start": 12.64,
+          "end": 13.0,
+          "word": "nine",
+          "probability": 0.44144484400749207
+        },
+        {
+          "start": 13.0,
+          "end": 13.22,
+          "word": "a",
+          "probability": 0.490696519613266
+        },
+        {
+          "start": 13.22,
+          "end": 14.58,
+          "word": ".m.,",
+          "probability": 0.6791873946785927
+        },
+        {
+          "start": 14.58,
+          "end": 17.7,
+          "word": "and",
+          "probability": 0.3659951686859131
+        },
+        {
+          "start": 17.7,
+          "end": 17.94,
+          "word": "I'm",
+          "probability": 0.9901421666145325
+        },
+        {
+          "start": 17.94,
+          "end": 18.16,
+          "word": "gonna",
+          "probability": 0.8575778007507324
+        },
+        {
+          "start": 18.16,
+          "end": 18.66,
+          "word": "be",
+          "probability": 0.9823325276374817
+        },
+        {
+          "start": 18.66,
+          "end": 19.88,
+          "word": "high",
+          "probability": 0.9918349981307983
+        }
+      ]
+    },
+    {
+      "start": 19.88,
+      "end": 24.72,
+      "text": "I, as a kind by then",
+      "words": [
+        {
+          "start": 19.88,
+          "end": 20.26,
+          "word": "I,",
+          "probability": 0.16421253979206085
+        },
+        {
+          "start": 21.84,
+          "end": 22.82,
+          "word": "as",
+          "probability": 0.7968633770942688
+        },
+        {
+          "start": 22.82,
+          "end": 23.08,
+          "word": "a",
+          "probability": 0.9534494876861572
+        },
+        {
+          "start": 23.08,
+          "end": 23.46,
+          "word": "kind",
+          "probability": 0.9316381812095642
+        },
+        {
+          "start": 23.46,
+          "end": 23.8,
+          "word": "by",
+          "probability": 0.5682021975517273
+        },
+        {
+          "start": 23.8,
+          "end": 24.72,
+          "word": "then",
+          "probability": 0.9663779735565186
+        }
+      ]
+    },
+    {
+      "start": 30.66,
+      "end": 33.74,
+      "text": "I miss the earth so much",
+      "words": [
+        {
+          "start": 30.66,
+          "end": 31.68,
+          "word": "I",
+          "probability": 0.6314757466316223
+        },
+        {
+          "start": 31.68,
+          "end": 31.94,
+          "word": "miss",
+          "probability": 0.97538822889328
+        },
+        {
+          "start": 31.94,
+          "end": 32.3,
+          "word": "the",
+          "probability": 0.9950708150863647
+        },
+        {
+          "start": 32.3,
+          "end": 32.8,
+          "word": "earth",
+          "probability": 0.727135419845581
+        },
+        {
+          "start": 32.8,
+          "end": 33.18,
+          "word": "so",
+          "probability": 0.9937170743942261
+        },
+        {
+          "start": 33.18,
+          "end": 33.74,
+          "word": "much",
+          "probability": 0.9991532564163208
+        }
+      ]
+    },
+    {
+      "start": 33.74,
+      "end": 35.82,
+      "text": "I miss my wife",
+      "words": [
+        {
+          "start": 33.74,
+          "end": 34.44,
+          "word": "I",
+          "probability": 0.4435954689979553
+        },
+        {
+          "start": 34.44,
+          "end": 34.62,
+          "word": "miss",
+          "probability": 0.9978329539299011
+        },
+        {
+          "start": 34.62,
+          "end": 34.94,
+          "word": "my",
+          "probability": 0.9989973902702332
+        },
+        {
+          "start": 34.94,
+          "end": 35.82,
+          "word": "wife",
+          "probability": 0.9968230724334717
+        }
+      ]
+    },
+    {
+      "start": 38.739999999999995,
+      "end": 42.26,
+      "text": "It's lonely out in space",
+      "words": [
+        {
+          "start": 38.739999999999995,
+          "end": 39.76,
+          "word": "It's",
+          "probability": 0.8791949450969696
+        },
+        {
+          "start": 39.76,
+          "end": 40.3,
+          "word": "lonely",
+          "probability": 0.9958821535110474
+        },
+        {
+          "start": 40.3,
+          "end": 40.82,
+          "word": "out",
+          "probability": 0.8268041610717773
+        },
+        {
+          "start": 40.82,
+          "end": 41.12,
+          "word": "in",
+          "probability": 0.9737692475318909
+        },
+        {
+          "start": 41.12,
+          "end": 42.26,
+          "word": "space",
+          "probability": 0.9866960048675537
+        }
+      ]
+    },
+    {
+      "start": 44.56,
+      "end": 47.98,
+      "text": "On such a time",
+      "words": [
+        {
+          "start": 44.56,
+          "end": 45.58,
+          "word": "On",
+          "probability": 0.886384129524231
+        },
+        {
+          "start": 45.58,
+          "end": 45.9,
+          "word": "such",
+          "probability": 0.9974780678749084
+        },
+        {
+          "start": 45.9,
+          "end": 46.4,
+          "word": "a",
+          "probability": 0.9948123693466187
+        },
+        {
+          "start": 46.4,
+          "end": 47.98,
+          "word": "time",
+          "probability": 0.9512719511985779
+        }
+      ]
+    },
+    {
+      "start": 47.98,
+      "end": 50.62,
+      "text": "I am less white",
+      "words": [
+        {
+          "start": 47.98,
+          "end": 48.74,
+          "word": "I",
+          "probability": 0.2956920862197876
+        },
+        {
+          "start": 48.74,
+          "end": 48.98,
+          "word": "am",
+          "probability": 0.5383442640304565
+        },
+        {
+          "start": 48.98,
+          "end": 49.3,
+          "word": "less",
+          "probability": 0.7285305857658386
+        },
+        {
+          "start": 49.3,
+          "end": 50.62,
+          "word": "white",
+          "probability": 0.9675925970077515
+        }
+      ]
+    },
+    {
+      "start": 58.96,
+      "end": 62.64,
+      "text": "And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 58.96,
+          "end": 59.64,
+          "word": "And",
+          "probability": 0.3717517554759979
+        },
+        {
+          "start": 59.64,
+          "end": 59.82,
+          "word": "I",
+          "probability": 0.969739556312561
+        },
+        {
+          "start": 59.82,
+          "end": 60.06,
+          "word": "think",
+          "probability": 0.9941620230674744
+        },
+        {
+          "start": 60.06,
+          "end": 60.32,
+          "word": "it's",
+          "probability": 0.8834387958049774
+        },
+        {
+          "start": 60.32,
+          "end": 60.56,
+          "word": "gonna",
+          "probability": 0.9278960227966309
+        },
+        {
+          "start": 60.56,
+          "end": 61.06,
+          "word": "be",
+          "probability": 0.9872534871101379
+        },
+        {
+          "start": 61.06,
+          "end": 61.4,
+          "word": "a",
+          "probability": 0.9768694043159485
+        },
+        {
+          "start": 61.4,
+          "end": 61.7,
+          "word": "long,",
+          "probability": 0.9951292276382446
+        },
+        {
+          "start": 62.04,
+          "end": 62.04,
+          "word": "long",
+          "probability": 0.9979098439216614
+        },
+        {
+          "start": 62.04,
+          "end": 62.64,
+          "word": "time",
+          "probability": 0.9931015968322754
+        }
+      ]
+    },
+    {
+      "start": 62.64,
+      "end": 66.24,
+      "text": "Touchdown brings me round again to find",
+      "words": [
+        {
+          "start": 62.64,
+          "end": 63.9,
+          "word": "Touchdown",
+          "probability": 0.5147609934210777
+        },
+        {
+          "start": 63.9,
+          "end": 64.36,
+          "word": "brings",
+          "probability": 0.9764376282691956
+        },
+        {
+          "start": 64.36,
+          "end": 64.64,
+          "word": "me",
+          "probability": 0.9961070418357849
+        },
+        {
+          "start": 64.64,
+          "end": 64.92,
+          "word": "round",
+          "probability": 0.5336177349090576
+        },
+        {
+          "start": 64.92,
+          "end": 65.24,
+          "word": "again",
+          "probability": 0.5858368873596191
+        },
+        {
+          "start": 65.24,
+          "end": 65.62,
+          "word": "to",
+          "probability": 0.847948431968689
+        },
+        {
+          "start": 65.62,
+          "end": 66.24,
+          "word": "find",
+          "probability": 0.8550267219543457
+        }
+      ]
+    },
+    {
+      "start": 66.24,
+      "end": 69.5,
+      "text": "I'm not the man they think I am, I'm all",
+      "words": [
+        {
+          "start": 66.24,
+          "end": 66.94,
+          "word": "I'm",
+          "probability": 0.7400306910276413
+        },
+        {
+          "start": 66.94,
+          "end": 67.06,
+          "word": "not",
+          "probability": 0.9723275303840637
+        },
+        {
+          "start": 67.06,
+          "end": 67.36,
+          "word": "the",
+          "probability": 0.9774421453475952
+        },
+        {
+          "start": 67.36,
+          "end": 67.9,
+          "word": "man",
+          "probability": 0.9958070516586304
+        },
+        {
+          "start": 67.9,
+          "end": 68.14,
+          "word": "they",
+          "probability": 0.9214246869087219
+        },
+        {
+          "start": 68.14,
+          "end": 68.38,
+          "word": "think",
+          "probability": 0.9971812963485718
+        },
+        {
+          "start": 68.38,
+          "end": 68.62,
+          "word": "I",
+          "probability": 0.992705762386322
+        },
+        {
+          "start": 68.62,
+          "end": 68.94,
+          "word": "am,",
+          "probability": 0.9950892329216003
+        },
+        {
+          "start": 68.94,
+          "end": 69.32,
+          "word": "I'm",
+          "probability": 0.8297819793224335
+        },
+        {
+          "start": 69.32,
+          "end": 69.5,
+          "word": "all",
+          "probability": 0.47308164834976196
+        }
+      ]
+    },
+    {
+      "start": 69.5,
+      "end": 71.8,
+      "text": "Oh no, no, no",
+      "words": [
+        {
+          "start": 69.5,
+          "end": 70.02,
+          "word": "Oh",
+          "probability": 0.02426031418144703
+        },
+        {
+          "start": 70.02,
+          "end": 70.38,
+          "word": "no,",
+          "probability": 0.5870531797409058
+        },
+        {
+          "start": 70.44,
+          "end": 70.84,
+          "word": "no,",
+          "probability": 0.8382247686386108
+        },
+        {
+          "start": 70.84,
+          "end": 71.8,
+          "word": "no",
+          "probability": 0.99471515417099
+        }
+      ]
+    },
+    {
+      "start": 71.8,
+      "end": 74.42,
+      "text": "I'm Rocket Man",
+      "words": [
+        {
+          "start": 71.8,
+          "end": 72.96,
+          "word": "I'm",
+          "probability": 0.7885499894618988
+        },
+        {
+          "start": 72.96,
+          "end": 73.34,
+          "word": "Rocket",
+          "probability": 0.6026290059089661
+        },
+        {
+          "start": 73.34,
+          "end": 74.42,
+          "word": "Man",
+          "probability": 0.6165180802345276
+        }
+      ]
+    },
+    {
+      "start": 76.16,
+      "end": 81.3,
+      "text": "Rocket man, burning out of shoes I've ever worn",
+      "words": [
+        {
+          "start": 76.16,
+          "end": 76.88,
+          "word": "Rocket",
+          "probability": 0.5443777441978455
+        },
+        {
+          "start": 76.88,
+          "end": 77.6,
+          "word": "man,",
+          "probability": 0.6695449352264404
+        },
+        {
+          "start": 77.86,
+          "end": 78.64,
+          "word": "burning",
+          "probability": 0.7227197289466858
+        },
+        {
+          "start": 78.64,
+          "end": 78.94,
+          "word": "out",
+          "probability": 0.8181532621383667
+        },
+        {
+          "start": 78.94,
+          "end": 79.12,
+          "word": "of",
+          "probability": 0.5054598450660706
+        },
+        {
+          "start": 79.12,
+          "end": 79.36,
+          "word": "shoes",
+          "probability": 0.532237708568573
+        },
+        {
+          "start": 79.36,
+          "end": 79.84,
+          "word": "I've",
+          "probability": 0.46122321486473083
+        },
+        {
+          "start": 79.84,
+          "end": 80.28,
+          "word": "ever",
+          "probability": 0.5050938725471497
+        },
+        {
+          "start": 80.28,
+          "end": 81.3,
+          "word": "worn",
+          "probability": 0.2865558862686157
+        }
+      ]
+    },
+    {
+      "start": 86.98,
+      "end": 90.68,
+      "text": "And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 86.98,
+          "end": 87.7,
+          "word": "And",
+          "probability": 0.6737958788871765
+        },
+        {
+          "start": 87.7,
+          "end": 87.86,
+          "word": "I",
+          "probability": 0.9514287114143372
+        },
+        {
+          "start": 87.86,
+          "end": 88.12,
+          "word": "think",
+          "probability": 0.9811522960662842
+        },
+        {
+          "start": 88.12,
+          "end": 88.42,
+          "word": "it's",
+          "probability": 0.9473140239715576
+        },
+        {
+          "start": 88.42,
+          "end": 88.62,
+          "word": "gonna",
+          "probability": 0.8590482473373413
+        },
+        {
+          "start": 88.62,
+          "end": 89.1,
+          "word": "be",
+          "probability": 0.9930069446563721
+        },
+        {
+          "start": 89.1,
+          "end": 89.46,
+          "word": "a",
+          "probability": 0.9902920126914978
+        },
+        {
+          "start": 89.46,
+          "end": 89.76,
+          "word": "long,",
+          "probability": 0.9968826770782471
+        },
+        {
+          "start": 90.12,
+          "end": 90.12,
+          "word": "long",
+          "probability": 0.9987780451774597
+        },
+        {
+          "start": 90.12,
+          "end": 90.68,
+          "word": "time",
+          "probability": 0.9889735579490662
+        }
+      ]
+    },
+    {
+      "start": 90.68,
+      "end": 94.26,
+      "text": "Since Rocket man brings me round again to find",
+      "words": [
+        {
+          "start": 90.68,
+          "end": 91.18,
+          "word": "Since",
+          "probability": 0.5978395342826843
+        },
+        {
+          "start": 91.18,
+          "end": 91.48,
+          "word": "Rocket",
+          "probability": 0.18227063119411469
+        },
+        {
+          "start": 91.48,
+          "end": 91.84,
+          "word": "man",
+          "probability": 0.5449588894844055
+        },
+        {
+          "start": 91.84,
+          "end": 92.32,
+          "word": "brings",
+          "probability": 0.9882029891014099
+        },
+        {
+          "start": 92.32,
+          "end": 92.68,
+          "word": "me",
+          "probability": 0.9977008700370789
+        },
+        {
+          "start": 92.68,
+          "end": 92.96,
+          "word": "round",
+          "probability": 0.721613347530365
+        },
+        {
+          "start": 92.96,
+          "end": 93.32,
+          "word": "again",
+          "probability": 0.5185126066207886
+        },
+        {
+          "start": 93.32,
+          "end": 93.68,
+          "word": "to",
+          "probability": 0.7903605103492737
+        },
+        {
+          "start": 93.68,
+          "end": 94.26,
+          "word": "find",
+          "probability": 0.6106744408607483
+        }
+      ]
+    },
+    {
+      "start": 94.26,
+      "end": 97.58,
+      "text": "I'm not the man that thinks I am at home",
+      "words": [
+        {
+          "start": 94.26,
+          "end": 95.0,
+          "word": "I'm",
+          "probability": 0.6527118682861328
+        },
+        {
+          "start": 95.0,
+          "end": 95.14,
+          "word": "not",
+          "probability": 0.8619481921195984
+        },
+        {
+          "start": 95.14,
+          "end": 95.38,
+          "word": "the",
+          "probability": 0.4904311001300812
+        },
+        {
+          "start": 95.38,
+          "end": 95.94,
+          "word": "man",
+          "probability": 0.9601335525512695
+        },
+        {
+          "start": 95.94,
+          "end": 96.18,
+          "word": "that",
+          "probability": 0.827656090259552
+        },
+        {
+          "start": 96.18,
+          "end": 96.42,
+          "word": "thinks",
+          "probability": 0.6053857207298279
+        },
+        {
+          "start": 96.42,
+          "end": 96.7,
+          "word": "I",
+          "probability": 0.9901050925254822
+        },
+        {
+          "start": 96.7,
+          "end": 96.92,
+          "word": "am",
+          "probability": 0.8148110508918762
+        },
+        {
+          "start": 96.92,
+          "end": 97.26,
+          "word": "at",
+          "probability": 0.9780529141426086
+        },
+        {
+          "start": 97.26,
+          "end": 97.58,
+          "word": "home",
+          "probability": 0.9877963662147522
+        }
+      ]
+    },
+    {
+      "start": 97.58,
+      "end": 99.58,
+      "text": "No, no, no, no",
+      "words": [
+        {
+          "start": 97.58,
+          "end": 98.06,
+          "word": "No,",
+          "probability": 0.0990617424249649
+        },
+        {
+          "start": 98.1,
+          "end": 98.6,
+          "word": "no,",
+          "probability": 0.97027188539505
+        },
+        {
+          "start": 98.68,
+          "end": 99.02,
+          "word": "no,",
+          "probability": 0.9969733953475952
+        },
+        {
+          "start": 99.02,
+          "end": 99.58,
+          "word": "no",
+          "probability": 0.9946672916412354
+        }
+      ]
+    },
+    {
+      "start": 100.42,
+      "end": 102.56,
+      "text": "I'm Rocket man",
+      "words": [
+        {
+          "start": 100.42,
+          "end": 100.92,
+          "word": "I'm",
+          "probability": 0.7695909440517426
+        },
+        {
+          "start": 100.92,
+          "end": 101.38,
+          "word": "Rocket",
+          "probability": 0.44539132714271545
+        },
+        {
+          "start": 101.38,
+          "end": 102.56,
+          "word": "man",
+          "probability": 0.9281111359596252
+        }
+      ]
+    },
+    {
+      "start": 104.42,
+      "end": 109.42,
+      "text": "Rocket man burning out his shoes out here alone",
+      "words": [
+        {
+          "start": 104.42,
+          "end": 104.9,
+          "word": "Rocket",
+          "probability": 0.2600519359111786
+        },
+        {
+          "start": 104.9,
+          "end": 105.7,
+          "word": "man",
+          "probability": 0.7807572484016418
+        },
+        {
+          "start": 105.7,
+          "end": 106.64,
+          "word": "burning",
+          "probability": 0.5838926434516907
+        },
+        {
+          "start": 106.64,
+          "end": 107.0,
+          "word": "out",
+          "probability": 0.9170609712600708
+        },
+        {
+          "start": 107.0,
+          "end": 107.22,
+          "word": "his",
+          "probability": 0.46559181809425354
+        },
+        {
+          "start": 107.22,
+          "end": 107.46,
+          "word": "shoes",
+          "probability": 0.2831844091415405
+        },
+        {
+          "start": 107.46,
+          "end": 107.78,
+          "word": "out",
+          "probability": 0.7407808303833008
+        },
+        {
+          "start": 107.78,
+          "end": 108.26,
+          "word": "here",
+          "probability": 0.4317043721675873
+        },
+        {
+          "start": 108.26,
+          "end": 109.42,
+          "word": "alone",
+          "probability": 0.7281104922294617
+        }
+      ]
+    },
+    {
+      "start": 115.1,
+      "end": 120.12,
+      "text": "Mars ain't the kind of place to raise your kids",
+      "words": [
+        {
+          "start": 115.1,
+          "end": 116.02,
+          "word": "Mars",
+          "probability": 0.6896868944168091
+        },
+        {
+          "start": 116.02,
+          "end": 116.46,
+          "word": "ain't",
+          "probability": 0.9861155152320862
+        },
+        {
+          "start": 116.46,
+          "end": 116.86,
+          "word": "the",
+          "probability": 0.9330379962921143
+        },
+        {
+          "start": 116.86,
+          "end": 117.16,
+          "word": "kind",
+          "probability": 0.9117498993873596
+        },
+        {
+          "start": 117.16,
+          "end": 117.34,
+          "word": "of",
+          "probability": 0.9841659069061279
+        },
+        {
+          "start": 117.34,
+          "end": 118.06,
+          "word": "place",
+          "probability": 0.9978779554367065
+        },
+        {
+          "start": 118.06,
+          "end": 118.66,
+          "word": "to",
+          "probability": 0.967819094657898
+        },
+        {
+          "start": 118.66,
+          "end": 119.08,
+          "word": "raise",
+          "probability": 0.9991859793663025
+        },
+        {
+          "start": 119.08,
+          "end": 119.3,
+          "word": "your",
+          "probability": 0.9895044565200806
+        },
+        {
+          "start": 119.3,
+          "end": 120.12,
+          "word": "kids",
+          "probability": 0.9845230579376221
+        }
+      ]
+    },
+    {
+      "start": 123.42,
+      "end": 126.26,
+      "text": "In fact, it's cold as hell",
+      "words": [
+        {
+          "start": 123.32000000000001,
+          "end": 123.78,
+          "word": "In",
+          "probability": 0.7351605296134949
+        },
+        {
+          "start": 123.78,
+          "end": 124.12,
+          "word": "fact,",
+          "probability": 0.9993048906326294
+        },
+        {
+          "start": 124.34,
+          "end": 124.48,
+          "word": "it's",
+          "probability": 0.7828401625156403
+        },
+        {
+          "start": 124.48,
+          "end": 124.96,
+          "word": "cold",
+          "probability": 0.962799608707428
+        },
+        {
+          "start": 124.96,
+          "end": 125.44,
+          "word": "as",
+          "probability": 0.9985301494598389
+        },
+        {
+          "start": 125.44,
+          "end": 126.26,
+          "word": "hell",
+          "probability": 0.9803115129470825
+        }
+      ]
+    },
+    {
+      "start": 128.52,
+      "end": 137.28,
+      "text": "And there's no one there to raise them if you do",
+      "words": [
+        {
+          "start": 128.52,
+          "end": 129.9,
+          "word": "And",
+          "probability": 0.45149147510528564
+        },
+        {
+          "start": 129.9,
+          "end": 130.2,
+          "word": "there's",
+          "probability": 0.977392315864563
+        },
+        {
+          "start": 130.2,
+          "end": 130.4,
+          "word": "no",
+          "probability": 0.993390679359436
+        },
+        {
+          "start": 130.4,
+          "end": 130.72,
+          "word": "one",
+          "probability": 0.9797121286392212
+        },
+        {
+          "start": 130.72,
+          "end": 131.58,
+          "word": "there",
+          "probability": 0.9938192963600159
+        },
+        {
+          "start": 131.58,
+          "end": 132.16,
+          "word": "to",
+          "probability": 0.9773337244987488
+        },
+        {
+          "start": 132.16,
+          "end": 132.94,
+          "word": "raise",
+          "probability": 0.9906324148178101
+        },
+        {
+          "start": 132.94,
+          "end": 133.96,
+          "word": "them",
+          "probability": 0.9932653903961182
+        },
+        {
+          "start": 133.96,
+          "end": 135.68,
+          "word": "if",
+          "probability": 0.4832894802093506
+        },
+        {
+          "start": 135.68,
+          "end": 135.9,
+          "word": "you",
+          "probability": 0.9857324957847595
+        },
+        {
+          "start": 135.9,
+          "end": 137.28,
+          "word": "do",
+          "probability": 0.5566825866699219
+        }
+      ]
+    },
+    {
+      "start": 142.82,
+      "end": 147.8,
+      "text": "And all the science I don't understand",
+      "words": [
+        {
+          "start": 142.82,
+          "end": 144.2,
+          "word": "And",
+          "probability": 0.6060981154441833
+        },
+        {
+          "start": 144.2,
+          "end": 144.58,
+          "word": "all",
+          "probability": 0.9931179285049438
+        },
+        {
+          "start": 144.58,
+          "end": 144.84,
+          "word": "the",
+          "probability": 0.7075017094612122
+        },
+        {
+          "start": 144.84,
+          "end": 145.44,
+          "word": "science",
+          "probability": 0.7336539030075073
+        },
+        {
+          "start": 145.44,
+          "end": 146.6,
+          "word": "I",
+          "probability": 0.7406013607978821
+        },
+        {
+          "start": 146.6,
+          "end": 146.88,
+          "word": "don't",
+          "probability": 0.9986710548400879
+        },
+        {
+          "start": 146.88,
+          "end": 147.8,
+          "word": "understand",
+          "probability": 0.9989462494850159
+        }
+      ]
+    },
+    {
+      "start": 150.18,
+      "end": 154.88,
+      "text": "It's just my job five days a week",
+      "words": [
+        {
+          "start": 150.18,
+          "end": 151.22,
+          "word": "It's",
+          "probability": 0.6208138912916183
+        },
+        {
+          "start": 151.22,
+          "end": 151.46,
+          "word": "just",
+          "probability": 0.9769649505615234
+        },
+        {
+          "start": 151.46,
+          "end": 151.82,
+          "word": "my",
+          "probability": 0.8964202404022217
+        },
+        {
+          "start": 151.82,
+          "end": 152.48,
+          "word": "job",
+          "probability": 0.833331286907196
+        },
+        {
+          "start": 152.48,
+          "end": 153.0,
+          "word": "five",
+          "probability": 0.761505663394928
+        },
+        {
+          "start": 153.0,
+          "end": 153.64,
+          "word": "days",
+          "probability": 0.983299970626831
+        },
+        {
+          "start": 153.64,
+          "end": 153.78,
+          "word": "a",
+          "probability": 0.8484059572219849
+        },
+        {
+          "start": 153.78,
+          "end": 154.88,
+          "word": "week",
+          "probability": 0.9748778939247131
+        }
+      ]
+    },
+    {
+      "start": 154.88,
+      "end": 160.4,
+      "text": "A rocket man",
+      "words": [
+        {
+          "start": 154.88,
+          "end": 156.64,
+          "word": "A",
+          "probability": 0.06094304099678993
+        },
+        {
+          "start": 156.64,
+          "end": 156.96,
+          "word": "rocket",
+          "probability": 0.5174649953842163
+        },
+        {
+          "start": 156.96,
+          "end": 160.4,
+          "word": "man",
+          "probability": 0.9313274621963501
+        }
+      ]
+    },
+    {
+      "start": 163.36,
+      "end": 165.44,
+      "text": "Rocket man",
+      "words": [
+        {
+          "start": 163.36,
+          "end": 164.4,
+          "word": "Rocket",
+          "probability": 0.39866307377815247
+        },
+        {
+          "start": 164.4,
+          "end": 165.44,
+          "word": "man",
+          "probability": 0.9368749856948853
+        }
+      ]
+    },
+    {
+      "start": 170.8,
+      "end": 175.3,
+      "text": "And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 170.8,
+          "end": 171.84,
+          "word": "And",
+          "probability": 0.48808911442756653
+        },
+        {
+          "start": 171.84,
+          "end": 172.44,
+          "word": "I",
+          "probability": 0.9796755313873291
+        },
+        {
+          "start": 172.44,
+          "end": 172.7,
+          "word": "think",
+          "probability": 0.9926464557647705
+        },
+        {
+          "start": 172.7,
+          "end": 173.0,
+          "word": "it's",
+          "probability": 0.9753635823726654
+        },
+        {
+          "start": 173.0,
+          "end": 173.22,
+          "word": "gonna",
+          "probability": 0.8825229406356812
+        },
+        {
+          "start": 173.22,
+          "end": 173.72,
+          "word": "be",
+          "probability": 0.9909201860427856
+        },
+        {
+          "start": 173.72,
+          "end": 174.1,
+          "word": "a",
+          "probability": 0.9891471862792969
+        },
+        {
+          "start": 174.1,
+          "end": 174.38,
+          "word": "long,",
+          "probability": 0.9965433478355408
+        },
+        {
+          "start": 174.74,
+          "end": 174.74,
+          "word": "long",
+          "probability": 0.9986949563026428
+        },
+        {
+          "start": 174.74,
+          "end": 175.3,
+          "word": "time",
+          "probability": 0.9945766925811768
+        }
+      ]
+    },
+    {
+      "start": 175.3,
+      "end": 178.86,
+      "text": "So touchdown brings me round again to find",
+      "words": [
+        {
+          "start": 175.3,
+          "end": 175.78,
+          "word": "So",
+          "probability": 0.025682002305984497
+        },
+        {
+          "start": 175.78,
+          "end": 176.26,
+          "word": "touchdown",
+          "probability": 0.7351685166358948
+        },
+        {
+          "start": 176.26,
+          "end": 176.98,
+          "word": "brings",
+          "probability": 0.5477952361106873
+        },
+        {
+          "start": 176.98,
+          "end": 177.34,
+          "word": "me",
+          "probability": 0.994606077671051
+        },
+        {
+          "start": 177.34,
+          "end": 177.6,
+          "word": "round",
+          "probability": 0.6334344744682312
+        },
+        {
+          "start": 177.6,
+          "end": 177.94,
+          "word": "again",
+          "probability": 0.8273172974586487
+        },
+        {
+          "start": 177.94,
+          "end": 178.3,
+          "word": "to",
+          "probability": 0.8297474384307861
+        },
+        {
+          "start": 178.3,
+          "end": 178.86,
+          "word": "find",
+          "probability": 0.7135215997695923
+        }
+      ]
+    },
+    {
+      "start": 178.86,
+      "end": 182.28,
+      "text": "A lot of man they think I am at home",
+      "words": [
+        {
+          "start": 178.86,
+          "end": 179.58,
+          "word": "A",
+          "probability": 0.21747758984565735
+        },
+        {
+          "start": 179.58,
+          "end": 179.76,
+          "word": "lot",
+          "probability": 0.5300911664962769
+        },
+        {
+          "start": 179.76,
+          "end": 180.06,
+          "word": "of",
+          "probability": 0.8501318693161011
+        },
+        {
+          "start": 180.06,
+          "end": 180.58,
+          "word": "man",
+          "probability": 0.39511680603027344
+        },
+        {
+          "start": 180.58,
+          "end": 180.84,
+          "word": "they",
+          "probability": 0.44221174716949463
+        },
+        {
+          "start": 180.84,
+          "end": 181.06,
+          "word": "think",
+          "probability": 0.9926071166992188
+        },
+        {
+          "start": 181.06,
+          "end": 181.32,
+          "word": "I",
+          "probability": 0.9857921600341797
+        },
+        {
+          "start": 181.32,
+          "end": 181.6,
+          "word": "am",
+          "probability": 0.9760313630104065
+        },
+        {
+          "start": 181.6,
+          "end": 181.86,
+          "word": "at",
+          "probability": 0.960954487323761
+        },
+        {
+          "start": 181.86,
+          "end": 182.28,
+          "word": "home",
+          "probability": 0.9857985973358154
+        }
+      ]
+    },
+    {
+      "start": 182.28,
+      "end": 184.4,
+      "text": "Oh no, no, no",
+      "words": [
+        {
+          "start": 182.28,
+          "end": 182.68,
+          "word": "Oh",
+          "probability": 0.200361430644989
+        },
+        {
+          "start": 182.68,
+          "end": 183.1,
+          "word": "no,",
+          "probability": 0.7013540267944336
+        },
+        {
+          "start": 183.26,
+          "end": 183.6,
+          "word": "no,",
+          "probability": 0.8662887811660767
+        },
+        {
+          "start": 183.6,
+          "end": 184.4,
+          "word": "no",
+          "probability": 0.9872244596481323
+        }
+      ]
+    },
+    {
+      "start": 184.4,
+      "end": 187.9,
+      "text": "I'm a rocket man",
+      "words": [
+        {
+          "start": 184.4,
+          "end": 185.6,
+          "word": "I'm",
+          "probability": 0.6382154375314713
+        },
+        {
+          "start": 185.6,
+          "end": 185.66,
+          "word": "a",
+          "probability": 0.8854301571846008
+        },
+        {
+          "start": 185.66,
+          "end": 186.08,
+          "word": "rocket",
+          "probability": 0.4647981822490692
+        },
+        {
+          "start": 186.08,
+          "end": 187.9,
+          "word": "man",
+          "probability": 0.9495669007301331
+        }
+      ]
+    },
+    {
+      "start": 188.92000000000002,
+      "end": 193.84,
+      "text": "Rocket man burning out his fuse out there alone",
+      "words": [
+        {
+          "start": 188.92000000000002,
+          "end": 189.64000000000001,
+          "word": "Rocket",
+          "probability": 0.676135778427124
+        },
+        {
+          "start": 189.64000000000001,
+          "end": 190.36,
+          "word": "man",
+          "probability": 0.9001530408859253
+        },
+        {
+          "start": 190.36,
+          "end": 191.36,
+          "word": "burning",
+          "probability": 0.3507107198238373
+        },
+        {
+          "start": 191.36,
+          "end": 191.62,
+          "word": "out",
+          "probability": 0.6055647134780884
+        },
+        {
+          "start": 191.62,
+          "end": 191.84,
+          "word": "his",
+          "probability": 0.4005092978477478
+        },
+        {
+          "start": 191.84,
+          "end": 192.1,
+          "word": "fuse",
+          "probability": 0.49682852625846863
+        },
+        {
+          "start": 192.1,
+          "end": 192.42,
+          "word": "out",
+          "probability": 0.77579265832901
+        },
+        {
+          "start": 192.42,
+          "end": 192.9,
+          "word": "there",
+          "probability": 0.6263338327407837
+        },
+        {
+          "start": 192.9,
+          "end": 193.84,
+          "word": "alone",
+          "probability": 0.34502336382865906
+        }
+      ]
+    },
+    {
+      "start": 199.72,
+      "end": 203.44,
+      "text": "And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 199.72,
+          "end": 200.44,
+          "word": "And",
+          "probability": 0.93089359998703
+        },
+        {
+          "start": 200.44,
+          "end": 200.64,
+          "word": "I",
+          "probability": 0.9922142624855042
+        },
+        {
+          "start": 200.64,
+          "end": 200.86,
+          "word": "think",
+          "probability": 0.9966322779655457
+        },
+        {
+          "start": 200.86,
+          "end": 201.14,
+          "word": "it's",
+          "probability": 0.975311815738678
+        },
+        {
+          "start": 201.14,
+          "end": 201.38,
+          "word": "gonna",
+          "probability": 0.9051117300987244
+        },
+        {
+          "start": 201.38,
+          "end": 201.84,
+          "word": "be",
+          "probability": 0.9972164630889893
+        },
+        {
+          "start": 201.84,
+          "end": 202.24,
+          "word": "a",
+          "probability": 0.98113614320755
+        },
+        {
+          "start": 202.24,
+          "end": 202.58,
+          "word": "long,",
+          "probability": 0.99784255027771
+        },
+        {
+          "start": 202.88,
+          "end": 202.9,
+          "word": "long",
+          "probability": 0.9964069724082947
+        },
+        {
+          "start": 202.9,
+          "end": 203.44,
+          "word": "time",
+          "probability": 0.9037315249443054
+        }
+      ]
+    },
+    {
+      "start": 203.44,
+      "end": 207.04,
+      "text": "Touchdown brings me round to get too fine",
+      "words": [
+        {
+          "start": 203.44,
+          "end": 204.72,
+          "word": "Touchdown",
+          "probability": 0.4540184454526752
+        },
+        {
+          "start": 204.72,
+          "end": 205.08,
+          "word": "brings",
+          "probability": 0.5914599895477295
+        },
+        {
+          "start": 205.08,
+          "end": 205.44,
+          "word": "me",
+          "probability": 0.9886243343353271
+        },
+        {
+          "start": 205.44,
+          "end": 205.7,
+          "word": "round",
+          "probability": 0.7512750625610352
+        },
+        {
+          "start": 205.7,
+          "end": 205.9,
+          "word": "to",
+          "probability": 0.7054376602172852
+        },
+        {
+          "start": 205.9,
+          "end": 206.08,
+          "word": "get",
+          "probability": 0.9906620383262634
+        },
+        {
+          "start": 206.08,
+          "end": 206.46,
+          "word": "too",
+          "probability": 0.3176201283931732
+        },
+        {
+          "start": 206.46,
+          "end": 207.04,
+          "word": "fine",
+          "probability": 0.8811081647872925
+        }
+      ]
+    },
+    {
+      "start": 207.04,
+      "end": 210.34,
+      "text": "I'm not the man they think I am at home",
+      "words": [
+        {
+          "start": 207.04,
+          "end": 207.74,
+          "word": "I'm",
+          "probability": 0.7560908496379852
+        },
+        {
+          "start": 207.74,
+          "end": 207.86,
+          "word": "not",
+          "probability": 0.986078679561615
+        },
+        {
+          "start": 207.86,
+          "end": 208.18,
+          "word": "the",
+          "probability": 0.8736001253128052
+        },
+        {
+          "start": 208.18,
+          "end": 208.7,
+          "word": "man",
+          "probability": 0.9667237401008606
+        },
+        {
+          "start": 208.7,
+          "end": 208.92,
+          "word": "they",
+          "probability": 0.5973252058029175
+        },
+        {
+          "start": 208.92,
+          "end": 209.2,
+          "word": "think",
+          "probability": 0.9938024282455444
+        },
+        {
+          "start": 209.2,
+          "end": 209.42,
+          "word": "I",
+          "probability": 0.9894830584526062
+        },
+        {
+          "start": 209.42,
+          "end": 209.66,
+          "word": "am",
+          "probability": 0.9837853908538818
+        },
+        {
+          "start": 209.66,
+          "end": 209.98,
+          "word": "at",
+          "probability": 0.9905001521110535
+        },
+        {
+          "start": 209.98,
+          "end": 210.34,
+          "word": "home",
+          "probability": 0.9959241151809692
+        }
+      ]
+    },
+    {
+      "start": 210.34,
+      "end": 212.58,
+      "text": "No, no, no, no",
+      "words": [
+        {
+          "start": 210.34,
+          "end": 210.76,
+          "word": "No,",
+          "probability": 0.5868149995803833
+        },
+        {
+          "start": 210.92,
+          "end": 211.28,
+          "word": "no,",
+          "probability": 0.9667097330093384
+        },
+        {
+          "start": 211.36,
+          "end": 211.74,
+          "word": "no,",
+          "probability": 0.9925572872161865
+        },
+        {
+          "start": 211.74,
+          "end": 212.58,
+          "word": "no",
+          "probability": 0.984355628490448
+        }
+      ]
+    },
+    {
+      "start": 213.44,
+      "end": 214.82,
+      "text": "I'm Rocket Man",
+      "words": [
+        {
+          "start": 213.38,
+          "end": 213.74,
+          "word": "I'm",
+          "probability": 0.7744660973548889
+        },
+        {
+          "start": 213.74,
+          "end": 214.14,
+          "word": "Rocket",
+          "probability": 0.9370182156562805
+        },
+        {
+          "start": 214.14,
+          "end": 214.82,
+          "word": "Man",
+          "probability": 0.32447895407676697
+        }
+      ]
+    },
+    {
+      "start": 217.02,
+      "end": 218.46,
+      "text": "Rocket Man",
+      "words": [
+        {
+          "start": 217.02,
+          "end": 217.74,
+          "word": "Rocket",
+          "probability": 0.8707277774810791
+        },
+        {
+          "start": 217.74,
+          "end": 218.46,
+          "word": "Man",
+          "probability": 0.970204770565033
+        }
+      ]
+    },
+    {
+      "start": 218.46,
+      "end": 221.76,
+      "text": "Burning out his shoes out here alone",
+      "words": [
+        {
+          "start": 218.46,
+          "end": 219.42,
+          "word": "Burning",
+          "probability": 0.05963655561208725
+        },
+        {
+          "start": 219.42,
+          "end": 219.72,
+          "word": "out",
+          "probability": 0.8697668313980103
+        },
+        {
+          "start": 219.72,
+          "end": 219.92,
+          "word": "his",
+          "probability": 0.3654267489910126
+        },
+        {
+          "start": 219.92,
+          "end": 220.16,
+          "word": "shoes",
+          "probability": 0.42915216088294983
+        },
+        {
+          "start": 220.16,
+          "end": 220.52,
+          "word": "out",
+          "probability": 0.42473843693733215
+        },
+        {
+          "start": 220.52,
+          "end": 220.98,
+          "word": "here",
+          "probability": 0.7701144814491272
+        },
+        {
+          "start": 220.98,
+          "end": 221.76,
+          "word": "alone",
+          "probability": 0.8575948476791382
+        }
+      ]
+    },
+    {
+      "start": 225.14000000000001,
+      "end": 229.28,
+      "text": "And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 225.14000000000001,
+          "end": 225.86,
+          "word": "And",
+          "probability": 0.7511277198791504
+        },
+        {
+          "start": 225.86,
+          "end": 226.06,
+          "word": "I",
+          "probability": 0.9933678507804871
+        },
+        {
+          "start": 226.06,
+          "end": 226.28,
+          "word": "think",
+          "probability": 0.9972003698348999
+        },
+        {
+          "start": 226.28,
+          "end": 226.58,
+          "word": "it's",
+          "probability": 0.9773572087287903
+        },
+        {
+          "start": 226.58,
+          "end": 226.78,
+          "word": "gonna",
+          "probability": 0.8306625485420227
+        },
+        {
+          "start": 226.78,
+          "end": 227.22,
+          "word": "be",
+          "probability": 0.9947265982627869
+        },
+        {
+          "start": 227.22,
+          "end": 227.54,
+          "word": "a",
+          "probability": 0.9926649928092957
+        },
+        {
+          "start": 227.54,
+          "end": 227.96,
+          "word": "long,",
+          "probability": 0.9956425428390503
+        },
+        {
+          "start": 228.34,
+          "end": 228.34,
+          "word": "long",
+          "probability": 0.9991580247879028
+        },
+        {
+          "start": 228.34,
+          "end": 229.28,
+          "word": "time",
+          "probability": 0.994013249874115
+        }
+      ]
+    },
+    {
+      "start": 232.2,
+      "end": 243.12,
+      "text": "And I think it's gonna be a long, long time And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 232.2,
+          "end": 232.88,
+          "word": "And",
+          "probability": 0.3279514014720917
+        },
+        {
+          "start": 232.88,
+          "end": 233.04,
+          "word": "I",
+          "probability": 0.9722866415977478
+        },
+        {
+          "start": 233.04,
+          "end": 233.3,
+          "word": "think",
+          "probability": 0.9914400577545166
+        },
+        {
+          "start": 233.3,
+          "end": 233.58,
+          "word": "it's",
+          "probability": 0.9802379906177521
+        },
+        {
+          "start": 233.58,
+          "end": 233.76,
+          "word": "gonna",
+          "probability": 0.9126449227333069
+        },
+        {
+          "start": 233.76,
+          "end": 234.2,
+          "word": "be",
+          "probability": 0.9902425408363342
+        },
+        {
+          "start": 234.2,
+          "end": 234.5,
+          "word": "a",
+          "probability": 0.9817478060722351
+        },
+        {
+          "start": 234.5,
+          "end": 234.94,
+          "word": "long,",
+          "probability": 0.9890093207359314
+        },
+        {
+          "start": 235.32,
+          "end": 235.32,
+          "word": "long",
+          "probability": 0.9988933205604553
+        },
+        {
+          "start": 235.32,
+          "end": 236.18,
+          "word": "time",
+          "probability": 0.9888907670974731
+        },
+        {
+          "start": 236.18,
+          "end": 239.82,
+          "word": "And",
+          "probability": 0.47765153646469116
+        },
+        {
+          "start": 239.82,
+          "end": 239.98,
+          "word": "I",
+          "probability": 0.9953575730323792
+        },
+        {
+          "start": 239.98,
+          "end": 240.22,
+          "word": "think",
+          "probability": 0.9967484474182129
+        },
+        {
+          "start": 240.22,
+          "end": 240.5,
+          "word": "it's",
+          "probability": 0.9955800175666809
+        },
+        {
+          "start": 240.5,
+          "end": 240.7,
+          "word": "gonna",
+          "probability": 0.9941449761390686
+        },
+        {
+          "start": 240.7,
+          "end": 241.14,
+          "word": "be",
+          "probability": 0.9983102083206177
+        },
+        {
+          "start": 241.14,
+          "end": 241.44,
+          "word": "a",
+          "probability": 0.996039867401123
+        },
+        {
+          "start": 241.44,
+          "end": 241.86,
+          "word": "long,",
+          "probability": 0.9962339997291565
+        },
+        {
+          "start": 242.24,
+          "end": 242.24,
+          "word": "long",
+          "probability": 0.9996801614761353
+        },
+        {
+          "start": 242.24,
+          "end": 243.12,
+          "word": "time",
+          "probability": 0.9979948997497559
+        }
+      ]
+    },
+    {
+      "start": 246.28,
+      "end": 250.32,
+      "text": "and I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 246.28,
+          "end": 246.8,
+          "word": "and",
+          "probability": 0.13460414111614227
+        },
+        {
+          "start": 246.8,
+          "end": 247.02,
+          "word": "I",
+          "probability": 0.8196953535079956
+        },
+        {
+          "start": 247.02,
+          "end": 247.26,
+          "word": "think",
+          "probability": 0.9456533193588257
+        },
+        {
+          "start": 247.26,
+          "end": 247.52,
+          "word": "it's",
+          "probability": 0.9453237950801849
+        },
+        {
+          "start": 247.52,
+          "end": 247.72,
+          "word": "gonna",
+          "probability": 0.9086817502975464
+        },
+        {
+          "start": 247.72,
+          "end": 248.18,
+          "word": "be",
+          "probability": 0.9872176051139832
+        },
+        {
+          "start": 248.18,
+          "end": 248.58,
+          "word": "a",
+          "probability": 0.9456207156181335
+        },
+        {
+          "start": 248.58,
+          "end": 249.04,
+          "word": "long,",
+          "probability": 0.9846466779708862
+        },
+        {
+          "start": 249.26,
+          "end": 249.28,
+          "word": "long",
+          "probability": 0.9936563372612
+        },
+        {
+          "start": 249.28,
+          "end": 250.32,
+          "word": "time",
+          "probability": 0.9784854054450989
+        }
+      ]
+    },
+    {
+      "start": 253.16,
+      "end": 264.22,
+      "text": "And I think it's gonna be a long, long time And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 253.16,
+          "end": 253.76,
+          "word": "And",
+          "probability": 0.3690914213657379
+        },
+        {
+          "start": 253.76,
+          "end": 253.94,
+          "word": "I",
+          "probability": 0.975171685218811
+        },
+        {
+          "start": 253.94,
+          "end": 254.18,
+          "word": "think",
+          "probability": 0.9897867441177368
+        },
+        {
+          "start": 254.18,
+          "end": 254.44,
+          "word": "it's",
+          "probability": 0.981022447347641
+        },
+        {
+          "start": 254.44,
+          "end": 254.64,
+          "word": "gonna",
+          "probability": 0.8949478268623352
+        },
+        {
+          "start": 254.64,
+          "end": 255.1,
+          "word": "be",
+          "probability": 0.990584135055542
+        },
+        {
+          "start": 255.1,
+          "end": 255.4,
+          "word": "a",
+          "probability": 0.9820500612258911
+        },
+        {
+          "start": 255.4,
+          "end": 255.92,
+          "word": "long,",
+          "probability": 0.9832027554512024
+        },
+        {
+          "start": 256.22,
+          "end": 256.24,
+          "word": "long",
+          "probability": 0.9973702430725098
+        },
+        {
+          "start": 256.24,
+          "end": 257.16,
+          "word": "time",
+          "probability": 0.9864177703857422
+        },
+        {
+          "start": 257.16,
+          "end": 260.66,
+          "word": "And",
+          "probability": 0.37804052233695984
+        },
+        {
+          "start": 260.66,
+          "end": 260.84,
+          "word": "I",
+          "probability": 0.9933453798294067
+        },
+        {
+          "start": 260.84,
+          "end": 261.08,
+          "word": "think",
+          "probability": 0.9965315461158752
+        },
+        {
+          "start": 261.08,
+          "end": 261.38,
+          "word": "it's",
+          "probability": 0.9962432384490967
+        },
+        {
+          "start": 261.38,
+          "end": 261.56,
+          "word": "gonna",
+          "probability": 0.993922233581543
+        },
+        {
+          "start": 261.56,
+          "end": 262.02,
+          "word": "be",
+          "probability": 0.9978446960449219
+        },
+        {
+          "start": 262.02,
+          "end": 262.3,
+          "word": "a",
+          "probability": 0.9951946139335632
+        },
+        {
+          "start": 262.3,
+          "end": 262.68,
+          "word": "long,",
+          "probability": 0.9910857081413269
+        },
+        {
+          "start": 262.68,
+          "end": 263.14,
+          "word": "long",
+          "probability": 0.9994122982025146
+        },
+        {
+          "start": 263.14,
+          "end": 264.22,
+          "word": "time",
+          "probability": 0.9973275661468506
+        }
+      ]
+    },
+    {
+      "start": 266.91999999999996,
+      "end": 271.06,
+      "text": "And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 266.91999999999996,
+          "end": 267.64,
+          "word": "And",
+          "probability": 0.1047607958316803
+        },
+        {
+          "start": 267.64,
+          "end": 267.82,
+          "word": "I",
+          "probability": 0.9524329900741577
+        },
+        {
+          "start": 267.82,
+          "end": 268.08,
+          "word": "think",
+          "probability": 0.9905186295509338
+        },
+        {
+          "start": 268.08,
+          "end": 268.36,
+          "word": "it's",
+          "probability": 0.9768207967281342
+        },
+        {
+          "start": 268.36,
+          "end": 268.56,
+          "word": "gonna",
+          "probability": 0.8854200839996338
+        },
+        {
+          "start": 268.56,
+          "end": 269.0,
+          "word": "be",
+          "probability": 0.9943349957466125
+        },
+        {
+          "start": 269.0,
+          "end": 269.26,
+          "word": "a",
+          "probability": 0.9899243712425232
+        },
+        {
+          "start": 269.26,
+          "end": 269.68,
+          "word": "long,",
+          "probability": 0.9145681858062744
+        },
+        {
+          "start": 269.68,
+          "end": 270.14,
+          "word": "long",
+          "probability": 0.9932326078414917
+        },
+        {
+          "start": 270.14,
+          "end": 271.06,
+          "word": "time",
+          "probability": 0.9739412665367126
+        }
+      ]
+    },
+    {
+      "start": 273.43999999999994,
+      "end": 277.94,
+      "text": "And I think it's gonna be a long, long time",
+      "words": [
+        {
+          "start": 273.43999999999994,
+          "end": 274.15999999999997,
+          "word": "And",
+          "probability": 0.4926903545856476
+        },
+        {
+          "start": 274.15999999999997,
+          "end": 274.88,
+          "word": "I",
+          "probability": 0.9912109375
+        },
+        {
+          "start": 274.88,
+          "end": 275.1,
+          "word": "think",
+          "probability": 0.9969244599342346
+        },
+        {
+          "start": 275.1,
+          "end": 275.46,
+          "word": "it's",
+          "probability": 0.9967027604579926
+        },
+        {
+          "start": 275.46,
+          "end": 275.58,
+          "word": "gonna",
+          "probability": 0.9961073994636536
+        },
+        {
+          "start": 275.58,
+          "end": 276.02,
+          "word": "be",
+          "probability": 0.9979373216629028
+        },
+        {
+          "start": 276.02,
+          "end": 276.28,
+          "word": "a",
+          "probability": 0.9959884285926819
+        },
+        {
+          "start": 276.28,
+          "end": 276.7,
+          "word": "long,",
+          "probability": 0.9722961783409119
+        },
+        {
+          "start": 277.06,
+          "end": 277.18,
+          "word": "long",
+          "probability": 0.9987156391143799
+        },
+        {
+          "start": 277.18,
+          "end": 277.94,
+          "word": "time",
+          "probability": 0.9787452220916748
+        }
+      ]
+    }
+  ]
+}

@@ -6,12 +6,13 @@ import { SCENERY_PRESETS } from './scene/scenery.js';
 import { VelvetCurtain } from './scene/curtain.js';
 import { makePuppetTextures } from './actors/puppetTextures.js';
 import { makeStickTexture } from './scene/stageTextures.js';
-import { ShowDirector } from './script/show.js';
+import { ShowDirector, normalizeScript } from './script/show.js';
 import { TheatreSound } from './audio/sound.js';
 import { ACTOR_CATALOG, PROP_CATALOG } from './actors/catalog.js';
 import { createProp } from './scene/props.js';
 import { normalizeActionSpec } from './actors/performance.js';
 import { ShowEditor } from './editor/showEditor.js';
+import { VisualSceneEditor } from './editor/visualEditor.js';
 
 const canvas = document.getElementById('stage-canvas');
 const renderer = new Renderer(canvas);
@@ -77,6 +78,7 @@ let time = 0;
 let statusClock = 0;
 let manualLighting = null;
 let editor = null;
+let visualEditor = null;
 let selectedProp = null;
 let propDrag = null;
 const selectionMarker = document.createElement('div');
@@ -112,12 +114,22 @@ const ui = {
   showStatus: document.getElementById('show-status')
 };
 
+function stageWidthForViewport(w) {
+  if (!document.body.classList.contains('ve-open')) return w;
+  const dialog = document.querySelector('.visual-editor');
+  if (!dialog || dialog.style.display === 'none') return w;
+  const rect = dialog.getBoundingClientRect();
+  if (rect.width <= 0 || rect.width >= w - 1) return w;
+  return Math.max(240, Math.round(w - rect.width));
+}
+
 function resize() {
   const w = Math.max(240, window.visualViewport?.width ?? window.innerWidth);
   const h = Math.max(200, window.visualViewport?.height ?? window.innerHeight);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.resize(w, h, dpr);
-  rig.resize(w, h, dpr);
+  const stageWidth = stageWidthForViewport(w);
+  renderer.resize(stageWidth, h, dpr);
+  rig.resize(stageWidth, h, dpr);
   fitStageCamera();
 }
 
@@ -361,6 +373,7 @@ function selectActor(actor) {
   selectedActor = actor;
   selectedProp = null;
   updateCastUI();
+  if (visualEditor?.isOpen?.()) visualEditor.onStageActorSelected?.(actor);
 }
 
 function updateSelectionMarker() {
@@ -502,7 +515,7 @@ function isTypingTarget(target) {
 }
 
 window.addEventListener('keydown', (event) => {
-  if (editor?.dialog.open || brandSplash.open) return;
+  if (editor?.dialog.open || (visualEditor?.dialog.style.display ?? '') !== 'none' || brandSplash.open) return;
   if (presentationMode) return;
   if (isTypingTarget(event.target)) return;
   const focusedButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
@@ -604,6 +617,7 @@ function endDrag(event) {
   actor.dragActive = false;
   actor.dragMoving = 0;
   actor.moveDir = 0;
+  visualEditor?.onLiveActorMoved?.(actor, true);
   try {
     if (event && canvas.hasPointerCapture?.(event.pointerId)) {
       canvas.releasePointerCapture(event.pointerId);
@@ -667,6 +681,7 @@ canvas.addEventListener('pointermove', (event) => {
   if (propDrag && propDrag.pointerId === event.pointerId) {
     const p = propDrag.prop; p.homeX = p.renderX = propDrag.startX + (event.clientX - propDrag.x) / propDrag.scale;
     p.surfaceY = propDrag.startY - (event.clientY - propDrag.y) / propDrag.scale; p.restY = p.renderY = p.surfaceY + p.height / 2;
+    visualEditor?.onLivePropMoved?.(p, false);
     renderPropUI(); return;
   }
   if (drag && drag.pointerId === event.pointerId) {
@@ -689,6 +704,7 @@ canvas.addEventListener('pointermove', (event) => {
       drag.lastMoveTime = performance.now();
     }
     drag.lastX = event.clientX;
+    visualEditor?.onLiveActorMoved?.(actor, false);
     return;
   }
 
@@ -699,11 +715,13 @@ canvas.addEventListener('pointermove', (event) => {
 });
 
 canvas.addEventListener('pointerup', (event) => {
+  if (propDrag) visualEditor?.onLivePropMoved?.(propDrag.prop, true);
   propDrag = null;
   if (drag && drag.pointerId === event.pointerId) endDrag(event);
 });
 
 canvas.addEventListener('pointercancel', (event) => {
+  if (propDrag) visualEditor?.onLivePropMoved?.(propDrag.prop, true);
   propDrag = null;
   if (drag && drag.pointerId === event.pointerId) endDrag(event);
 });
@@ -868,6 +886,7 @@ function frame(now) {
     updateCurtainUI();
     updateShowUI();
   }
+  if (visualEditor?.previewing && show && showReady) visualEditor.onPreviewFrame(show.getStatus());
 
   requestAnimationFrame(frame);
 }
@@ -910,20 +929,189 @@ async function loadScript(path) {
   }
 }
 
+function resolveDraftAssets(script) {
+  const assetRoot = new URL('../', import.meta.url);
+  const resolve = src => new URL(src, assetRoot).href;
+  if (script.music?.src) script.music.src = resolve(script.music.src);
+  for (const scene of script.scenes ?? []) {
+    if (scene.music?.src) scene.music.src = resolve(scene.music.src);
+    for (const cue of scene.soundCues ?? []) if (cue.src) cue.src = resolve(cue.src);
+  }
+}
+
+function makeShowCallbacks() {
+  return {
+    setCamera: (camera) => setCamera(camera),
+    onScenery: (presetId) => {
+      activePresetId = presetId;
+      updateSceneryUI();
+    },
+    onSceneChange: (scene, sceneActors, sceneProps) => {
+      endDrag(null);
+      manualMode = false;
+      manualLighting = null;
+      document.getElementById('lighting-status').textContent = 'Scripted lighting';
+      actors = sceneActors;
+      props = sceneProps;
+      selectedProp = null; propDrag = null;
+      renderCastUI();
+      renderPropUI();
+      populateSceneSelect();
+      updateShowUI();
+    },
+    onPhase: () => updateShowUI()
+  };
+}
+
+function mountEditorStage(draft, sceneIndex = 0, selectedName = null) {
+  try {
+    normalizeScript(structuredClone({ ...draft, scenes: draft.scenes }));
+  } catch (error) {
+    return { ok: false, error: error.message };
+  }
+  try {
+    sound.stop();
+    sound.setPaused(true);
+    manualLighting = null;
+    // Keep draft scene objects as `source` so edits made on the live stage stay in the draft.
+    const script = { ...draft, scenes: draft.scenes };
+    show = new ShowDirector({
+      script,
+      stage,
+      curtain,
+      rig,
+      textures: puppetTextures,
+      stickTexture,
+      sound,
+      callbacks: makeShowCallbacks()
+    });
+    showReady = true;
+    show.loadScene(Math.max(0, Math.min(show.sceneCount - 1, sceneIndex)));
+    show.state = 'performing';
+    show.paused = true;
+    show.sceneTime = 0;
+    manualMode = true;
+    curtain.speed = 100;
+    curtain.open();
+    curtain.progress = 1;
+    curtain.openEase = 1;
+    for (const actor of actors) {
+      actor.performer.paused = true;
+      actor.teleport?.(actor.homeX, actor.homeZ, actor.kind === 'cutout' ? { y: actor.homeY } : {});
+    }
+    const wanted = selectedName ? show.findActor(selectedName) : null;
+    selectedProp = null;
+    if (wanted && !wanted.visible) {
+      selectActor(wanted);
+    } else {
+      selectedActor = wanted || actors.find(a => a.visible) || actors[0] || null;
+      updateCastUI();
+    }
+    renderPropUI();
+    populateSceneSelect();
+    updateShowUI();
+    return { ok: true };
+  } catch (error) {
+    console.error('Could not load draft scene on stage:', error);
+    return { ok: false, error: error.message };
+  }
+}
+
+function moveStageActor(name, x, z, y = null) {
+  const actor = actors.find(a => a.name === name);
+  if (!actor || !actor.teleport) return;
+  if (y != null) actor.homeY = y;
+  actor.teleport(x, z, actor.kind === 'cutout' ? { y: y ?? actor.homeY } : {});
+  actor.homeX = x;
+  actor.homeZ = z;
+  updateSelectionMarker();
+}
+
+function moveStageProp(name, x, y, z) {
+  const prop = props.find(p => p.name === name);
+  if (!prop) return;
+  if (prop.carriedBy?.carriedProp === prop) prop.carriedBy.carriedProp = null;
+  prop.carriedBy = null;
+  prop.lastCarrier = null;
+  prop.homeX = prop.renderX = x;
+  prop.surfaceY = y;
+  prop.restY = prop.renderY = y + prop.height / 2;
+  prop.homeZ = prop.renderZ = z;
+  renderPropUI();
+  updateSelectionMarker();
+}
+
+function applyStageLighting(lighting) {
+  manualLighting = null;
+  try { stage.lighting.reset({ ...lighting, ambient: lighting.mode === 'blackout' ? 0 : lighting.ambient }); } catch (error) { return { ok: false, error: error.message }; }
+  document.getElementById('lighting-status').textContent = 'Scripted lighting';
+  return { ok: true };
+}
+
+function seekStage(time) {
+  if (!show || !showReady) return;
+  if (visualEditor?.isOpen() && !visualEditor.previewing) {
+    const script = normalizeScript(visualEditor.draft);
+    show.script = script;
+    show.scene = script.scenes[visualEditor.sceneIndex];
+  }
+  manualMode = true;
+  manualLighting = null;
+  show.seek(time);
+  for (const actor of actors) if (actor.performer) actor.performer.paused = true;
+  updateShowUI();
+  updateSelectionMarker();
+}
+
+function previewEditorStage(draft, sceneIndex, time, selectedName) {
+  resolveDraftAssets(draft);
+  // A preview runs once, beginning in the scene currently being edited.
+  draft.loop = false;
+  const result = mountEditorStage(draft, sceneIndex, selectedName);
+  if (!result.ok) return false;
+  show.seek(time);
+  const music = show.script.music ?? show.scene.music;
+  const musicAt = show.script.music ? 0 : (show.scene.music?.at ?? 0);
+  if (time >= musicAt && music) {
+    sound.replaceTrack(music, Math.max(0, time - musicAt), true);
+    show.musicStarted = true;
+    show.scoreStarted = Boolean(show.script.music);
+  }
+  manualMode = false;
+  show.setPaused(false);
+  updateShowUI();
+  return true;
+}
+
+function stopEditorPreview(draft, sceneIndex, time, selectedName) {
+  const result = mountEditorStage(draft, sceneIndex, selectedName);
+  if (result.ok) seekStage(time);
+  return result;
+}
+
+function selectStageActorByName(name) {
+  const actor = actors.find(a => a.name === name);
+  if (!actor) return false;
+  selectActor(actor);
+  return true;
+}
+
+function selectStagePropByName(name) {
+  selectedProp = props.find(p => p.name === name) || null;
+  if (selectedProp) { selectedActor = null; updateCastUI(); }
+  renderPropUI();
+}
+
 async function initShow(path = ui.showScriptSelect.value, draft = null) {
   showReady = false;
   sound.stop();
   sound.setPaused(false);
+  manualMode = false;
+  manualLighting = null;
   ui.showScriptSelect.disabled = true;
   try {
     const script = draft ? structuredClone(draft) : await loadScript(path);
-    if (draft) {
-      if(script.music?.src)script.music.src=new URL(script.music.src,new URL('../',import.meta.url)).href;
-      for (const scene of script.scenes ?? []) {
-        if (scene.music?.src) scene.music.src = new URL(scene.music.src, new URL('../', import.meta.url)).href;
-        for (const cue of scene.soundCues ?? []) if (cue.src) cue.src = new URL(cue.src, new URL('../', import.meta.url)).href;
-      }
-    }
+    if (draft) resolveDraftAssets(script);
     if (presentationMode && (script.music?.src || script.scenes.some(scene => scene.music?.src))) document.getElementById('audio-unlock').hidden = false;
     if (sound.context) sound.prepare(script.music?.src ?? script.scenes[0]?.music?.src).catch(() => {});
     if (presentationMode) script.loop = false;
@@ -935,27 +1123,7 @@ async function initShow(path = ui.showScriptSelect.value, draft = null) {
       textures: puppetTextures,
       stickTexture,
       sound,
-      callbacks: {
-        setCamera: (camera) => setCamera(camera),
-        onScenery: (presetId) => {
-          activePresetId = presetId;
-          updateSceneryUI();
-        },
-        onSceneChange: (scene, sceneActors, sceneProps) => {
-          endDrag(null);
-          manualMode = false;
-          manualLighting = null;
-          document.getElementById('lighting-status').textContent = 'Scripted lighting';
-          actors = sceneActors;
-          props = sceneProps;
-          selectedProp = null; propDrag = null;
-          renderCastUI();
-          renderPropUI();
-          populateSceneSelect();
-          updateShowUI();
-        },
-        onPhase: () => updateShowUI()
-      }
+      callbacks: makeShowCallbacks()
     });
     curtain.close();
     curtain.progress = 0;
@@ -995,7 +1163,22 @@ async function initShow(path = ui.showScriptSelect.value, draft = null) {
 
 buildUI();
 editor = new ShowEditor({ getShow: () => show, pause: pauseShow, preview: draft => initShow('editor', draft), getActors: () => actors });
-document.getElementById('show-editor-btn').addEventListener('click', () => editor.open());
+visualEditor = new VisualSceneEditor({
+  getShow: () => show,
+  pause: pauseShow,
+  preview: (draft, sceneIndex, time, selectedName) => previewEditorStage(draft, sceneIndex, time, selectedName),
+  stopPreview: (draft, sceneIndex, time, selectedName) => stopEditorPreview(draft, sceneIndex, time, selectedName),
+  applyStage: (draft, sceneIndex, selectedName) => mountEditorStage(draft, sceneIndex, selectedName),
+  selectActor: name => selectStageActorByName(name),
+  moveActor: (name, x, z, y) => moveStageActor(name, x, z, y),
+  selectProp: name => selectStagePropByName(name),
+  moveProp: (name, x, y, z) => moveStageProp(name, x, y, z),
+  applyLighting: lighting => applyStageLighting(lighting),
+  seek: time => seekStage(time),
+  onLayoutChange: () => resize(),
+  textures: puppetTextures
+});
+document.getElementById('show-editor-btn').addEventListener('click', () => visualEditor.open());
 resize();
 stage.setSceneryPreset('empty', true);
 activePresetId = 'empty';

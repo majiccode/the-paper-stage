@@ -69,7 +69,7 @@ class Actor {
     const dx = this.targetX - this.jigX;
     const maxStep = (this.dragActive ? 20 : this.maxStep) * dt;
     this.jigX += clamp(dx, -maxStep, maxStep);
-    this.z += (this.targetZ - this.z) * Math.min(1, dt * 4.2);
+    this.z = this.dragActive ? this.targetZ : this.z + (this.targetZ - this.z) * Math.min(1, dt * 4.2);
     this.lift += (this.liftTarget - this.lift) * Math.min(1, dt * 6.5);
     this.pullL += (this.pullLTarget - this.pullL) * Math.min(1, dt * (this.pullLTarget > this.pullL ? 11 : 5.5));
     this.pullR += (this.pullRTarget - this.pullR) * Math.min(1, dt * (this.pullRTarget > this.pullR ? 11 : 5.5));
