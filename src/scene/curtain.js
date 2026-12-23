@@ -272,7 +272,8 @@ export class VelvetCurtain {
     this.accumulator += clamped;
     const fixed = 1 / 120;
     let steps = 0;
-    while (this.accumulator >= fixed && steps < 6) {
+    const atRest = this.motion < 0.01 && Math.abs(delta) < 0.001;
+    while (this.accumulator >= fixed && steps < (atRest ? 1 : 6)) {
       this.accumulator -= fixed;
       this.left.substep(fixed, this.time, this.openEase, this.motion);
       this.right.substep(fixed, this.time, this.openEase, this.motion);
@@ -336,6 +337,13 @@ export class VelvetCurtain {
       const c = renderer.p3(cell.p11);
       const d = renderer.p3(cell.p01);
       if (!a || !b || !c || !d) continue;
+      const w = renderer.width, h = renderer.height;
+      if (
+        (a.x < 0 && b.x < 0 && c.x < 0 && d.x < 0) ||
+        (a.x > w && b.x > w && c.x > w && d.x > w) ||
+        (a.y < 0 && b.y < 0 && c.y < 0 && d.y < 0) ||
+        (a.y > h && b.y > h && c.y > h && d.y > h)
+      ) continue;
       renderer.fillScreenQuad([a, b, c, d], cell.color, 1);
     }
   }

@@ -189,6 +189,8 @@ export class Renderer {
     this.dpr = 1;
     this.camera = null;
     this._projCache = null;
+    this._sx = 2;
+    this._sy = 2;
 
     this.solid = { data: new Float32Array(6 * 2048), count: 0, vertices: 0 };
     this.tex = { data: new Float32Array(10 * 1024), count: 0, vertices: 0 };
@@ -261,6 +263,8 @@ export class Renderer {
     this.canvas.style.width = `${width}px`;
     this.canvas.style.height = `${height}px`;
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    this._sx = 2 / width;
+    this._sy = 2 / height;
   }
 
   begin(camera) {
@@ -333,8 +337,8 @@ export class Renderer {
     const s = this.solid;
     const d = s.data;
     const o = s.count;
-    d[o] = (x / this.width) * 2 - 1;
-    d[o + 1] = 1 - (y / this.height) * 2;
+    d[o] = x * this._sx - 1;
+    d[o + 1] = 1 - y * this._sy;
     d[o + 2] = c[0];
     d[o + 3] = c[1];
     d[o + 4] = c[2];
@@ -396,7 +400,8 @@ export class Renderer {
     const gl = this.gl;
     gl.bindVertexArray(this.solidVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.solidBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, s.data.subarray(0, s.count), gl.STREAM_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, s.data.byteLength, gl.STREAM_DRAW);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, s.data.subarray(0, s.count));
     gl.drawArrays(gl.TRIANGLES, 0, s.vertices);
     s.count = 0;
     s.vertices = 0;
@@ -412,7 +417,8 @@ export class Renderer {
     const gl = this.gl;
     gl.bindVertexArray(this.texVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.texBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, t.data.subarray(0, t.count), gl.STREAM_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, t.data.byteLength, gl.STREAM_DRAW);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, t.data.subarray(0, t.count));
     gl.drawArrays(gl.TRIANGLES, 0, t.vertices);
     t.count = 0;
     t.vertices = 0;
@@ -503,6 +509,11 @@ export class Renderer {
       if (!s) return false;
       pts.push(s);
     }
+    const w = this.width, h = this.height;
+    if (
+      (pts.every(p => p.x < 0) || pts.every(p => p.x > w) ||
+       pts.every(p => p.y < 0) || pts.every(p => p.y > h))
+    ) return true;
     const c = this._colorWithAlpha(fill, alpha);
     this._useSolid();
     this._solidFan(pts, pts.map(() => c));
@@ -644,7 +655,13 @@ export class Renderer {
       const s = this.p3(p);
       if (s) pts.push(s);
     }
-    if (pts.length >= 2) this.strokeScreenPath(pts, stroke, width, alpha, closed);
+    if (pts.length < 2) return;
+    const w = this.width, h = this.height;
+    if (
+      (pts.every(p => p.x < 0) || pts.every(p => p.x > w) ||
+       pts.every(p => p.y < 0) || pts.every(p => p.y > h))
+    ) return;
+    this.strokeScreenPath(pts, stroke, width, alpha, closed);
   }
 
   drawTexturedQuad(img, corners, options = {}) {
@@ -687,8 +704,9 @@ export class Renderer {
 
   _pushScreenTexQuad(entry, tl, tr, br, bl, color, additive = false) {
     this._useTextured(entry, additive);
-    const x = (px) => (px / this.width) * 2 - 1;
-    const y = (py) => 1 - (py / this.height) * 2;
+    const sx = this._sx, sy = this._sy;
+    const x = (px) => px * sx - 1;
+    const y = (py) => 1 - py * sy;
     this._ensureTex(6);
     this._pushTexVert(x(tl.x), y(tl.y), 0, 1, 0, 0, color);
     this._pushTexVert(x(tr.x), y(tr.y), 0, 1, 1, 0, color);

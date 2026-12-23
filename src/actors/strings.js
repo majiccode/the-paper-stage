@@ -42,7 +42,7 @@ export class PuppetString {
       const anchor = this.anchorFor(actor);
       const target = actor.poseTargets?.[actor.attachMap?.[this.name]];
       const attach = target || actor.getAttachPoint(this);
-      len = Math.max(len, Math.hypot(anchor.x - attach.x, anchor.y - attach.y) + this.slack);
+      len = Math.max(len, Math.sqrt((anchor.x - attach.x) ** 2 + (anchor.y - attach.y) ** 2) + this.slack);
     }
     if (this.gaitSide && actor.gait > 0.001) {
       const phase = actor.gaitPhase + (this.gaitSide === 'left' ? 0 : Math.PI);
@@ -54,7 +54,7 @@ export class PuppetString {
   calibrate(anchor, attach) {
     this.anchor = { x: anchor.x, y: anchor.y };
     this.attachPoint = { x: attach.x, y: attach.y };
-    this.baseLength = Math.hypot(anchor.x - attach.x, anchor.y - attach.y) + this.slack;
+    this.baseLength = Math.sqrt((anchor.x - attach.x) ** 2 + (anchor.y - attach.y) ** 2) + this.slack;
     this.ropeLength = this.baseLength;
     this.resetRope(anchor, attach, this.baseLength);
   }
@@ -77,7 +77,9 @@ export class PuppetString {
   simulate(anchor, attach, restLen, dt) {
     const nodes = this.nodes;
     const n = this.segments;
-    const chord = Math.hypot(anchor.x - attach.x, anchor.y - attach.y);
+    const dx = anchor.x - attach.x;
+    const dy = anchor.y - attach.y;
+    const chord = Math.sqrt(dx * dx + dy * dy);
     const visualLen = Math.max(restLen, chord + 0.002);
     this.anchor.x = anchor.x;
     this.anchor.y = anchor.y;
@@ -114,7 +116,7 @@ export class PuppetString {
         const b = nodes[i + 1];
         const dx = b.x - a.x;
         const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy) || 1e-9;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1e-9;
         const diff = ((dist - segLen) / dist) * 0.92;
         const aFixed = i === 0;
         const bFixed = i + 1 === n;

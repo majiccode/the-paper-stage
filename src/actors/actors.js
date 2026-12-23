@@ -180,7 +180,7 @@ export class RagdollActor extends Actor {
       const pa = this.parts[a];
       const pb = this.parts[b];
       const rest = Math.hypot(pa.x - pb.x, pa.y - pb.y);
-      this.constraints.push({ a: pa, b: pb, rest, stiffness, type });
+      this.constraints.push({ a: pa, b: pb, rest, restSq: rest * rest, stiffness, type });
     };
     add('head', 'neck');
     add('head', 'chest');
@@ -343,8 +343,9 @@ export class RagdollActor extends Actor {
         const b = c.b;
         const dx = b.x - a.x;
         const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy) || 1e-9;
-        if (c.type === 'max' && dist <= c.rest) continue;
+        const distSq = dx * dx + dy * dy;
+        if (c.type === 'max' && distSq <= c.restSq) continue;
+        const dist = Math.sqrt(distSq) || 1e-9;
         const diff = ((dist - c.rest) / dist) * c.stiffness;
         const wa = a.invMass;
         const wb = b.invMass;
@@ -365,7 +366,7 @@ export class RagdollActor extends Actor {
         const attach = this.getAttachPoint(str);
         const dx = anchor.x - attach.x;
         const dy = anchor.y - attach.y;
-        const dist = Math.hypot(dx, dy) || 1e-9;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1e-9;
         const rest = str.restLength(this);
         if (dist > rest) {
           const excess = (dist - rest) * 0.82;
@@ -676,7 +677,7 @@ export class CutoutActor extends Actor {
     for (let iter = 0; iter < maxIter; iter++) {
       const dx = R.x - L.x;
       const dy = R.y - L.y;
-      const dist = Math.hypot(dx, dy) || 1e-9;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1e-9;
       const diff = ((dist - rest) / dist) * 0.5;
       const mx = dx * diff;
       const my = dy * diff;
@@ -692,7 +693,7 @@ export class CutoutActor extends Actor {
         const attach = this.getAttachPoint(str);
         const ax = anchor.x - attach.x;
         const ay = anchor.y - attach.y;
-        const d = Math.hypot(ax, ay) || 1e-9;
+        const d = Math.sqrt(ax * ax + ay * ay) || 1e-9;
         const rl = str.restLength(this);
         if (d > rl) {
           const excess = (d - rl) * 0.8;
