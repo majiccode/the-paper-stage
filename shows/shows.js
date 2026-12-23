@@ -1,0 +1,25 @@
+import { makePortrait } from '../src/actors/muppets/portraits.js';
+
+const lineup = document.getElementById('muppet-lineup');
+for (const key of ['fozzie', 'kermit', 'missPiggy']) {
+  const portrait = makePortrait(key, true);
+  lineup.append(portrait);
+}
+
+// Keep running times aligned with the scripts, including their curtain transitions.
+for (const card of document.querySelectorAll('[data-script]')) {
+  fetch(`/scripts/${card.dataset.script}`).then(response => {
+    if (!response.ok) throw new Error('Show unavailable');
+    return response.json();
+  }).then(script => {
+    let seconds = 0;
+    for (const scene of script.scenes) {
+      const curtain = { openDuration: 1.6, closeDuration: 1.4, ...script.curtain, ...scene.curtain };
+      seconds += scene.duration + curtain.openDuration + curtain.closeDuration;
+    }
+    const total = Math.round(seconds);
+    card.querySelector('.runtime').textContent = `${Math.floor(total / 60)} min ${String(total % 60).padStart(2, '0')} sec`;
+  }).catch(() => {
+    // The static programme remains usable if metadata cannot be loaded.
+  });
+}

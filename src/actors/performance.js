@@ -315,6 +315,51 @@ function initStationary(c, p) {
   }
 }
 
+function updateMuppetDance(c, p, vocals = false) {
+  const a = p.a, offsets = baseOffsets();
+  const t = c.spec.at + c.t, beat = t * (c.spec.tempo ?? 112) / 60 * TAU + p.seed % 7;
+  const phrase = Math.floor(t / 4) % 4, step = Math.sin(beat / 2), sway = Math.sin(beat / 4);
+  const key = a.character;
+  const rootX = c.data.rootX + sway * (key === 'samEagle' ? 0.08 : key === 'swedishChef' ? 0.1 : 0.22);
+  let rootY = 0.88 + Math.abs(step) * 0.05;
+  offsets.chest[0] = sway * 0.04; offsets.neck[0] = sway * 0.07; offsets.head[0] = sway * 0.12;
+  for (const [side, sign] of [['L', -1], ['R', 1]]) {
+    const kick = Math.max(0, step * sign);
+    offsets[`knee${side}`] = [sign * (0.2 + kick * 0.12), -0.4 + kick * 0.12];
+    offsets[`foot${side}`] = [sign * 0.23 - sway * 0.1 + sign * kick * 0.15, -0.79 + kick * 0.18];
+    blendArmRaised(offsets, side, phrase === 1 ? 0.75 : 0.35 + kick * 0.35, sign * sway * 0.4);
+  }
+  if (key === 'missPiggy') {
+    rootY -= Math.max(0, Math.sin(beat / 8)) * 0.13;
+    offsets.handL = [-0.34, 0.07]; offsets.elbowL = [-0.59, 0.33];
+    blendArmRaised(offsets, 'R', phrase === 2 ? 1 : 0.55, sway * 0.5);
+    offsets.head[0] += sway * 0.08;
+  } else if (key === 'swedishChef') {
+    offsets.elbowL = [-0.35, 0.25]; offsets.handL = [-0.25, 0.17];
+    offsets.elbowR = [0.43, 0.32]; offsets.handR = [0.12 + Math.sin(beat) * 0.15, 0.14 + Math.cos(beat) * 0.09];
+    offsets.head[1] -= 0.09 * Math.sin(beat / 2);
+  } else if (key === 'beaker') {
+    rootY += Math.max(0, Math.sin(beat / 2)) * (phrase === 2 ? 0.3 : 0.14);
+    offsets.head[0] = Math.sin(beat * 2) * 0.045;
+    blendArmRaised(offsets, 'L', 0.65 + 0.25 * step, -0.4);
+    blendArmRaised(offsets, 'R', 0.65 - 0.25 * step, 0.4);
+  } else if (key === 'bunsen') {
+    offsets.handL = [-0.34, 0.32]; offsets.handR = [0.34, 0.32 + step * 0.08];
+    offsets.head[1] -= Math.abs(step) * 0.07;
+  } else if (key === 'samEagle') {
+    offsets.elbowL = [-0.4, 0.2]; offsets.elbowR = [0.4, 0.2];
+    offsets.handL = [-0.46, 0.06]; offsets.handR = [0.46, 0.06];
+    offsets.head[0] = Math.sin(beat / 8) * 0.16; rootY = 0.88 + Math.abs(step) * 0.025;
+  } else if (key === 'fozzie' || key === 'scooter') {
+    offsets.footL[0] += Math.sin(beat / 2) * 0.12;
+    offsets.footR[0] -= Math.sin(beat / 2) * 0.12;
+    if (phrase === 3) rootY -= Math.max(0, Math.sin(beat / 4)) * 0.15;
+  }
+  a.jigX = rootX;
+  p.pose(c, offsets, { rootX, rootY, strength: 0.28 });
+  a.singing = vocals && (!c.spec.vocalCues || c.spec.vocalCues.some(q => t >= q.at && t < q.until));
+}
+
 function musicianHandler(role) {
   return {
     init(c, p) {
@@ -326,18 +371,39 @@ function musicianHandler(role) {
       const a = p.a, instrument = c.data.instrument;
       const beat = (c.t * (c.spec.tempo ?? 106) / 60 + (c.spec.phase ?? 0)) * TAU;
       const offsets = baseOffsets();
-      const sway = Math.sin(beat / 4) * (c.spec.dance ? 0.14 : 0.045);
+      const revue = a.textures?.revue === true;
+      const songTime = c.spec.at + c.t;
+      const soloWindows = { animal: [58, 65], rowlf: [4, 10], drTeeth: [39, 45], floyd: [10, 13], janice: [21, 28], zoot: [62, 70], lips: [49, 54], gonzo: [54, 62], kermit: [13, 21] };
+      const window = soloWindows[a.character] ?? [0, 0];
+      const solo = revue ? smoothstep(window[0], window[0] + 1, songTime) * (1 - smoothstep(window[1] - 1, window[1], songTime)) : 0;
+      const energy = revue ? 0.8 + solo * 0.8 + (songTime > 47 && songTime < 58 ? 0.4 : 0) : 0;
+      const sway = Math.sin(beat / 4) * (revue ? 0.10 + solo * 0.13 : c.spec.dance ? 0.14 : 0.045);
       const seated = role === 'keys' && c.spec.seated === true;
-      const rootX = c.data.rootX + sway, rootY = role === 'drums' ? 0.72 : seated ? 0.63 : 0.88;
+      const rootX = c.data.rootX + sway;
+      let rootY = role === 'drums' ? 0.72 : seated ? 0.63 : 0.88;
+      if (revue) rootY += Math.sin(beat * (role === 'drums' ? 1 : 0.5)) * 0.045 * energy;
       offsets.head[0] = sway; offsets.head[1] -= 0.035 * Math.sin(beat);
       if (seated) {
         for (const name of ['head', 'neck', 'chest', 'shoulderL', 'shoulderR']) offsets[name][1] += c.spec.upperBodyLift ?? 0;
       }
       offsets.chest[0] = sway * 0.4;
+      if (revue) {
+        offsets.head[0] += Math.sin(beat / 2) * 0.09 * energy;
+        offsets.head[1] -= Math.max(0, Math.sin(beat)) * (role === 'drums' ? 0.16 : 0.06) * energy;
+        offsets.neck[0] += sway * 0.4;
+        offsets.shoulderL[1] += Math.sin(beat) * 0.05 * energy;
+        offsets.shoulderR[1] -= Math.sin(beat) * 0.05 * energy;
+        a.jigX = rootX;
+        if (instrument?.followHolder) instrument.angle = Math.sin(beat / 4) * 0.1 + solo * Math.sin(beat / 2) * 0.14;
+      }
       let left, right;
       if (role === 'drums') {
         left = { x: c.data.rootX - 0.36, y: 1.21 + 0.17 * Math.sin(beat) };
         right = { x: c.data.rootX + 0.38, y: 1.23 + 0.21 * Math.sin(beat + Math.PI) };
+        if (revue) {
+          left.y += Math.max(0, Math.sin(beat * (solo > 0.2 ? 2 : 1))) * 0.3 * energy;
+          right.y += Math.max(0, Math.cos(beat * (solo > 0.2 ? 2 : 1))) * 0.28 * energy;
+        }
         offsets.kneeL = [-0.32, -0.27]; offsets.kneeR = [0.32, -0.27];
         offsets.footL = [-0.38, -0.62]; offsets.footR = [0.38, -0.62 + 0.02 * Math.sin(beat)];
       } else if (role === 'bass') {
@@ -348,7 +414,7 @@ function musicianHandler(role) {
         left = { x: c.data.rootX + 0.46, y: 1.39 + 0.04 * Math.sin(beat / 4) };
         right = { x: c.data.rootX - 0.14, y: 1.02 + 0.1 * Math.sin(beat * 2) };
       } else if (role === 'banjo') {
-        const x = instrument?.homeX ?? c.data.rootX + 0.4;
+        const x = instrument?.followHolder ? rootX + 0.1 : instrument?.homeX ?? c.data.rootX + 0.4;
         left = { x: x - 0.05, y: 1.55 + 0.05 * Math.sin(beat / 3) };
         right = { x: x + 0.15, y: 1.45 + 0.06 * Math.sin(beat / 2) };
       } else if (role === 'saxophone') {
@@ -373,11 +439,12 @@ function musicianHandler(role) {
       // Hand targets use stage-local height, while pose() adds the riser elevation.
       reachArm(offsets, 'L', left, rootX, rootY, 1);
       reachArm(offsets, 'R', right, rootX, rootY, 1);
-      if (c.spec.dance && !seated && role !== 'drums') {
+      if ((c.spec.dance || revue) && !seated && role !== 'drums') {
         for (const [side, sign] of [['L', 1], ['R', -1]]) {
           const step = Math.max(0, Math.sin(beat / 2) * sign);
-          offsets[`knee${side}`][1] += step * 0.12;
-          offsets[`foot${side}`][1] += step * 0.16;
+          offsets[`knee${side}`][1] += step * (revue ? 0.16 * energy : 0.12);
+          offsets[`foot${side}`][1] += step * (revue ? 0.22 * energy : 0.16);
+          if (revue) offsets[`foot${side}`][0] += sign * Math.sin(beat / 2) * 0.08;
         }
       }
       p.pose(c, offsets, { rootX, rootY, strength: 0.26 });
@@ -407,6 +474,7 @@ const handlers = {
     },
     update(c, p) {
       if (!p.limbed) return;
+      if (p.a.textures?.revue) { updateMuppetDance(c, p, true); return; }
       const a = p.a, offsets = baseOffsets();
       const beat = c.t * (c.spec.tempo ?? 106) / 60 * TAU;
       const beats = beat / TAU, phrase = Math.floor(beats / 16) % 5;
@@ -453,6 +521,7 @@ const handlers = {
     init(c, p) { initStationary(c, p); },
     update(c, p) {
       if (!p.limbed) return;
+      if (p.a.textures?.revue) { updateMuppetDance(c, p); return; }
       const beats = c.t * (c.spec.tempo ?? 106) / 60 + (c.spec.phase ?? 0);
       const phrase = Math.floor(beats / 8), local = beats % 8;
       const next = soulDancePose(phrase % 8, beats, c.spec.partnerSide ?? 1);
@@ -1475,6 +1544,7 @@ function updateTalk(c, p, u) {
     }
     p.pose(c, offsets, { rootX, rootY: baseY, strength: 0.16 });
   } else {
+    if (a.texture.noSupportStick) a.singing = true;
     const bob = Math.sin(t * 4.6 + phase) * 0.05 * env;
     const swing = Math.sin(t * 2.8 + phase) * 0.06 * env;
     p.cutoutPose(c, {
@@ -1500,6 +1570,7 @@ function initDance(c, p) {
 }
 
 function updateDance(c, p, u) {
+  if (p.a.textures?.revue) { updateMuppetDance(c, p); return; }
   const a = p.a;
   const { rootX, baseY, side, style, tempo, phase, amp } = c.data;
   const env = smoothstep(0, 0.08, u) * (1 - smoothstep(0.9, 1, u));

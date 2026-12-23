@@ -12,6 +12,8 @@ Open `http://127.0.0.1:4173/`. To choose another port, use `PORT=4180 npm run de
 
 ## Presentation links
 
+Visit **`/shows`** for the theatre programme: six illustrated show cards with running times and direct presentation links. The page also links to the interactive studio.
+
 Open a show with no controls and an edge-to-edge stage:
 
 - `/?show=starwars` or `/show=starwars` — A Spark of Rebellion.

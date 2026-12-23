@@ -765,7 +765,7 @@ export class CutoutActor extends Actor {
       z,
       order: 4,
       shadow: { texture: this.texture, corners },
-      draw: () => renderer.drawSpriteCard(this.texture, corners, 0.05, '#b78858')
+      draw: () => renderer.drawSpriteCard(this.singing && this.texture.singingTexture && Math.sin(this.time * 12) > -0.3 ? this.texture.singingTexture : this.texture, corners, 0.05, '#b78858')
     });
 
     items.push({

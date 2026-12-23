@@ -28,6 +28,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.startsWith('/show=')) pathname = '/index.html';
+    if (pathname === '/shows') pathname = '/shows/index.html';
     if (pathname.endsWith('/')) pathname += 'index.html';
     const filePath = normalize(join(root, pathname));
     if (!filePath.startsWith(root.endsWith(sep) ? root : root + sep)) {

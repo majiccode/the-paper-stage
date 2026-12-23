@@ -35,15 +35,41 @@
       { "name": "Janice", "character": "janice", "x": 3.25, "y": 2.13, "z": -1.25, "headScale": 1.8, "actions": [{ "at": 0, "duration": 79.005896, "action": "playGuitar", "prop": "Janice's electric guitar", "tempo": 112, "dance": true, "phase": 1 }] },
       { "name": "Zoot", "character": "zoot", "x": 5.7, "y": 1.53, "z": -1.25, "headScale": 1.7, "actions": [{ "at": 0, "duration": 79.005896, "action": "playSaxophone", "prop": "Zoot's saxophone", "tempo": 112, "dance": true, "phase": 0.25 }] },
       { "name": "Lips", "character": "lips", "x": 6.3, "z": 0.3, "headScale": 1.6, "actions": [{ "at": 0, "duration": 79.005896, "action": "playTrumpet", "prop": "Lips' trumpet", "tempo": 112, "dance": true }] },
-      { "name": "Swedish Chef", "character": "swedishChef", "x": -5.7, "z": 0.65, "headScale": 1.7, "actions": [{ "at": 0, "duration": 39.08, "action": "dance", "variant": 1 }, { "at": 39.08, "duration": 31.92, "action": "clap" }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Swedish Chef", "character": "swedishChef", "x": -5.7, "z": 0.65, "headScale": 1.7, "actions": [
+        { "at": 0, "duration": 13.1, "action": "dance" }, { "at": 13.1, "duration": 2, "action": "cheer" },
+        { "at": 15.1, "duration": 13.56, "action": "dance" }, { "at": 28.66, "duration": 2, "action": "shrug" },
+        { "at": 30.66, "duration": 16.08, "action": "dance" }, { "at": 46.74, "duration": 1, "action": "jump", "height": 0.25 },
+        { "at": 47.74, "duration": 23.26, "action": "dance" }, { "at": 71, "duration": 8.005896, "action": "wave" }
+      ] },
       { "name": "Scooter", "character": "scooter", "x": -3.8, "z": 0.7, "headScale": 1.6, "actions": [{ "at": 0, "duration": 28.66, "action": "soulDance", "tempo": 112, "phase": 1 }, { "at": 28.66, "duration": 10.42, "action": "shrug" }, { "at": 39.08, "duration": 31.92, "action": "soulDance", "tempo": 112 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
-      { "name": "Beaker", "character": "beaker", "x": 0.7, "z": 0.65, "headScale": 1.7, "actions": [{ "at": 0, "duration": 43.08, "action": "dance", "variant": 2 }, { "at": 43.08, "duration": 14.58, "action": "talk" }, { "at": 57.66, "duration": 13.34, "action": "cheer" }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
-      { "name": "Dr. Bunsen Honeydew", "character": "bunsen", "x": 2.4, "z": 0.65, "headScale": 1.6, "actions": [{ "at": 0, "duration": 43.08, "action": "dance", "variant": 1 }, { "at": 43.08, "duration": 14.58, "action": "clap" }, { "at": 57.66, "duration": 13.34, "action": "dance", "variant": 0 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
+      { "name": "Beaker", "character": "beaker", "x": 0.7, "z": 0.65, "headScale": 1.7, "actions": [
+        { "at": 0, "duration": 20.34, "action": "dance" }, { "at": 20.34, "duration": 1.24, "action": "jump", "height": 0.35 },
+        { "at": 21.58, "duration": 17.5, "action": "dance" }, { "at": 39.08, "duration": 2, "action": "point", "to": "Dr. Bunsen Honeydew" },
+        { "at": 41.08, "duration": 12.22, "action": "dance" }, { "at": 53.3, "duration": 1.2, "action": "jump", "height": 0.45 },
+        { "at": 54.5, "duration": 16.5, "action": "dance" }, { "at": 71, "duration": 8.005896, "action": "wave" }
+      ] },
+      { "name": "Dr. Bunsen Honeydew", "character": "bunsen", "x": 2.4, "z": 0.65, "headScale": 1.6, "actions": [
+        { "at": 0, "duration": 20.34, "action": "dance" }, { "at": 20.34, "duration": 1.24, "action": "point", "to": "Beaker" },
+        { "at": 21.58, "duration": 17.5, "action": "dance" }, { "at": 39.08, "duration": 2, "action": "shrug" },
+        { "at": 41.08, "duration": 12.22, "action": "dance" }, { "at": 53.3, "duration": 1.2, "action": "cheer" },
+        { "at": 54.5, "duration": 16.5, "action": "dance" }, { "at": 71, "duration": 8.005896, "action": "wave" }
+      ] },
       { "name": "Sam the Eagle", "character": "samEagle", "x": 4.4, "z": 0.65, "headScale": 1.7, "actions": [{ "at": 0, "duration": 28.66, "action": "dance", "variant": 1 }, { "at": 28.66, "duration": 10.42, "action": "shrug" }, { "at": 39.08, "duration": 31.92, "action": "dance", "variant": 0 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
-      { "name": "Fozzie Bear", "character": "fozzie", "x": -4.3, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 28.66, "action": "soulDance", "tempo": 112 }, { "at": 28.66, "duration": 10.42, "action": "shrug" }, { "at": 39.08, "duration": 31.92, "action": "soulDance", "tempo": 112, "phase": 0.5 }, { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
+      { "name": "Fozzie Bear", "character": "fozzie", "x": -4.3, "z": 2.2, "headScale": 1.8, "actions": [
+        { "at": 0, "duration": 28.66, "action": "soulDance", "tempo": 112 }, { "at": 28.66, "duration": 2.8, "action": "shrug" },
+        { "at": 31.46, "duration": 1.78, "action": "lookAt", "to": "Statler" }, { "at": 33.24, "duration": 2.22, "action": "shrug" },
+        { "at": 35.46, "duration": 3.62, "action": "dance" }, { "at": 39.08, "duration": 18.58, "action": "soulDance", "tempo": 112 },
+        { "at": 57.66, "duration": 2, "action": "walkTo", "x": -3.9, "z": 2.55 }, { "at": 59.66, "duration": 11.34, "action": "soulDance", "tempo": 112 },
+        { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }
+      ] },
       { "name": "Kermit the Frog", "character": "kermit", "x": -1.6, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 71, "action": "playBanjo", "prop": "Kermit's five-string banjo", "tempo": 112, "dance": true, "vocals": true, "vocalCues": [{ "at": 13.1, "until": 28.66 }, { "at": 43.08, "until": 57.66 }, { "at": 66.06, "until": 70.62 }] }, { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
       { "name": "Miss Piggy", "character": "missPiggy", "x": 0.9, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 71, "action": "sing", "tempo": 112, "vocalCues": [{ "at": 13.1, "until": 28.66 }, { "at": 43.08, "until": 57.66 }] }, { "at": 71, "duration": 3, "action": "curtsy" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
-      { "name": "Gonzo", "character": "gonzo", "x": 3.55, "z": 2.2, "headScale": 1.8, "actions": [{ "at": 0, "duration": 71, "action": "playTrombone", "prop": "Gonzo's comedy trombone", "tempo": 112, "dance": true }, { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }] },
+      { "name": "Gonzo", "character": "gonzo", "x": 3.55, "z": 2.2, "headScale": 1.8, "actions": [
+        { "at": 0, "duration": 57.66, "action": "playTrombone", "prop": "Gonzo's comedy trombone", "tempo": 112, "dance": true },
+        { "at": 57.66, "duration": 1.2, "action": "jump", "height": 0.4 },
+        { "at": 58.86, "duration": 12.14, "action": "playTrombone", "prop": "Gonzo's comedy trombone", "tempo": 112, "dance": true },
+        { "at": 71, "duration": 3, "action": "bow" }, { "at": 74, "duration": 5.005896, "action": "wave" }
+      ] },
       { "name": "Statler", "character": "statler", "type": "cutout", "stickOnly": true, "width": 1.2, "x": 4.55, "y": 4.37, "z": 1, "actions": [{ "at": 0, "duration": 28.66, "action": "nod", "cycles": 6 }, { "at": 28.66, "duration": 2.8, "action": "talk" }, { "at": 31.46, "duration": 1.78, "action": "nod" }, { "at": 33.24, "duration": 2.22, "action": "talk" }, { "at": 35.46, "duration": 35.54, "action": "nod", "cycles": 8 }, { "at": 71, "duration": 8.005896, "action": "wave" }] },
       { "name": "Waldorf", "character": "waldorf", "type": "cutout", "stickOnly": true, "width": 1.2, "x": 5.93, "y": 4.37, "z": 1, "actions": [{ "at": 0, "duration": 31.66, "action": "nod", "cycles": 6 }, { "at": 31.66, "duration": 1, "action": "talk" }, { "at": 32.66, "duration": 2.8, "action": "nod" }, { "at": 35.46, "duration": 3.62, "action": "talk" }, { "at": 39.08, "duration": 31.92, "action": "nod", "cycles": 7 }, { "at": 71, "duration": 8.005896, "action": "wave" }] }
     ],
