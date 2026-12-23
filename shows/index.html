@@ -6,13 +6,18 @@
   <meta name="theme-color" content="#25101a">
   <meta name="description" content="Choose your seat at The Paper Stage. Watch musical revues, puppet adventures, and a little cardboard magic.">
   <title>Now Showing — The Paper Stage</title>
-  <link rel="stylesheet" href="/shows/shows.css">
-  <script type="module" src="/shows/shows.js"></script>
+  <script>
+    const base = document.createElement('base');
+    base.href = new URL(location.pathname.endsWith('/shows') ? `${location.pathname}/` : './', location.href).href;
+    document.head.append(base);
+  </script>
+  <link rel="stylesheet" href="./shows.css">
+  <script type="module" src="./shows.js"></script>
 </head>
 <body>
   <header class="masthead">
-    <div><a class="wordmark" href="/shows" aria-label="The Paper Stage shows"><span class="brand-symbol" aria-hidden="true">✦</span> The Paper Stage</a><div style="font-size:10px;color:var(--muted);margin-top:4px">Copyright © Paul Adams</div></div>
-    <a class="studio-link" href="/">Enter the studio <span aria-hidden="true">↗</span></a>
+    <div><a class="wordmark" href="./" aria-label="The Paper Stage shows"><span class="brand-symbol" aria-hidden="true">✦</span> The Paper Stage</a><div style="font-size:10px;color:var(--muted);margin-top:4px">Copyright © Paul Adams</div></div>
+    <a class="studio-link" href="../">Enter the studio <span aria-hidden="true">↗</span></a>
   </header>
   <main>
     <section class="intro" aria-labelledby="page-title">
@@ -22,33 +27,33 @@
       <div class="programme-heading"><h2>Now showing</h2><span>06 performances · Always a front-row seat</span></div>
     </section>
     <section class="show-grid" aria-label="Available performances">
-      <a class="show-card" href="/?show=muppets" data-script="muppets/muppets.json">
+      <a class="show-card" href="../?show=muppets" data-script="muppets/muppets.json">
         <div class="poster poster-muppets" aria-hidden="true"><span class="poster-top">Live at the Muppet Theatre</span><strong>THE<br>MUPPET<br>SHOW</strong><div class="puppet-lineup" id="muppet-lineup"></div><span class="poster-bottom">It's time to play the music!</span></div>
         <div class="card-details"><div class="card-meta"><span>Musical revue</span><span class="runtime">1 min 19 sec</span></div><h3>The Muppet Show</h3><p>The Electric Mayhem, a full-company dance, and two very opinionated balcony guests.</p><span class="watch-link">Watch the show <span aria-hidden="true">↗</span></span></div>
       </a>
-      <a class="show-card" href="/?show=amy" data-script="amy/valerie.json">
+      <a class="show-card" href="../?show=amy" data-script="amy/valerie.json">
         <div class="poster poster-amy" aria-hidden="true"><span class="poster-top">The Paper Soul Club presents</span><span class="poster-star">✧</span><strong>Amy<br><em>Winehouse</em></strong><span class="song-name">VALERIE</span><span class="poster-bottom">An evening of soul & strings</span></div>
         <div class="card-details"><div class="card-meta"><span>Soul concert</span><span class="runtime">4 min 30 sec</span></div><h3>Amy Winehouse — Valerie</h3><p>A velvet-lit soul club, a vintage microphone, and a band that knows how to swing.</p><span class="watch-link">Watch the show <span aria-hidden="true">↗</span></span></div>
       </a>
-      <a class="show-card" href="/?show=rocketman" data-script="rocketmen/rocketman.json">
+      <a class="show-card" href="../?show=rocketman" data-script="rocketmen/rocketman.json">
         <div class="poster poster-rocket" aria-hidden="true"><span class="poster-top">A cosmic paper revue</span><div class="orbit"></div><span class="rocket-stars">✦ · ✧ · ✦</span><strong>ROCKET<br><em>MAN</em></strong><span class="song-name">ELTON JOHN</span><span class="poster-bottom">From Earth to the stars</span></div>
         <div class="card-details"><div class="card-meta"><span>Cosmic concert</span><span class="runtime">4 min 53 sec</span></div><h3>Elton John — Rocket Man</h3><p>A piano among the stars, orbiting paper planets, and a journey beyond the ordinary.</p><span class="watch-link">Watch the show <span aria-hidden="true">↗</span></span></div>
       </a>
-      <a class="show-card" href="/?show=starwars" data-script="starwars/spotlight.json">
+      <a class="show-card" href="../?show=starwars" data-script="starwars/spotlight.json">
         <div class="poster poster-rebellion" aria-hidden="true"><span class="poster-top">A paper galaxy adventure</span><span class="galaxy-mark">✦</span><strong>A SPARK OF<br><em>REBELLION</em></strong><div class="sabers"></div><span class="poster-bottom">STAR WARS · Six scenes. One rebellion.</span></div>
         <div class="card-details"><div class="card-meta"><span>Space adventure</span><span class="runtime">6 scenes</span></div><h3>Star Wars — A Spark of Rebellion</h3><p>Desert ambushes, daring rescues, and a lightsaber showdown in a handmade galaxy.</p><span class="watch-link">Watch the show <span aria-hidden="true">↗</span></span></div>
       </a>
-      <a class="show-card" href="/?show=rescue" data-script="starwars/rescue.json">
+      <a class="show-card" href="../?show=rescue" data-script="starwars/rescue.json">
         <div class="poster poster-galaxy" aria-hidden="true"><span class="poster-top">Heroes are made of paper, too</span><div class="paper-planet"></div><strong>A PAPER<br><em>GALAXY</em></strong><span class="poster-bottom">STAR WARS · An adventure on strings</span></div>
         <div class="card-details"><div class="card-meta"><span>Puppet adventure</span><span class="runtime">Multi-scene show</span></div><h3>Star Wars — A Paper Galaxy</h3><p>Join familiar heroes for a theatrical rescue through layered, faraway worlds.</p><span class="watch-link">Watch the show <span aria-hidden="true">↗</span></span></div>
       </a>
-      <a class="show-card" href="/?show=demo" data-script="demo.json">
+      <a class="show-card" href="../?show=demo" data-script="demo.json">
         <div class="poster poster-original" aria-hidden="true"><span class="poster-top">The show that started it all</span><span class="storybook-moon">☾</span><strong>A LITTLE<br>SHOW IN<br><em>THREE SCENES</em></strong><span class="poster-bottom">A letter. A lantern. A little magic.</span></div>
         <div class="card-details"><div class="card-meta"><span>Storybook theatre</span><span class="runtime">3 scenes</span></div><h3>The Paper Stage — Original Show</h3><p>Meet the original cast in a charming tale of letters, woodland wonder, and curtain calls.</p><span class="watch-link">Watch the show <span aria-hidden="true">↗</span></span></div>
       </a>
     </section>
-    <section class="house-note"><span aria-hidden="true">✦</span><div><h2>No ticket required.</h2><p>Every performance opens in a full-screen stage view. If your browser pauses the sound, tap the stage to let the music in.</p></div><a href="/">Feeling creative? Visit the studio ↗</a></section>
+    <section class="house-note"><span aria-hidden="true">✦</span><div><h2>No ticket required.</h2><p>Every performance opens in a full-screen stage view. If your browser pauses the sound, tap the stage to let the music in.</p></div><a href="../">Feeling creative? Visit the studio ↗</a></section>
   </main>
-  <footer><a href="/shows">The Paper Stage</a><span>Handmade worlds. String-powered stories.</span><span>Copyright © Paul Adams</span></footer>
+  <footer><a href="./">The Paper Stage</a><span>Handmade worlds. String-powered stories.</span><span>Copyright © Paul Adams</span></footer>
 </body>
 </html>

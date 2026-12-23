@@ -8,7 +8,7 @@ for (const key of ['fozzie', 'kermit', 'missPiggy']) {
 
 // Keep running times aligned with the scripts, including their curtain transitions.
 for (const card of document.querySelectorAll('[data-script]')) {
-  fetch(`/scripts/${card.dataset.script}`).then(response => {
+  fetch(new URL(`../scripts/${card.dataset.script}`, import.meta.url)).then(response => {
     if (!response.ok) throw new Error('Show unavailable');
     return response.json();
   }).then(script => {
