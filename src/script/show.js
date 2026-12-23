@@ -13,6 +13,8 @@ const POSE_ACTIONS = new Set([
   'collapse', 'lieDown', 'sitDown', 'crouchDown', 'standUp',
   'nod', 'wave', 'turnLeft', 'turnRight', 'jump',
   'talk', 'dance', 'sing', 'soulDance', 'bow', 'curtsy',
+  'jacksonDance', 'hatWork',
+  'livingPortrait',
   'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait',
   'playDrums', 'playBass', 'playGuitar', 'playKeys', 'playBanjo', 'playSaxophone', 'playTrumpet', 'playTrombone'
 ]);
@@ -343,7 +345,9 @@ export class ShowDirector {
   }
 
   makeContext() {
+    const director = this;
     return {
+      get sceneTime() { return director.sceneTime; },
       actors: this.actors,
       props: this.props,
       getActor: (name) => this.findActor(name),
@@ -600,20 +604,21 @@ export class ShowDirector {
           visible = false;
           facing = side;
         }
-      } else if (action.action === 'walkTo' || action.action === 'runTo') {
+      } else if (action.action === 'walkTo' || action.action === 'runTo' || action.action === 'moonwalk') {
         const startX = x, startZ = z;
         const endX = action.x != null ? action.x : startX;
         const endZ = action.z != null ? action.z : startZ;
         if (t < end) {
-          activeMotion = { action, local: t - action.at, data: { startX, startZ, endX, endZ, baseY: y } };
+          activeMotion = { action, local: t - action.at, data: { startX, startZ, endX, endZ, baseY: y, rootX: startX, rootZ: startZ } };
           activePose = null;
-          x = lerp(startX, endX, k);
+          x = lerp(startX, endX, action.action === 'moonwalk' ? u : k);
           z = lerp(startZ, endZ, k);
         } else {
           x = endX;
           z = endZ;
         }
-        if (endX > startX + 0.001) facing = 1;
+        if (action.action === 'moonwalk') facing = action.facing === 'left' ? -1 : 1;
+        else if (endX > startX + 0.001) facing = 1;
         else if (endX < startX - 0.001) facing = -1;
       } else if (action.action === 'flyTo') {
         const startX = x, startY = y, startZ = z;

@@ -116,6 +116,8 @@ const DEFAULT_DURATIONS = {
   talk: 3.5, dance: 4, bow: 2.2, curtsy: 2.2,
   giveTo: 2.4, pickUp: 2.2, clap: 2.4, cheer: 2.2, shrug: 1.6,
   point: 1.8, lookAt: 1.2, wait: 1, duel: 6, sing: 8, soulDance: 8,
+  jacksonDance: 8, moonwalk: 4, hatWork: 4,
+  livingPortrait: 8,
   playDrums: 8, playBass: 8, playGuitar: 8, playKeys: 8, playBanjo: 8, playSaxophone: 8, playTrumpet: 8, playTrombone: 8, shoot: 3, charge: 2
 };
 
@@ -162,6 +164,10 @@ const NAME_ALIASES = {
   sing: 'sing',
   singing: 'sing',
   souldance: 'soulDance',
+  jacksondance: 'jacksonDance',
+  moonwalk: 'moonwalk',
+  hatwork: 'hatWork',
+  livingportrait: 'livingPortrait',
   playdrums: 'playDrums',
   playbass: 'playBass',
   playguitar: 'playGuitar',
@@ -244,6 +250,8 @@ export const SUPPORTED_ACTIONS = [
   'collapse', 'lieDown', 'sitDown', 'crouchDown', 'standUp',
   'nod', 'wave', 'turnLeft', 'turnRight', 'jump',
   'talk', 'dance', 'sing', 'soulDance', 'bow', 'curtsy',
+  'jacksonDance', 'moonwalk', 'hatWork',
+  'livingPortrait',
   'giveTo', 'pickUp', 'clap', 'cheer', 'shrug', 'point', 'lookAt', 'wait', 'duel',
   'playDrums', 'playBass', 'playGuitar', 'playKeys', 'playBanjo', 'playSaxophone', 'playTrumpet', 'playTrombone', 'shoot', 'charge'
 ];
@@ -457,7 +465,103 @@ function musicianHandler(role) {
   };
 }
 
+// Beat-locked Jackson phrases: heel/toe isolation, sharp accents and a detachable hat.
+function jacksonHandler(mode) {
+  return {
+    init(c, p) { initStationary(c, p); c.hold = true; },
+    update(c, p, u) {
+      if (!p.limbed) return;
+      const a = p.a, o = baseOffsets();
+      const beats = c.t * (c.spec.tempo ?? 117) / 60, beat = beats * TAU;
+      const phrase = c.spec.routine ?? ['step', 'kick', 'isolate', 'spin', 'toe', 'slide'][Math.floor(beats / 8) % 6];
+      let rootX = c.data.rootX, rootY = 0.88;
+      const sway = Math.sin(beat / 2), pulse = Math.max(0, Math.sin(beat));
+      o.handL = [-0.22, -0.02]; o.elbowL = [-0.49, 0.23];
+      o.handR = [0.3, 0.18]; o.elbowR = [0.53, 0.38];
+      o.chest[0] = sway * 0.04; o.neck[0] = sway * 0.07; o.head[0] = sway * 0.11;
+      if (mode === 'moonwalk' || phrase === 'slide') {
+        // Face forward while translating backwards; the flat foot glides as the opposite heel rises.
+        rootX = mode === 'moonwalk' ? lerp(c.data.rootX, c.spec.x ?? c.data.rootX - 2.5, u) : c.data.rootX - Math.sin(beats * TAU / 16) * 0.55;
+        a.facing = c.spec.facing === 'left' ? -1 : 1;
+        rootY = 0.87;
+        for (const [side, sign] of [['L', 1], ['R', -1]]) {
+          const glide = sway * sign, raised = Math.max(0, glide);
+          o[`foot${side}`] = [sign * 0.16 + glide * 0.31, -0.79 + raised * 0.15];
+          o[`knee${side}`] = [sign * 0.16 + glide * 0.14, -0.42 + raised * 0.10];
+        }
+        o.head[0] = 0.1; o.handR = [0.36, 0.77]; o.elbowR = [0.59, 0.58];
+        a.hatPose = { anchor: 'head', angle: -0.17 };
+      } else {
+        rootX += sway * (phrase === 'step' ? 0.27 : 0.09);
+        for (const [side, sign] of [['L', -1], ['R', 1]]) {
+          const step = Math.max(0, sway * sign);
+          o[`knee${side}`] = [sign * (0.19 + step * 0.13), -0.42 + step * 0.12];
+          o[`foot${side}`] = [sign * 0.22 - sway * 0.16, -0.79 + step * 0.075];
+        }
+        if (phrase === 'kick') {
+          const kick = Math.max(0, Math.sin(beat / 2));
+          o.kneeR = [0.23 + kick * 0.12, -0.4 + kick * 0.22]; o.footR = [0.2 + kick * 0.52, -0.79 + kick * 0.4];
+          o.handR = [0.53 + kick * 0.19, 0.42 + kick * 0.17]; o.elbowR = [0.55, 0.54];
+        } else if (phrase === 'isolate') {
+          const snap = Math.tanh(Math.sin(beat / 2) * 5);
+          o.chest[0] = snap * 0.12; o.head[0] = -snap * 0.10;
+          o.shoulderL[1] += pulse * 0.09; o.shoulderR[1] -= pulse * 0.06;
+          o.handR = [0.6 + snap * 0.11, 0.5]; o.elbowR = [0.52, 0.6]; rootY -= pulse * 0.08;
+        } else if (phrase === 'spin') {
+          const rotation = smoothstep(0.5, 3.5, beats % 8) * TAU * 2;
+          a.spinScale = Math.cos(rotation);
+          o.handR = [0.22, 0.82]; o.elbowR = [0.48, 0.56]; o.handL = [-0.28, 0.28];
+          o.footL = [-0.09, -0.75]; o.footR = [0.09, -0.75]; rootY += 0.04;
+        } else if (phrase === 'toe') {
+          const rise = smoothstep(0, 1, beats % 8) * (1 - smoothstep(5, 7, beats % 8));
+          rootY += rise * 0.16; o.footL = [-0.12, -0.79]; o.footR = [0.12, -0.79];
+          o.kneeL = [-0.16, -0.39]; o.kneeR = [0.16, -0.39];
+          o.head[1] -= rise * 0.08; o.handR = [0.27, 0.8]; o.elbowR = [0.51, 0.58];
+        } else {
+          o.handR = [0.44 + sway * 0.15, 0.33 + pulse * 0.26];
+          o.elbowR = [0.51, 0.42 + pulse * 0.12];
+        }
+      }
+      if (mode === 'hat') {
+        const routine = c.spec.routine ?? 'tip', k = smoothstep(0, 0.2, u) * (1 - smoothstep(0.8, 1, u));
+        if (routine === 'tip') {
+          o.handR = [0.31, 0.83]; o.elbowR = [0.54, 0.6]; o.head[1] -= k * 0.08;
+          a.hatPose = { anchor: 'head', x: k * 0.05, y: -k * 0.06, angle: -0.09 - k * 0.32 };
+        } else {
+          const sweep = Math.sin(u * TAU);
+          const lift = routine === 'toss' ? Math.sin(Math.PI * u) : 0;
+          o.handR = [0.3 + k * (routine === 'toss' ? 0.12 : 0.34), 0.82 - k * 0.4 + lift * 0.15];
+          o.elbowR = [0.55, 0.58];
+          a.hatPose = { anchor: 'hand', x: 0.08 * k, y: lift * 0.95, angle: routine === 'toss' ? u * TAU * 3 : sweep * 1.25 };
+          // Land the catch and replace the fedora on the head in the closing beat.
+          if (u > 0.92 || u < 0.04) a.hatPose = { anchor: 'head', angle: -0.09 };
+          o.head[0] += k * 0.08; rootY -= k * 0.05;
+        }
+      }
+      a.jigX = a.targetX = rootX;
+      p.pose(c, o, { rootX, rootY, strength: 0.34 });
+      const time = c.spec.at + c.t;
+      a.singing = c.spec.vocals !== false && (c.spec.vocalCues ?? []).some(q => time >= q.at && time < q.until);
+    }
+  };
+}
+
 const handlers = {
+  livingPortrait: {
+    init(c, p) { initStationary(c, p); c.hold = true; },
+    update(c, p) {
+      if (p.limbed) return;
+      const time = p.ctx.sceneTime ?? c.spec.at + c.t;
+      const local = Math.max(0, time - c.spec.at);
+      const alive = smoothstep(0, 2, local) * (1 - smoothstep(c.duration - 2, c.duration, local));
+      const singing = (c.spec.vocalCues ?? []).some(q => time >= q.at && time < q.until);
+      p.a.portraitPose = { time, alive, singing };
+      p.cutoutPose(c, { x: c.data.rootX, y: c.data.baseY + Math.sin(local * 1.2) * alive * 0.015, angle: Math.sin(local * 0.72) * alive * 0.006, strength: 0.35 });
+    }
+  },
+  jacksonDance: jacksonHandler('dance'),
+  moonwalk: jacksonHandler('moonwalk'),
+  hatWork: jacksonHandler('hat'),
   playDrums: musicianHandler('drums'),
   playBass: musicianHandler('bass'),
   playGuitar: musicianHandler('guitar'),
@@ -763,6 +867,9 @@ export class ActionPerformer {
     const a = this.a;
     a.singing = false;
     a.playingInstrument = null;
+    a.hatPose = null;
+    a.spinScale = null;
+    a.portraitPose = null;
     a.scriptedMoving = false;
     a.scriptedMoveDir = 0;
     a.gaitRate = 8.4;

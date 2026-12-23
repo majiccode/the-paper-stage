@@ -12,7 +12,7 @@ Open `http://127.0.0.1:4173/`. To choose another port, use `PORT=4180 npm run de
 
 ## Presentation links
 
-Visit **`/shows`** for the theatre programme: six illustrated show cards with running times and direct presentation links. The page also links to the interactive studio.
+Visit **`/shows`** for the theatre programme: eight illustrated show cards with running times and direct presentation links. The page also links to the interactive studio.
 
 Open a show with no controls and an edge-to-edge stage:
 
@@ -21,6 +21,8 @@ Open a show with no controls and an edge-to-edge stage:
 - `/?show=demo` — the original show.
 - `/?show=amy` or `/?show=valerie` — Amy Winehouse, live at the Paper Soul Club.
 - `/?show=rocketman` — Elton John, Rocket Man, a cosmic paper revue.
+- `/?show=jacko` (also `billiejean`, `billyjean`, or `jackson`) — Michael Jackson, Billie Jean, in Chicago after midnight.
+- `/?show=madonna` (also `monalisa`) — Mona Lisa comes to life singing Like a Virgin.
 - `/?show=starwars/spotlight.json` — a specific file under `scripts/`.
 
 Presentation mode hides all UI, disables puppet manipulation, crops the stage to cover the viewport without borders, and plays once through the final curtain close even if the script normally loops. Query links also work on static hosting; `/show=...` links require the included server's route or an equivalent hosting rewrite. The normal Fullscreen button uses the same borderless stage framing. Browser-native fullscreen still requires a user gesture; URL presentation already fills the browser viewport.
@@ -80,6 +82,20 @@ Elton's enlarged `headScale: 2` portrait has auburn swept hair, blue rhinestone 
 Five scenery depths provide a star cloth, painted nebula ribbons, Earth/Saturn orbital flats, a cratered lunar horizon with launch gantries, and silver-star wings. Ruby and Pearl sing backing vocals beside a drummer, bassist and guitarist. Four additional marionettes make thirteen timed crossings carrying oversized wooden-stick rocket, Earth, ringed-planet and spaceman cutouts; `carryHigh: true` raises the carrying arm during walking entrances and exits, and prop `carryOffsetY` places its artwork above the gripping hand. Scenery and prop artwork are in `src/scene/scenery/rocketman.js` and `src/scene/props/rocketman.js`.
 
 The 49 lyric boards preserve the supplied transcription in `assets/lyrics/rocketman.txt`, including its recognition errors, and use its segment/word timestamps. Audio-clock synchronization keeps the boards, singing and parade aligned with the recording. The long opening segment and two repeated outro segments are split into shorter boards using word boundaries.
+
+### Michael Jackson — Billie Jean
+
+`scripts/jacko/billyjean.json` stages the complete 295.83-second recording in a 307-second scene (5:11 including curtains). Five alternating-wing scenery flats create Chicago in 1927: a midnight skyline, brick hotel and fire escape, speakeasy and elevated railway, Art Deco velvet portals, and street-lamp/railing foreground. A standing mirror sits at centre stage, with a fringed standing lamp and telephone/candle table to either side.
+
+The music begins under an empty centre special. Jacko enters from the left at 4 seconds, waits on the left, and the stage blacks out at 9 seconds. His followspot snaps on at 11 seconds; he walks to centre, then moonwalks backwards at 16 seconds. Beat-locked choreography at 117 BPM develops through kicks, shoulder/chest isolations, step-touches, spins, toe stands and repeated moonwalks, with fedora tips, sweeps and airborne spinning toss/catches. A final bow, hat salute, applause and blackout follow the recording.
+
+Reusable actor `jacko` has a custom curly-haired Michael Jackson portrait, sequined black jacket over an ivory shirt, cropped trousers, white socks, black loafers and one glitter glove. The fedora is an independently animated actor accessory. `jacksonDance` accepts `routine: "step" | "kick" | "isolate" | "spin" | "toe" | "slide"`; omitting it cycles phrases. `moonwalk` accepts destination `x` and optional `facing`. `hatWork` accepts `routine: "tip" | "sweep" | "toss"`. All accept `tempo` and timed `vocalCues`. The scene’s `lyrics` path loads the supplied timestamped transcription into lyric boards and vocal cues when the show is loaded; its text is preserved. Artwork lives in `src/actors/jacko.js`, `src/scene/scenery/chicago.js` and `src/scene/props/chicago.js`.
+
+### Madonna — Mona Lisa Comes to Life
+
+`scripts/madonna/madonna.json` places the supplied Mona Lisa photograph in a gilded cardboard frame, suspended on two strings. The painting lowers from above the stage over six seconds and settles for two seconds under a followspot. At scene time 8, the complete 229.63-second `assets/madonna.mp3` begins. The `livingPortrait` action gently awakens the face: singing lips, teeth/tongue detail, periodic blinks, gaze shifts and eyebrow expressions are composited into the original image. Vocal windows come from `assets/lyrics/madonna.txt`; `lyricBoards: false` keeps the painting unobstructed. The portrait returns to its original smile as the recording ends, followed by a blackout and curtain close. Total running time including curtains is approximately 4:04.
+
+The photograph is bundled as `assets/monalisa.jpg`, downloaded from https://cdn.mos.cms.futurecdn.net/44kXT82VEHfqTG6uQ9kHVh.jpg. Portrait artwork and animation live in `src/actors/monalisa.js`; three scenery depths create a midnight gallery with wall panels, gilded columns, sconces, burgundy drapes and velvet ropes. Reusable cutout actor `monalisa` is available in the cast library and editor. `livingPortrait` accepts scene-relative `vocalCues: [{ at, until }]`; it holds the suspended painting and fades facial animation back to the original image at the action end. Portrait animation follows the scene clock and freezes when paused.
 
 ### Reusable soul-revue cast
 

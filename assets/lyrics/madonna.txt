@@ -1,0 +1,1732 @@
+{
+  "audio": "assets/madonna.mp3",
+  "model": "small.en",
+  "duration": 229.63375,
+  "segments": [
+    {
+      "start": 21.519999999999996,
+      "end": 28.38,
+      "text": "I made it through the wilderness Somehow I made it through",
+      "words": [
+        {
+          "start": 21.519999999999996,
+          "end": 22.36,
+          "word": "I",
+          "probability": 0.09774244576692581
+        },
+        {
+          "start": 22.36,
+          "end": 22.78,
+          "word": "made",
+          "probability": 0.8417656421661377
+        },
+        {
+          "start": 22.78,
+          "end": 23.02,
+          "word": "it",
+          "probability": 0.9933640956878662
+        },
+        {
+          "start": 23.02,
+          "end": 23.42,
+          "word": "through",
+          "probability": 0.9734935760498047
+        },
+        {
+          "start": 23.42,
+          "end": 24.48,
+          "word": "the",
+          "probability": 0.8906994462013245
+        },
+        {
+          "start": 24.48,
+          "end": 24.6,
+          "word": "wilderness",
+          "probability": 0.9971043467521667
+        },
+        {
+          "start": 24.6,
+          "end": 26.52,
+          "word": "Somehow",
+          "probability": 0.9472373723983765
+        },
+        {
+          "start": 26.52,
+          "end": 27.02,
+          "word": "I",
+          "probability": 0.9314132928848267
+        },
+        {
+          "start": 27.02,
+          "end": 27.38,
+          "word": "made",
+          "probability": 0.9922061562538147
+        },
+        {
+          "start": 27.38,
+          "end": 27.78,
+          "word": "it",
+          "probability": 0.9987127780914307
+        },
+        {
+          "start": 27.78,
+          "end": 28.38,
+          "word": "through",
+          "probability": 0.9846269488334656
+        }
+      ]
+    },
+    {
+      "start": 30.78,
+      "end": 36.58,
+      "text": "You didn't know how lost I was until I found you",
+      "words": [
+        {
+          "start": 30.78,
+          "end": 31.78,
+          "word": "You",
+          "probability": 0.0546390563249588
+        },
+        {
+          "start": 31.78,
+          "end": 31.96,
+          "word": "didn't",
+          "probability": 0.49679955875035375
+        },
+        {
+          "start": 31.96,
+          "end": 32.32,
+          "word": "know",
+          "probability": 0.9734987020492554
+        },
+        {
+          "start": 32.32,
+          "end": 32.62,
+          "word": "how",
+          "probability": 0.983630359172821
+        },
+        {
+          "start": 32.62,
+          "end": 33.2,
+          "word": "lost",
+          "probability": 0.8987923860549927
+        },
+        {
+          "start": 33.2,
+          "end": 33.62,
+          "word": "I",
+          "probability": 0.9916790127754211
+        },
+        {
+          "start": 33.62,
+          "end": 34.1,
+          "word": "was",
+          "probability": 0.999437153339386
+        },
+        {
+          "start": 34.1,
+          "end": 34.7,
+          "word": "until",
+          "probability": 0.8742096424102783
+        },
+        {
+          "start": 34.7,
+          "end": 35.08,
+          "word": "I",
+          "probability": 0.9924170970916748
+        },
+        {
+          "start": 35.08,
+          "end": 35.62,
+          "word": "found",
+          "probability": 0.9941476583480835
+        },
+        {
+          "start": 35.62,
+          "end": 36.58,
+          "word": "you",
+          "probability": 0.9937777519226074
+        }
+      ]
+    },
+    {
+      "start": 37.379999999999995,
+      "end": 43.52,
+      "text": "I would be incomplete, I've been had",
+      "words": [
+        {
+          "start": 37.379999999999995,
+          "end": 38.52,
+          "word": "I",
+          "probability": 0.6545534729957581
+        },
+        {
+          "start": 38.52,
+          "end": 38.74,
+          "word": "would",
+          "probability": 0.5611146092414856
+        },
+        {
+          "start": 38.74,
+          "end": 39.48,
+          "word": "be",
+          "probability": 0.8735107779502869
+        },
+        {
+          "start": 39.48,
+          "end": 40.98,
+          "word": "incomplete,",
+          "probability": 0.9236010313034058
+        },
+        {
+          "start": 42.54,
+          "end": 42.68,
+          "word": "I've",
+          "probability": 0.7664034962654114
+        },
+        {
+          "start": 42.68,
+          "end": 42.82,
+          "word": "been",
+          "probability": 0.9993341565132141
+        },
+        {
+          "start": 42.82,
+          "end": 43.52,
+          "word": "had",
+          "probability": 0.289007306098938
+        }
+      ]
+    },
+    {
+      "start": 43.52,
+      "end": 48.94,
+      "text": "I was sad and blue, but you made me feel",
+      "words": [
+        {
+          "start": 43.52,
+          "end": 44.58,
+          "word": "I",
+          "probability": 0.6170213222503662
+        },
+        {
+          "start": 44.58,
+          "end": 44.8,
+          "word": "was",
+          "probability": 0.6022176742553711
+        },
+        {
+          "start": 44.8,
+          "end": 45.28,
+          "word": "sad",
+          "probability": 0.9922711849212646
+        },
+        {
+          "start": 45.28,
+          "end": 45.7,
+          "word": "and",
+          "probability": 0.6945585012435913
+        },
+        {
+          "start": 45.7,
+          "end": 46.28,
+          "word": "blue,",
+          "probability": 0.5663000345230103
+        },
+        {
+          "start": 46.58,
+          "end": 46.8,
+          "word": "but",
+          "probability": 0.9396339058876038
+        },
+        {
+          "start": 46.8,
+          "end": 47.02,
+          "word": "you",
+          "probability": 0.9845186471939087
+        },
+        {
+          "start": 47.02,
+          "end": 47.36,
+          "word": "made",
+          "probability": 0.9722592234611511
+        },
+        {
+          "start": 47.36,
+          "end": 47.86,
+          "word": "me",
+          "probability": 0.9987159967422485
+        },
+        {
+          "start": 47.86,
+          "end": 48.94,
+          "word": "feel",
+          "probability": 0.9937834739685059
+        }
+      ]
+    },
+    {
+      "start": 48.94,
+      "end": 56.06,
+      "text": "Yeah, you made me feel shiny and new",
+      "words": [
+        {
+          "start": 48.94,
+          "end": 50.88,
+          "word": "Yeah,",
+          "probability": 0.6859391927719116
+        },
+        {
+          "start": 51.08,
+          "end": 51.12,
+          "word": "you",
+          "probability": 0.9935331344604492
+        },
+        {
+          "start": 51.12,
+          "end": 51.9,
+          "word": "made",
+          "probability": 0.99042809009552
+        },
+        {
+          "start": 51.9,
+          "end": 52.72,
+          "word": "me",
+          "probability": 0.9902836680412292
+        },
+        {
+          "start": 52.72,
+          "end": 53.68,
+          "word": "feel",
+          "probability": 0.9991980195045471
+        },
+        {
+          "start": 53.68,
+          "end": 54.46,
+          "word": "shiny",
+          "probability": 0.5488985180854797
+        },
+        {
+          "start": 54.46,
+          "end": 54.94,
+          "word": "and",
+          "probability": 0.9944645762443542
+        },
+        {
+          "start": 54.94,
+          "end": 56.06,
+          "word": "new",
+          "probability": 0.9863067269325256
+        }
+      ]
+    },
+    {
+      "start": 56.06,
+      "end": 58.36,
+      "text": "Oh, oh, oh, oh, oh",
+      "words": [
+        {
+          "start": 56.06,
+          "end": 56.06,
+          "word": "Oh,",
+          "probability": 0.12108732014894485
+        },
+        {
+          "start": 56.06,
+          "end": 56.2,
+          "word": "oh,",
+          "probability": 0.308416485786438
+        },
+        {
+          "start": 56.2,
+          "end": 57.76,
+          "word": "oh,",
+          "probability": 0.8627261519432068
+        },
+        {
+          "start": 57.76,
+          "end": 58.28,
+          "word": "oh,",
+          "probability": 0.8149183392524719
+        },
+        {
+          "start": 58.36,
+          "end": 58.36,
+          "word": "oh",
+          "probability": 0.7834926843643188
+        }
+      ]
+    },
+    {
+      "start": 58.36,
+      "end": 60.14,
+      "text": "She looked like a virgin",
+      "words": [
+        {
+          "start": 58.36,
+          "end": 58.38,
+          "word": "She",
+          "probability": 0.01939665898680687
+        },
+        {
+          "start": 58.38,
+          "end": 58.58,
+          "word": "looked",
+          "probability": 0.13293041288852692
+        },
+        {
+          "start": 58.58,
+          "end": 59.0,
+          "word": "like",
+          "probability": 0.9906591176986694
+        },
+        {
+          "start": 59.0,
+          "end": 59.32,
+          "word": "a",
+          "probability": 0.9975681900978088
+        },
+        {
+          "start": 59.32,
+          "end": 60.14,
+          "word": "virgin",
+          "probability": 0.9770645499229431
+        }
+      ]
+    },
+    {
+      "start": 61.739999999999995,
+      "end": 65.24,
+      "text": "Touched for the very first time",
+      "words": [
+        {
+          "start": 61.739999999999995,
+          "end": 62.62,
+          "word": "Touched",
+          "probability": 0.893921285867691
+        },
+        {
+          "start": 62.62,
+          "end": 62.96,
+          "word": "for",
+          "probability": 0.9865533709526062
+        },
+        {
+          "start": 62.96,
+          "end": 63.18,
+          "word": "the",
+          "probability": 0.9966080188751221
+        },
+        {
+          "start": 63.18,
+          "end": 63.6,
+          "word": "very",
+          "probability": 0.9961320161819458
+        },
+        {
+          "start": 63.6,
+          "end": 64.04,
+          "word": "first",
+          "probability": 0.9963884353637695
+        },
+        {
+          "start": 64.04,
+          "end": 65.24,
+          "word": "time",
+          "probability": 0.9991346001625061
+        }
+      ]
+    },
+    {
+      "start": 66.06,
+      "end": 69.2,
+      "text": "Like a virgin",
+      "words": [
+        {
+          "start": 66.06,
+          "end": 66.92,
+          "word": "Like",
+          "probability": 0.9036654233932495
+        },
+        {
+          "start": 66.92,
+          "end": 67.22,
+          "word": "a",
+          "probability": 0.9992892742156982
+        },
+        {
+          "start": 67.22,
+          "end": 69.2,
+          "word": "virgin",
+          "probability": 0.9991470575332642
+        }
+      ]
+    },
+    {
+      "start": 70.06,
+      "end": 72.26,
+      "text": "When your heart beats",
+      "words": [
+        {
+          "start": 70.06,
+          "end": 70.88,
+          "word": "When",
+          "probability": 0.9004479050636292
+        },
+        {
+          "start": 70.88,
+          "end": 71.1,
+          "word": "your",
+          "probability": 0.968841552734375
+        },
+        {
+          "start": 71.1,
+          "end": 71.62,
+          "word": "heart",
+          "probability": 0.9673361778259277
+        },
+        {
+          "start": 71.62,
+          "end": 72.26,
+          "word": "beats",
+          "probability": 0.6489061713218689
+        }
+      ]
+    },
+    {
+      "start": 72.26,
+      "end": 74.4,
+      "text": "Next to mine",
+      "words": [
+        {
+          "start": 72.26,
+          "end": 73.4,
+          "word": "Next",
+          "probability": 0.7807771563529968
+        },
+        {
+          "start": 73.4,
+          "end": 73.82,
+          "word": "to",
+          "probability": 0.998137354850769
+        },
+        {
+          "start": 73.82,
+          "end": 74.4,
+          "word": "mine",
+          "probability": 0.9971363544464111
+        }
+      ]
+    },
+    {
+      "start": 74.4,
+      "end": 77.12,
+      "text": "Gonna give you all my love, boy",
+      "words": [
+        {
+          "start": 74.4,
+          "end": 74.64,
+          "word": "Gonna",
+          "probability": 0.7406581789255142
+        },
+        {
+          "start": 74.64,
+          "end": 74.94,
+          "word": "give",
+          "probability": 0.9901372194290161
+        },
+        {
+          "start": 74.94,
+          "end": 75.12,
+          "word": "you",
+          "probability": 0.9135881066322327
+        },
+        {
+          "start": 75.12,
+          "end": 75.62,
+          "word": "all",
+          "probability": 0.9909151196479797
+        },
+        {
+          "start": 75.62,
+          "end": 75.94,
+          "word": "my",
+          "probability": 0.9874103665351868
+        },
+        {
+          "start": 75.94,
+          "end": 76.38,
+          "word": "love,",
+          "probability": 0.9811238646507263
+        },
+        {
+          "start": 76.38,
+          "end": 77.12,
+          "word": "boy",
+          "probability": 0.5710662007331848
+        }
+      ]
+    },
+    {
+      "start": 78.06,
+      "end": 81.74,
+      "text": "My fear is fading fast",
+      "words": [
+        {
+          "start": 78.06,
+          "end": 78.64,
+          "word": "My",
+          "probability": 0.9785691499710083
+        },
+        {
+          "start": 78.64,
+          "end": 79.02,
+          "word": "fear",
+          "probability": 0.8895513415336609
+        },
+        {
+          "start": 79.02,
+          "end": 79.24,
+          "word": "is",
+          "probability": 0.8712058663368225
+        },
+        {
+          "start": 79.24,
+          "end": 79.78,
+          "word": "fading",
+          "probability": 0.4532020688056946
+        },
+        {
+          "start": 79.78,
+          "end": 81.74,
+          "word": "fast",
+          "probability": 0.33203762769699097
+        }
+      ]
+    },
+    {
+      "start": 89.68,
+      "end": 100.7,
+      "text": "You're so fine, and your mind makes you strong Yeah, you make me full, cause you love that all",
+      "words": [
+        {
+          "start": 89.68,
+          "end": 90.68,
+          "word": "You're",
+          "probability": 0.30400678887963295
+        },
+        {
+          "start": 90.68,
+          "end": 90.84,
+          "word": "so",
+          "probability": 0.8866344094276428
+        },
+        {
+          "start": 90.84,
+          "end": 91.72,
+          "word": "fine,",
+          "probability": 0.865226686000824
+        },
+        {
+          "start": 91.72,
+          "end": 92.68,
+          "word": "and",
+          "probability": 0.8675046563148499
+        },
+        {
+          "start": 92.68,
+          "end": 92.88,
+          "word": "your",
+          "probability": 0.7226825952529907
+        },
+        {
+          "start": 92.88,
+          "end": 93.52,
+          "word": "mind",
+          "probability": 0.9851813316345215
+        },
+        {
+          "start": 93.52,
+          "end": 94.66,
+          "word": "makes",
+          "probability": 0.23259590566158295
+        },
+        {
+          "start": 94.66,
+          "end": 94.96,
+          "word": "you",
+          "probability": 0.5916669368743896
+        },
+        {
+          "start": 94.96,
+          "end": 95.8,
+          "word": "strong",
+          "probability": 0.9461876153945923
+        },
+        {
+          "start": 95.8,
+          "end": 96.72,
+          "word": "Yeah,",
+          "probability": 0.4912084937095642
+        },
+        {
+          "start": 96.86,
+          "end": 96.92,
+          "word": "you",
+          "probability": 0.9854509830474854
+        },
+        {
+          "start": 96.92,
+          "end": 97.34,
+          "word": "make",
+          "probability": 0.8697527647018433
+        },
+        {
+          "start": 97.34,
+          "end": 97.84,
+          "word": "me",
+          "probability": 0.993527352809906
+        },
+        {
+          "start": 97.84,
+          "end": 98.56,
+          "word": "full,",
+          "probability": 0.24283207952976227
+        },
+        {
+          "start": 98.8,
+          "end": 99.0,
+          "word": "cause",
+          "probability": 0.23240581154823303
+        },
+        {
+          "start": 99.0,
+          "end": 99.26,
+          "word": "you",
+          "probability": 0.9079237580299377
+        },
+        {
+          "start": 99.26,
+          "end": 99.46,
+          "word": "love",
+          "probability": 0.5802223086357117
+        },
+        {
+          "start": 99.46,
+          "end": 99.98,
+          "word": "that",
+          "probability": 0.5234247446060181
+        },
+        {
+          "start": 99.98,
+          "end": 100.7,
+          "word": "all",
+          "probability": 0.709095299243927
+        }
+      ]
+    },
+    {
+      "start": 100.7,
+      "end": 109.26,
+      "text": "Yeah, you're not that hard, what's scared and cold",
+      "words": [
+        {
+          "start": 100.7,
+          "end": 102.86,
+          "word": "Yeah,",
+          "probability": 0.037361990660429
+        },
+        {
+          "start": 102.88,
+          "end": 103.3,
+          "word": "you're",
+          "probability": 0.7009789943695068
+        },
+        {
+          "start": 103.3,
+          "end": 103.46,
+          "word": "not",
+          "probability": 0.4012499749660492
+        },
+        {
+          "start": 103.46,
+          "end": 104.02,
+          "word": "that",
+          "probability": 0.37423720955848694
+        },
+        {
+          "start": 104.02,
+          "end": 104.74,
+          "word": "hard,",
+          "probability": 0.4627133011817932
+        },
+        {
+          "start": 104.74,
+          "end": 106.22,
+          "word": "what's",
+          "probability": 0.5523881316184998
+        },
+        {
+          "start": 106.22,
+          "end": 106.7,
+          "word": "scared",
+          "probability": 0.10568863898515701
+        },
+        {
+          "start": 106.7,
+          "end": 107.0,
+          "word": "and",
+          "probability": 0.7157008647918701
+        },
+        {
+          "start": 107.0,
+          "end": 109.26,
+          "word": "cold",
+          "probability": 0.9948365688323975
+        }
+      ]
+    },
+    {
+      "start": 109.26,
+      "end": 113.28,
+      "text": "Like a virgin, hey",
+      "words": [
+        {
+          "start": 109.26,
+          "end": 111.02,
+          "word": "Like",
+          "probability": 0.21555058658123016
+        },
+        {
+          "start": 111.02,
+          "end": 111.34,
+          "word": "a",
+          "probability": 0.9541356563568115
+        },
+        {
+          "start": 111.34,
+          "end": 112.28,
+          "word": "virgin,",
+          "probability": 0.9759421348571777
+        },
+        {
+          "start": 112.28,
+          "end": 113.28,
+          "word": "hey",
+          "probability": 0.43736836314201355
+        }
+      ]
+    },
+    {
+      "start": 113.28,
+      "end": 117.5,
+      "text": "Touched for the very first time",
+      "words": [
+        {
+          "start": 113.28,
+          "end": 114.76,
+          "word": "Touched",
+          "probability": 0.5087260799482465
+        },
+        {
+          "start": 114.76,
+          "end": 115.08,
+          "word": "for",
+          "probability": 0.9840192794799805
+        },
+        {
+          "start": 115.08,
+          "end": 115.36,
+          "word": "the",
+          "probability": 0.9834017753601074
+        },
+        {
+          "start": 115.36,
+          "end": 115.76,
+          "word": "very",
+          "probability": 0.9973106384277344
+        },
+        {
+          "start": 115.76,
+          "end": 116.18,
+          "word": "first",
+          "probability": 0.995741605758667
+        },
+        {
+          "start": 116.18,
+          "end": 117.5,
+          "word": "time",
+          "probability": 0.9988356232643127
+        }
+      ]
+    },
+    {
+      "start": 117.5,
+      "end": 121.46,
+      "text": "Like a virgin",
+      "words": [
+        {
+          "start": 117.5,
+          "end": 119.1,
+          "word": "Like",
+          "probability": 0.9750750660896301
+        },
+        {
+          "start": 119.1,
+          "end": 119.38,
+          "word": "a",
+          "probability": 0.9972710013389587
+        },
+        {
+          "start": 119.38,
+          "end": 121.46,
+          "word": "virgin",
+          "probability": 0.999180018901825
+        }
+      ]
+    },
+    {
+      "start": 121.46,
+      "end": 124.18,
+      "text": "With your heartbeat",
+      "words": [
+        {
+          "start": 121.46,
+          "end": 123.02,
+          "word": "With",
+          "probability": 0.6616528630256653
+        },
+        {
+          "start": 123.02,
+          "end": 123.32,
+          "word": "your",
+          "probability": 0.9896582961082458
+        },
+        {
+          "start": 123.32,
+          "end": 124.18,
+          "word": "heartbeat",
+          "probability": 0.8966691493988037
+        }
+      ]
+    },
+    {
+      "start": 124.18,
+      "end": 129.18,
+      "text": "Next to mine",
+      "words": [
+        {
+          "start": 124.18,
+          "end": 125.54,
+          "word": "Next",
+          "probability": 0.10943028330802917
+        },
+        {
+          "start": 125.54,
+          "end": 126.04,
+          "word": "to",
+          "probability": 0.9629009366035461
+        },
+        {
+          "start": 126.04,
+          "end": 129.18,
+          "word": "mine",
+          "probability": 0.9495294094085693
+        }
+      ]
+    },
+    {
+      "start": 129.98,
+      "end": 133.18,
+      "text": "Whoa, whoa, whoa",
+      "words": [
+        {
+          "start": 129.98,
+          "end": 131.0,
+          "word": "Whoa,",
+          "probability": 0.5048093721270561
+        },
+        {
+          "start": 131.0,
+          "end": 131.48,
+          "word": "whoa,",
+          "probability": 0.8590715825557709
+        },
+        {
+          "start": 131.48,
+          "end": 133.18,
+          "word": "whoa",
+          "probability": 0.9178304076194763
+        }
+      ]
+    },
+    {
+      "start": 134.44,
+      "end": 137.18,
+      "text": "Whoa, whoa, whoa",
+      "words": [
+        {
+          "start": 134.44,
+          "end": 135.0,
+          "word": "Whoa,",
+          "probability": 0.6435021609067917
+        },
+        {
+          "start": 135.0,
+          "end": 135.54,
+          "word": "whoa,",
+          "probability": 0.9668498635292053
+        },
+        {
+          "start": 135.54,
+          "end": 137.18,
+          "word": "whoa",
+          "probability": 0.9487982988357544
+        }
+      ]
+    },
+    {
+      "start": 138.38,
+      "end": 141.18,
+      "text": "Whoa, whoa, whoa",
+      "words": [
+        {
+          "start": 138.38,
+          "end": 139.02,
+          "word": "Whoa,",
+          "probability": 0.6481016427278519
+        },
+        {
+          "start": 139.02,
+          "end": 139.6,
+          "word": "whoa,",
+          "probability": 0.9414215683937073
+        },
+        {
+          "start": 139.6,
+          "end": 141.18,
+          "word": "whoa",
+          "probability": 0.9423607587814331
+        }
+      ]
+    },
+    {
+      "start": 142.46,
+      "end": 144.1,
+      "text": "You're so fine",
+      "words": [
+        {
+          "start": 142.46,
+          "end": 143.1,
+          "word": "You're",
+          "probability": 0.8135935068130493
+        },
+        {
+          "start": 143.1,
+          "end": 143.3,
+          "word": "so",
+          "probability": 0.991500973701477
+        },
+        {
+          "start": 143.3,
+          "end": 144.1,
+          "word": "fine",
+          "probability": 0.9883413910865784
+        }
+      ]
+    },
+    {
+      "start": 144.1,
+      "end": 146.0,
+      "text": "And you're mine",
+      "words": [
+        {
+          "start": 144.1,
+          "end": 145.18,
+          "word": "And",
+          "probability": 0.3208836615085602
+        },
+        {
+          "start": 145.18,
+          "end": 145.66,
+          "word": "you're",
+          "probability": 0.9747633039951324
+        },
+        {
+          "start": 145.66,
+          "end": 146.0,
+          "word": "mine",
+          "probability": 0.9974948167800903
+        }
+      ]
+    },
+    {
+      "start": 146.0,
+      "end": 148.26,
+      "text": "I'll be yours",
+      "words": [
+        {
+          "start": 146.0,
+          "end": 147.18,
+          "word": "I'll",
+          "probability": 0.9869290590286255
+        },
+        {
+          "start": 147.18,
+          "end": 147.42,
+          "word": "be",
+          "probability": 0.9979842901229858
+        },
+        {
+          "start": 147.42,
+          "end": 148.26,
+          "word": "yours",
+          "probability": 0.9967081546783447
+        }
+      ]
+    },
+    {
+      "start": 148.26,
+      "end": 151.1,
+      "text": "Till the end of time",
+      "words": [
+        {
+          "start": 148.26,
+          "end": 149.18,
+          "word": "Till",
+          "probability": 0.21266262233257294
+        },
+        {
+          "start": 149.18,
+          "end": 149.48,
+          "word": "the",
+          "probability": 0.9970186948776245
+        },
+        {
+          "start": 149.48,
+          "end": 149.92,
+          "word": "end",
+          "probability": 0.9991222023963928
+        },
+        {
+          "start": 149.92,
+          "end": 150.24,
+          "word": "of",
+          "probability": 0.9970117807388306
+        },
+        {
+          "start": 150.24,
+          "end": 151.1,
+          "word": "time",
+          "probability": 0.9846625328063965
+        }
+      ]
+    },
+    {
+      "start": 151.1,
+      "end": 153.22,
+      "text": "Cause you made me feel",
+      "words": [
+        {
+          "start": 151.1,
+          "end": 151.44,
+          "word": "Cause",
+          "probability": 0.014986650086939335
+        },
+        {
+          "start": 151.44,
+          "end": 151.66,
+          "word": "you",
+          "probability": 0.9532148241996765
+        },
+        {
+          "start": 151.66,
+          "end": 151.92,
+          "word": "made",
+          "probability": 0.7978582978248596
+        },
+        {
+          "start": 151.92,
+          "end": 152.28,
+          "word": "me",
+          "probability": 0.998065173625946
+        },
+        {
+          "start": 152.28,
+          "end": 153.22,
+          "word": "feel",
+          "probability": 0.8576705455780029
+        }
+      ]
+    },
+    {
+      "start": 155.1,
+      "end": 158.16,
+      "text": "Yeah, you made me feel",
+      "words": [
+        {
+          "start": 154.99,
+          "end": 155.5,
+          "word": "Yeah,",
+          "probability": 0.4673222303390503
+        },
+        {
+          "start": 155.66,
+          "end": 155.7,
+          "word": "you",
+          "probability": 0.9897965788841248
+        },
+        {
+          "start": 155.7,
+          "end": 156.26,
+          "word": "made",
+          "probability": 0.9778253436088562
+        },
+        {
+          "start": 156.26,
+          "end": 157.32,
+          "word": "me",
+          "probability": 0.9955850839614868
+        },
+        {
+          "start": 157.32,
+          "end": 158.16,
+          "word": "feel",
+          "probability": 0.9909630417823792
+        }
+      ]
+    },
+    {
+      "start": 158.16,
+      "end": 161.44,
+      "text": "I've nothing to hide",
+      "words": [
+        {
+          "start": 158.16,
+          "end": 158.76,
+          "word": "I've",
+          "probability": 0.8299900591373444
+        },
+        {
+          "start": 158.76,
+          "end": 159.12,
+          "word": "nothing",
+          "probability": 0.9627484083175659
+        },
+        {
+          "start": 159.12,
+          "end": 159.5,
+          "word": "to",
+          "probability": 0.9988837838172913
+        },
+        {
+          "start": 159.5,
+          "end": 161.44,
+          "word": "hide",
+          "probability": 0.9989030361175537
+        }
+      ]
+    },
+    {
+      "start": 163.1,
+      "end": 164.74,
+      "text": "Like a virgin",
+      "words": [
+        {
+          "start": 162.99,
+          "end": 163.5,
+          "word": "Like",
+          "probability": 0.8391330242156982
+        },
+        {
+          "start": 163.5,
+          "end": 163.8,
+          "word": "a",
+          "probability": 0.9963120818138123
+        },
+        {
+          "start": 163.8,
+          "end": 164.74,
+          "word": "virgin",
+          "probability": 0.8717771172523499
+        }
+      ]
+    },
+    {
+      "start": 164.74,
+      "end": 165.74,
+      "text": "Hey!",
+      "words": [
+        {
+          "start": 164.74,
+          "end": 165.74,
+          "word": "Hey!",
+          "probability": 0.3668820261955261
+        }
+      ]
+    },
+    {
+      "start": 166.16,
+      "end": 169.9,
+      "text": "I touched for the very first time",
+      "words": [
+        {
+          "start": 166.16,
+          "end": 166.16,
+          "word": "I",
+          "probability": 0.22838230431079865
+        },
+        {
+          "start": 166.16,
+          "end": 167.12,
+          "word": "touched",
+          "probability": 0.46478191018104553
+        },
+        {
+          "start": 167.12,
+          "end": 167.58,
+          "word": "for",
+          "probability": 0.9890404343605042
+        },
+        {
+          "start": 167.58,
+          "end": 167.86,
+          "word": "the",
+          "probability": 0.9951007962226868
+        },
+        {
+          "start": 167.86,
+          "end": 168.24,
+          "word": "very",
+          "probability": 0.9971404075622559
+        },
+        {
+          "start": 168.24,
+          "end": 168.66,
+          "word": "first",
+          "probability": 0.9962112903594971
+        },
+        {
+          "start": 168.66,
+          "end": 169.9,
+          "word": "time",
+          "probability": 0.9993696808815002
+        }
+      ]
+    },
+    {
+      "start": 171.1,
+      "end": 173.92,
+      "text": "Like a virgin",
+      "words": [
+        {
+          "start": 171.09,
+          "end": 171.6,
+          "word": "Like",
+          "probability": 0.9710657596588135
+        },
+        {
+          "start": 171.6,
+          "end": 171.88,
+          "word": "a",
+          "probability": 0.9991088509559631
+        },
+        {
+          "start": 171.88,
+          "end": 173.92,
+          "word": "virgin",
+          "probability": 0.9968158602714539
+        }
+      ]
+    },
+    {
+      "start": 175.1,
+      "end": 176.82,
+      "text": "With your heartbeat",
+      "words": [
+        {
+          "start": 175.03,
+          "end": 175.54,
+          "word": "With",
+          "probability": 0.9507030248641968
+        },
+        {
+          "start": 175.54,
+          "end": 175.84,
+          "word": "your",
+          "probability": 0.9870775938034058
+        },
+        {
+          "start": 175.84,
+          "end": 176.82,
+          "word": "heartbeat",
+          "probability": 0.9459333419799805
+        }
+      ]
+    },
+    {
+      "start": 176.82,
+      "end": 180.78,
+      "text": "Next to mine, like a virgin",
+      "words": [
+        {
+          "start": 176.82,
+          "end": 178.1,
+          "word": "Next",
+          "probability": 0.19897300004959106
+        },
+        {
+          "start": 178.1,
+          "end": 178.54,
+          "word": "to",
+          "probability": 0.9843074679374695
+        },
+        {
+          "start": 178.54,
+          "end": 179.24,
+          "word": "mine,",
+          "probability": 0.9759964942932129
+        },
+        {
+          "start": 179.58,
+          "end": 179.68,
+          "word": "like",
+          "probability": 0.9345484972000122
+        },
+        {
+          "start": 179.68,
+          "end": 179.96,
+          "word": "a",
+          "probability": 0.9959638118743896
+        },
+        {
+          "start": 179.96,
+          "end": 180.78,
+          "word": "virgin",
+          "probability": 0.9882872700691223
+        }
+      ]
+    },
+    {
+      "start": 180.78,
+      "end": 184.8,
+      "text": "Ooh, ooh, ooh, like a virgin",
+      "words": [
+        {
+          "start": 180.78,
+          "end": 182.24,
+          "word": "Ooh,",
+          "probability": 0.5527143031358719
+        },
+        {
+          "start": 182.26,
+          "end": 182.94,
+          "word": "ooh,",
+          "probability": 0.6402835845947266
+        },
+        {
+          "start": 182.94,
+          "end": 183.3,
+          "word": "ooh,",
+          "probability": 0.9141832292079926
+        },
+        {
+          "start": 183.3,
+          "end": 183.66,
+          "word": "like",
+          "probability": 0.9372260570526123
+        },
+        {
+          "start": 183.66,
+          "end": 183.92,
+          "word": "a",
+          "probability": 0.9994814991950989
+        },
+        {
+          "start": 183.92,
+          "end": 184.8,
+          "word": "virgin",
+          "probability": 0.9993541836738586
+        }
+      ]
+    },
+    {
+      "start": 184.8,
+      "end": 188.48,
+      "text": "Feels so sudified",
+      "words": [
+        {
+          "start": 184.8,
+          "end": 186.36,
+          "word": "Feels",
+          "probability": 0.8555406332015991
+        },
+        {
+          "start": 186.36,
+          "end": 186.84,
+          "word": "so",
+          "probability": 0.9950230121612549
+        },
+        {
+          "start": 186.84,
+          "end": 188.48,
+          "word": "sudified",
+          "probability": 0.673770914475123
+        }
+      ]
+    },
+    {
+      "start": 188.48,
+      "end": 190.78,
+      "text": "When you hold me",
+      "words": [
+        {
+          "start": 188.48,
+          "end": 189.86,
+          "word": "When",
+          "probability": 0.4244402348995209
+        },
+        {
+          "start": 189.86,
+          "end": 189.96,
+          "word": "you",
+          "probability": 0.9870774745941162
+        },
+        {
+          "start": 189.96,
+          "end": 190.2,
+          "word": "hold",
+          "probability": 0.8176865577697754
+        },
+        {
+          "start": 190.2,
+          "end": 190.78,
+          "word": "me",
+          "probability": 0.9989393353462219
+        }
+      ]
+    },
+    {
+      "start": 190.78,
+      "end": 192.82,
+      "text": "And you hug me",
+      "words": [
+        {
+          "start": 190.78,
+          "end": 191.82,
+          "word": "And",
+          "probability": 0.46655210852622986
+        },
+        {
+          "start": 191.82,
+          "end": 191.98,
+          "word": "you",
+          "probability": 0.9167032837867737
+        },
+        {
+          "start": 191.98,
+          "end": 192.18,
+          "word": "hug",
+          "probability": 0.14204594492912292
+        },
+        {
+          "start": 192.18,
+          "end": 192.82,
+          "word": "me",
+          "probability": 0.9979429841041565
+        }
+      ]
+    },
+    {
+      "start": 192.82,
+      "end": 195.24,
+      "text": "And you love me",
+      "words": [
+        {
+          "start": 192.82,
+          "end": 193.84,
+          "word": "And",
+          "probability": 0.9146191477775574
+        },
+        {
+          "start": 193.84,
+          "end": 193.96,
+          "word": "you",
+          "probability": 0.9983458518981934
+        },
+        {
+          "start": 193.96,
+          "end": 194.18,
+          "word": "love",
+          "probability": 0.9958397150039673
+        },
+        {
+          "start": 194.18,
+          "end": 195.24,
+          "word": "me",
+          "probability": 0.9996094107627869
+        }
+      ]
+    },
+    {
+      "start": 195.24,
+      "end": 198.82,
+      "text": "Oh, oh, oh, oh",
+      "words": [
+        {
+          "start": 195.24,
+          "end": 195.78,
+          "word": "Oh,",
+          "probability": 0.5561472177505493
+        },
+        {
+          "start": 195.82,
+          "end": 196.78,
+          "word": "oh,",
+          "probability": 0.8798937797546387
+        },
+        {
+          "start": 196.78,
+          "end": 198.24,
+          "word": "oh,",
+          "probability": 0.8756951689720154
+        },
+        {
+          "start": 198.24,
+          "end": 198.82,
+          "word": "oh",
+          "probability": 0.8995028734207153
+        }
+      ]
+    },
+    {
+      "start": 200.28,
+      "end": 202.82,
+      "text": "Oh, oh, oh, oh",
+      "words": [
+        {
+          "start": 200.28,
+          "end": 200.28,
+          "word": "Oh,",
+          "probability": 0.2772742509841919
+        },
+        {
+          "start": 200.3,
+          "end": 201.76,
+          "word": "oh,",
+          "probability": 0.9739819765090942
+        },
+        {
+          "start": 201.76,
+          "end": 201.78,
+          "word": "oh,",
+          "probability": 0.9847040176391602
+        },
+        {
+          "start": 201.78,
+          "end": 202.82,
+          "word": "oh",
+          "probability": 0.9718623161315918
+        }
+      ]
+    },
+    {
+      "start": 203.72,
+      "end": 205.58,
+      "text": "Oh, oh, oh",
+      "words": [
+        {
+          "start": 203.72,
+          "end": 203.72,
+          "word": "Oh,",
+          "probability": 0.0928255170583725
+        },
+        {
+          "start": 205.2,
+          "end": 205.2,
+          "word": "oh,",
+          "probability": 0.9663282036781311
+        },
+        {
+          "start": 205.2,
+          "end": 205.58,
+          "word": "oh",
+          "probability": 0.9828449487686157
+        }
+      ]
+    },
+    {
+      "start": 209.22000000000003,
+      "end": 217.78,
+      "text": "Can't you hear my heart beat for the very first time?",
+      "words": [
+        {
+          "start": 209.22000000000003,
+          "end": 210.36,
+          "word": "Can't",
+          "probability": 0.6144450753927231
+        },
+        {
+          "start": 210.36,
+          "end": 211.5,
+          "word": "you",
+          "probability": 0.9772616624832153
+        },
+        {
+          "start": 211.5,
+          "end": 211.72,
+          "word": "hear",
+          "probability": 0.9933900833129883
+        },
+        {
+          "start": 211.72,
+          "end": 211.98,
+          "word": "my",
+          "probability": 0.9859080910682678
+        },
+        {
+          "start": 211.98,
+          "end": 212.34,
+          "word": "heart",
+          "probability": 0.17082029581069946
+        },
+        {
+          "start": 212.34,
+          "end": 213.04,
+          "word": "beat",
+          "probability": 0.9199181199073792
+        },
+        {
+          "start": 213.04,
+          "end": 215.72,
+          "word": "for",
+          "probability": 0.12126553803682327
+        },
+        {
+          "start": 215.72,
+          "end": 216.0,
+          "word": "the",
+          "probability": 0.9547148942947388
+        },
+        {
+          "start": 216.0,
+          "end": 216.44,
+          "word": "very",
+          "probability": 0.9915972352027893
+        },
+        {
+          "start": 216.44,
+          "end": 216.84,
+          "word": "first",
+          "probability": 0.9788626432418823
+        },
+        {
+          "start": 216.84,
+          "end": 217.78,
+          "word": "time?",
+          "probability": 0.9997115731239319
+        }
+      ]
+    }
+  ]
+}

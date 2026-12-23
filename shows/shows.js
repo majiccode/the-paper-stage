@@ -1,4 +1,10 @@
 import { makePortrait } from '../src/actors/muppets/portraits.js';
+import { makeJackoTextures } from '../src/actors/jacko.js';
+
+const jacko = makeJackoTextures();
+const portrait = document.getElementById('jacko-portrait').getContext('2d');
+portrait.drawImage(jacko.head, 0, 0);
+portrait.drawImage(jacko.hat, 115, 90, 538, 269);
 
 const lineup = document.getElementById('muppet-lineup');
 for (const key of ['fozzie', 'kermit', 'missPiggy']) {

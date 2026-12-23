@@ -1,0 +1,25 @@
+{
+  "title": "Madonna — Mona Lisa Comes to Life",
+  "loop": false,
+  "curtain": { "openDuration": 1.8, "closeDuration": 2 },
+  "scenes": [{
+    "name": "Like a Virgin · The Midnight Gallery",
+    "scenery": "gallery", "camera": "front", "duration": 240,
+    "music": { "src": "assets/madonna.mp3", "at": 8, "volume": 0.75, "sync": true },
+    "lyrics": "assets/lyrics/madonna.txt", "lyricActor": "Mona Lisa", "lyricBoards": false,
+    "lighting": { "mode": "spots", "ambient": 0.07, "color": "#c8bea5", "spots": [{ "id": "painting-special", "actor": "Mona Lisa", "radius": 3.5, "intensity": 1, "color": "#fff0d0", "softness": 0.3, "shadow": 0.55, "position": { "x": -2, "y": 6, "z": 8 } }] },
+    "lightingCues": [
+      { "at": 8, "duration": 2, "mode": "spots", "ambient": 0.14, "color": "#b8cbd1", "spots": [{ "id": "painting-special", "actor": "Mona Lisa", "radius": 3.5, "intensity": 1, "color": "#fff0da", "softness": 0.3, "shadow": 0.55, "position": { "x": -2, "y": 6, "z": 8 } }] },
+      { "at": 238, "duration": 2, "mode": "blackout", "ambient": 0 }
+    ],
+    "actors": [{
+      "name": "Mona Lisa", "type": "cutout", "character": "monalisa",
+      "x": 0, "y": 10, "z": 2, "width": 3.8, "facing": "right", "startHidden": true,
+      "actions": [
+        { "at": 0, "duration": 6, "action": "flyTo", "x": 0, "y": 3.1, "angle": 0 },
+        { "at": 6, "duration": 2, "action": "wait" },
+        { "at": 8, "duration": 230, "action": "livingPortrait" }
+      ]
+    }]
+  }]
+}

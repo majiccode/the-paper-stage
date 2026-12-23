@@ -5,8 +5,9 @@ import { SOUL_PROPS } from './props/soul.js';
 import { INSTRUMENT_PROPS } from './props/instruments.js';
 import { ROCKETMAN_PROPS } from './props/rocketman.js';
 import { MUPPET_PROPS } from './props/muppets.js';
+import { CHICAGO_PROPS } from './props/chicago.js';
 
-const PERFORMANCE_PROPS = { ...SOUL_PROPS, ...INSTRUMENT_PROPS, ...ROCKETMAN_PROPS, ...MUPPET_PROPS };
+const PERFORMANCE_PROPS = { ...SOUL_PROPS, ...INSTRUMENT_PROPS, ...ROCKETMAN_PROPS, ...MUPPET_PROPS, ...CHICAGO_PROPS };
 
 const INK = '#32201a';
 

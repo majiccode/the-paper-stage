@@ -454,6 +454,7 @@ export class RagdollActor extends Actor {
     const thick = 0.026;
 
     const addCard = (texture, corners, zOrder, thickness = thick, edgeColor = edge) => {
+      if (this.spinScale != null) corners = corners.map(([x, y, depth]) => [P.pelvis.x + (x - P.pelvis.x) * this.spinScale, y, depth]);
       items.push({
         z: zOrder,
         order: 4,
@@ -475,6 +476,17 @@ export class RagdollActor extends Actor {
 
     addCard(T.upperArmR, this.boneCorners(T.upperArmR, P.shoulderR, P.elbowR, z + 0.04, 0.035, 0.04), z + 0.04);
     addCard(T.forearmR, this.boneCorners(T.forearmR, P.elbowR, P.handR, z + 0.044, 0.035, 0.03), z + 0.044);
+
+    if (T.hat) {
+      const pose = this.hatPose ?? { anchor: 'head', angle: -0.09 };
+      const anchor = pose.anchor === 'hand' ? P.handR : P.head;
+      const cx = anchor.x + (pose.x ?? 0), cy = anchor.y + (pose.anchor === 'hand' ? 0.12 : 0.8 * this.headScale * 0.24) + (pose.y ?? 0);
+      const angle = pose.angle ?? -0.09, ct = Math.cos(angle), st = Math.sin(angle);
+      const width = 0.8 * this.headScale * 0.91;
+      const corners = [[-width / 2, width / 4], [width / 2, width / 4], [width / 2, -width / 4], [-width / 2, -width / 4]]
+        .map(([x, y]) => [cx + x * ct - y * st, cy + x * st + y * ct, z + 0.065]);
+      addCard(T.hat, corners, z + 0.065);
+    }
 
     if (this.playingInstrument === 'drums') {
       items.push({ z: z + 0.08, order: 4, draw: () => {
@@ -519,6 +531,14 @@ export class CutoutActor extends Actor {
       { name: 'rightWing', jigOffsetX: 0.5, liftScale: 1, pullScale: 0.56, pullKey: 'right', slack: 0.02, segments: 10 }
     ];
     buildStrings(this, this.stringDefs, (str) => this.getAttachPoint(str));
+    if (this.texture.suspendedPainting) {
+      this.strings = [];
+      this.stringDefs = [
+        { name: 'leftWing', jigOffsetX: -this.width * 0.46, slack: 0.012, segments: 12 },
+        { name: 'rightWing', jigOffsetX: this.width * 0.46, slack: 0.012, segments: 12 }
+      ];
+      buildStrings(this, this.stringDefs, str => this.getAttachPoint(str));
+    }
     if (this.stickOnly) this.strings = [];
   }
 
@@ -587,6 +607,10 @@ export class CutoutActor extends Actor {
   }
 
   getAttachPoint(str) {
+    if (this.texture.suspendedPainting) {
+      const b = this.basis(), x = (str.name === 'leftWing' ? -1 : 1) * this.width * 0.46;
+      return { x: b.cx + b.ux * x + b.upx * this.height * 0.475, y: b.cy + b.uy * x + b.upy * this.height * 0.475 };
+    }
     const b = this.basis();
     if (str.name === 'leftWing') {
       return { x: this.parts.left.x + b.upx * this.height * 0.1, y: this.parts.left.y + b.upy * this.height * 0.1 };
@@ -719,6 +743,7 @@ export class CutoutActor extends Actor {
   buildItems(renderer, items) {
     if (!this.visible) return;
     const b = this.basis();
+    this.texture.animatePortrait?.(this, renderer);
     const z = this.z;
     const f = this.facing;
     const halfW = this.width / 2;
@@ -771,7 +796,13 @@ export class CutoutActor extends Actor {
     items.push({
       z: z + 0.075,
       order: 5,
-      draw: () => renderStrings(renderer, this, this.strings, 0.075)
+      draw: () => {
+        if (!this.texture.suspendedPainting) { renderStrings(renderer, this, this.strings, 0.075); return; }
+        for (const str of this.strings) {
+          const attach = this.getAttachPoint(str), a = renderer.project(attach.x, STAGE.rigY, z + 0.075), b = renderer.project(attach.x, attach.y, z + 0.075);
+          if (a && b) renderer.strokeScreenPath([a, b], 'rgba(224,211,180,0.65)', 1.2, 1);
+        }
+      }
     });
   }
 }

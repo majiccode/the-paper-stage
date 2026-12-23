@@ -19,6 +19,8 @@ export const SCENERY_PRESETS = [
   { id: 'throne', name: 'Throne Room', layers: [24, 25] },
   { id: 'rocketman', name: 'Rocket Man · Cosmic Revue', layers: [26, 27, 28, 29, 30] },
   { id: 'muppets', name: 'The Muppet Theatre', layers: [31, 32, 33, 34] },
+  { id: 'chicago', name: 'Chicago · Midnight Speakeasy', layers: [35, 36, 37, 38, 39] },
+  { id: 'gallery', name: 'The Midnight Gallery', layers: [40, 41, 42] },
   { id: 'empty', name: 'Bare Boards', layers: [] }
 ];
 

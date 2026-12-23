@@ -36,7 +36,9 @@ const SHOW_ALIASES = {
   starwars: 'starwars/spotlight.json', spotlight: 'starwars/spotlight.json',
   rescue: 'starwars/rescue.json', demo: 'demo.json', amy: 'amy/valerie.json', valerie: 'amy/valerie.json',
   rocketman: 'rocketmen/rocketman.json', rocketmen: 'rocketmen/rocketman.json',
-  muppets: 'muppets/muppets.json'
+  muppets: 'muppets/muppets.json',
+  jacko: 'jacko/billyjean.json', billyjean: 'jacko/billyjean.json', billiejean: 'jacko/billyjean.json', jackson: 'jacko/billyjean.json',
+  madonna: 'madonna/madonna.json', monalisa: 'madonna/madonna.json'
 };
 function resolveShowPath(value) {
   const path = SHOW_ALIASES[value] ?? value.replace(/^\/?scripts\//, '');
@@ -934,6 +936,18 @@ async function loadScript(path) {
     const assetRoot = new URL('../', import.meta.url);
     if(script.music?.src)script.music.src=new URL(script.music.src,assetRoot).href;
     for (const scene of script.scenes ?? []) {
+      if (scene.lyrics) {
+        const lyricsResponse = await fetch(new URL(scene.lyrics, assetRoot));
+        if (!lyricsResponse.ok) throw new Error(`Lyrics unavailable: HTTP ${lyricsResponse.status}`);
+        const lyrics = await lyricsResponse.json();
+        if (scene.lyricBoards !== false) scene.dialogue = [...(scene.dialogue ?? []), ...lyrics.segments.filter(s => s.end > s.start).map(s => ({
+          text: s.text, sungAt: s.start, sungUntil: s.end, drop: 0.35, pull: 0.18
+        }))];
+        const vocalCues = lyrics.segments.filter(s => s.end > s.start).map(s => ({ at: s.start + (scene.music?.at ?? 0), until: s.end + (scene.music?.at ?? 0) }));
+        for (const actor of scene.actors ?? []) if (actor.name === (scene.lyricActor ?? scene.dialogueActor)) {
+          for (const action of actor.actions ?? []) if (['jacksonDance', 'moonwalk', 'hatWork', 'livingPortrait'].includes(action.action)) action.vocalCues = vocalCues;
+        }
+      }
       if (scene.music?.src) scene.music.src = new URL(scene.music.src, assetRoot).href;
       for (const cue of scene.soundCues ?? []) if (cue.src) cue.src = new URL(cue.src, assetRoot).href;
     }
@@ -1128,6 +1142,10 @@ async function initShow(path = ui.showScriptSelect.value, draft = null) {
   try {
     const script = draft ? structuredClone(draft) : await loadScript(path);
     if (draft) resolveDraftAssets(script);
+    for (const scene of script.scenes ?? []) for (const actor of scene.actors ?? []) {
+      const texture = puppetTextures[actor.character];
+      if (texture?.ready) { await texture.ready; if (texture.loadError) throw texture.loadError; }
+    }
     if (sound.context) sound.prepare(script.music?.src ?? script.scenes[0]?.music?.src).catch(() => {});
     if (presentationMode) script.loop = false;
     show = new ShowDirector({

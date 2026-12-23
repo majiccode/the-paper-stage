@@ -1,0 +1,3218 @@
+{
+  "audio": "assets/billyjean.mp3",
+  "model": "small.en",
+  "duration": 295.8338125,
+  "segments": [
+    {
+      "start": 30.0,
+      "end": 33.84,
+      "text": "She was more like a beauty queen from a movie scene",
+      "words": [
+        {
+          "start": 30.0,
+          "end": 30.68,
+          "word": "She",
+          "probability": 0.32511264085769653
+        },
+        {
+          "start": 30.68,
+          "end": 30.86,
+          "word": "was",
+          "probability": 0.9197454452514648
+        },
+        {
+          "start": 30.86,
+          "end": 31.2,
+          "word": "more",
+          "probability": 0.9418835639953613
+        },
+        {
+          "start": 31.2,
+          "end": 31.54,
+          "word": "like",
+          "probability": 0.988690972328186
+        },
+        {
+          "start": 31.54,
+          "end": 31.94,
+          "word": "a",
+          "probability": 0.4608018398284912
+        },
+        {
+          "start": 31.94,
+          "end": 32.08,
+          "word": "beauty",
+          "probability": 0.9396021366119385
+        },
+        {
+          "start": 32.08,
+          "end": 32.52,
+          "word": "queen",
+          "probability": 0.9856868386268616
+        },
+        {
+          "start": 32.52,
+          "end": 32.92,
+          "word": "from",
+          "probability": 0.7000144720077515
+        },
+        {
+          "start": 32.92,
+          "end": 33.08,
+          "word": "a",
+          "probability": 0.9732823967933655
+        },
+        {
+          "start": 33.08,
+          "end": 33.32,
+          "word": "movie",
+          "probability": 0.9594178795814514
+        },
+        {
+          "start": 33.32,
+          "end": 33.84,
+          "word": "scene",
+          "probability": 0.9773675799369812
+        }
+      ]
+    },
+    {
+      "start": 33.84,
+      "end": 38.86,
+      "text": "I said don't mind but don't do you mean I am the one",
+      "words": [
+        {
+          "start": 33.84,
+          "end": 34.42,
+          "word": "I",
+          "probability": 0.5227333307266235
+        },
+        {
+          "start": 34.42,
+          "end": 34.76,
+          "word": "said",
+          "probability": 0.6208490133285522
+        },
+        {
+          "start": 34.76,
+          "end": 35.04,
+          "word": "don't",
+          "probability": 0.8479712903499603
+        },
+        {
+          "start": 35.04,
+          "end": 35.34,
+          "word": "mind",
+          "probability": 0.9914883375167847
+        },
+        {
+          "start": 35.34,
+          "end": 35.5,
+          "word": "but",
+          "probability": 0.6188517212867737
+        },
+        {
+          "start": 35.5,
+          "end": 35.66,
+          "word": "don't",
+          "probability": 0.7039583325386047
+        },
+        {
+          "start": 35.66,
+          "end": 36.08,
+          "word": "do",
+          "probability": 0.6796968579292297
+        },
+        {
+          "start": 36.08,
+          "end": 36.28,
+          "word": "you",
+          "probability": 0.5759143233299255
+        },
+        {
+          "start": 36.28,
+          "end": 36.7,
+          "word": "mean",
+          "probability": 0.9942901134490967
+        },
+        {
+          "start": 36.7,
+          "end": 37.28,
+          "word": "I",
+          "probability": 0.9272893071174622
+        },
+        {
+          "start": 37.28,
+          "end": 37.68,
+          "word": "am",
+          "probability": 0.9128434062004089
+        },
+        {
+          "start": 37.68,
+          "end": 37.92,
+          "word": "the",
+          "probability": 0.9734699726104736
+        },
+        {
+          "start": 37.92,
+          "end": 38.86,
+          "word": "one",
+          "probability": 0.9604715704917908
+        }
+      ]
+    },
+    {
+      "start": 38.86,
+      "end": 42.48,
+      "text": "Who would dance on the floor in the round?",
+      "words": [
+        {
+          "start": 38.86,
+          "end": 39.86,
+          "word": "Who",
+          "probability": 0.49280473589897156
+        },
+        {
+          "start": 39.86,
+          "end": 39.98,
+          "word": "would",
+          "probability": 0.6274411082267761
+        },
+        {
+          "start": 39.98,
+          "end": 40.38,
+          "word": "dance",
+          "probability": 0.9794700741767883
+        },
+        {
+          "start": 40.38,
+          "end": 40.9,
+          "word": "on",
+          "probability": 0.9515975117683411
+        },
+        {
+          "start": 40.9,
+          "end": 41.0,
+          "word": "the",
+          "probability": 0.8691376447677612
+        },
+        {
+          "start": 41.0,
+          "end": 41.24,
+          "word": "floor",
+          "probability": 0.9944255352020264
+        },
+        {
+          "start": 41.24,
+          "end": 41.94,
+          "word": "in",
+          "probability": 0.771153450012207
+        },
+        {
+          "start": 41.94,
+          "end": 42.06,
+          "word": "the",
+          "probability": 0.916671633720398
+        },
+        {
+          "start": 42.06,
+          "end": 42.48,
+          "word": "round?",
+          "probability": 0.8412344455718994
+        }
+      ]
+    },
+    {
+      "start": 44.78,
+      "end": 46.76,
+      "text": "She said I am the one",
+      "words": [
+        {
+          "start": 44.78,
+          "end": 44.78,
+          "word": "She",
+          "probability": 0.9548288583755493
+        },
+        {
+          "start": 44.78,
+          "end": 45.08,
+          "word": "said",
+          "probability": 0.9783485531806946
+        },
+        {
+          "start": 45.08,
+          "end": 45.56,
+          "word": "I",
+          "probability": 0.9299578070640564
+        },
+        {
+          "start": 45.56,
+          "end": 45.92,
+          "word": "am",
+          "probability": 0.9905558228492737
+        },
+        {
+          "start": 45.92,
+          "end": 46.16,
+          "word": "the",
+          "probability": 0.9957142472267151
+        },
+        {
+          "start": 46.16,
+          "end": 46.76,
+          "word": "one",
+          "probability": 0.9930505752563477
+        }
+      ]
+    },
+    {
+      "start": 46.76,
+      "end": 50.78,
+      "text": "Who would dance on the floor in the round?",
+      "words": [
+        {
+          "start": 46.76,
+          "end": 48.1,
+          "word": "Who",
+          "probability": 0.9580163955688477
+        },
+        {
+          "start": 48.1,
+          "end": 48.24,
+          "word": "would",
+          "probability": 0.9895022511482239
+        },
+        {
+          "start": 48.24,
+          "end": 48.68,
+          "word": "dance",
+          "probability": 0.998472273349762
+        },
+        {
+          "start": 48.68,
+          "end": 49.16,
+          "word": "on",
+          "probability": 0.9951625466346741
+        },
+        {
+          "start": 49.16,
+          "end": 49.24,
+          "word": "the",
+          "probability": 0.9949209094047546
+        },
+        {
+          "start": 49.24,
+          "end": 49.56,
+          "word": "floor",
+          "probability": 0.9993683695793152
+        },
+        {
+          "start": 49.56,
+          "end": 50.16,
+          "word": "in",
+          "probability": 0.9931977987289429
+        },
+        {
+          "start": 50.16,
+          "end": 50.32,
+          "word": "the",
+          "probability": 0.999193012714386
+        },
+        {
+          "start": 50.32,
+          "end": 50.78,
+          "word": "round?",
+          "probability": 0.9939718842506409
+        }
+      ]
+    },
+    {
+      "start": 54.300000000000004,
+      "end": 57.18,
+      "text": "She told me her name was Billie Jean",
+      "words": [
+        {
+          "start": 54.300000000000004,
+          "end": 55.02,
+          "word": "She",
+          "probability": 0.9886733889579773
+        },
+        {
+          "start": 55.02,
+          "end": 55.36,
+          "word": "told",
+          "probability": 0.8429878354072571
+        },
+        {
+          "start": 55.36,
+          "end": 55.58,
+          "word": "me",
+          "probability": 0.9925886392593384
+        },
+        {
+          "start": 55.58,
+          "end": 55.9,
+          "word": "her",
+          "probability": 0.9744224548339844
+        },
+        {
+          "start": 55.9,
+          "end": 56.1,
+          "word": "name",
+          "probability": 0.9765449166297913
+        },
+        {
+          "start": 56.1,
+          "end": 56.56,
+          "word": "was",
+          "probability": 0.4640725553035736
+        },
+        {
+          "start": 56.56,
+          "end": 56.92,
+          "word": "Billie",
+          "probability": 0.7348252385854721
+        },
+        {
+          "start": 56.92,
+          "end": 57.18,
+          "word": "Jean",
+          "probability": 0.9963510036468506
+        }
+      ]
+    },
+    {
+      "start": 57.18,
+      "end": 60.76,
+      "text": "As she goes to sing Then her heavy hair turns with her eyes",
+      "words": [
+        {
+          "start": 57.18,
+          "end": 57.6,
+          "word": "As",
+          "probability": 0.21286776661872864
+        },
+        {
+          "start": 57.6,
+          "end": 57.74,
+          "word": "she",
+          "probability": 0.857692301273346
+        },
+        {
+          "start": 57.74,
+          "end": 57.92,
+          "word": "goes",
+          "probability": 0.5665103793144226
+        },
+        {
+          "start": 57.92,
+          "end": 58.12,
+          "word": "to",
+          "probability": 0.9935041069984436
+        },
+        {
+          "start": 58.12,
+          "end": 58.52,
+          "word": "sing",
+          "probability": 0.8639373779296875
+        },
+        {
+          "start": 58.52,
+          "end": 59.16,
+          "word": "Then",
+          "probability": 0.705677330493927
+        },
+        {
+          "start": 59.16,
+          "end": 59.42,
+          "word": "her",
+          "probability": 0.34875357151031494
+        },
+        {
+          "start": 59.42,
+          "end": 59.72,
+          "word": "heavy",
+          "probability": 0.9861705303192139
+        },
+        {
+          "start": 59.72,
+          "end": 60.04,
+          "word": "hair",
+          "probability": 0.8474412560462952
+        },
+        {
+          "start": 60.04,
+          "end": 60.2,
+          "word": "turns",
+          "probability": 0.3741990923881531
+        },
+        {
+          "start": 60.2,
+          "end": 60.44,
+          "word": "with",
+          "probability": 0.49023911356925964
+        },
+        {
+          "start": 60.44,
+          "end": 60.6,
+          "word": "her",
+          "probability": 0.8489010334014893
+        },
+        {
+          "start": 60.6,
+          "end": 60.76,
+          "word": "eyes",
+          "probability": 0.9657189846038818
+        }
+      ]
+    },
+    {
+      "start": 60.76,
+      "end": 66.82,
+      "text": "The dream of being the one Who would dance, who would blow, if you're",
+      "words": [
+        {
+          "start": 60.76,
+          "end": 61.0,
+          "word": "The",
+          "probability": 0.21401245892047882
+        },
+        {
+          "start": 61.0,
+          "end": 61.32,
+          "word": "dream",
+          "probability": 0.7150594592094421
+        },
+        {
+          "start": 61.32,
+          "end": 61.56,
+          "word": "of",
+          "probability": 0.7476036548614502
+        },
+        {
+          "start": 61.56,
+          "end": 62.16,
+          "word": "being",
+          "probability": 0.9698289036750793
+        },
+        {
+          "start": 62.16,
+          "end": 62.58,
+          "word": "the",
+          "probability": 0.9714921116828918
+        },
+        {
+          "start": 62.58,
+          "end": 63.2,
+          "word": "one",
+          "probability": 0.9904896020889282
+        },
+        {
+          "start": 63.2,
+          "end": 64.54,
+          "word": "Who",
+          "probability": 0.7267739772796631
+        },
+        {
+          "start": 64.54,
+          "end": 64.66,
+          "word": "would",
+          "probability": 0.5222933888435364
+        },
+        {
+          "start": 64.66,
+          "end": 65.1,
+          "word": "dance,",
+          "probability": 0.9931297898292542
+        },
+        {
+          "start": 65.3,
+          "end": 65.58,
+          "word": "who",
+          "probability": 0.6259474754333496
+        },
+        {
+          "start": 65.58,
+          "end": 65.66,
+          "word": "would",
+          "probability": 0.9454340934753418
+        },
+        {
+          "start": 65.66,
+          "end": 65.96,
+          "word": "blow,",
+          "probability": 0.8659484386444092
+        },
+        {
+          "start": 66.2,
+          "end": 66.64,
+          "word": "if",
+          "probability": 0.1310424953699112
+        },
+        {
+          "start": 66.64,
+          "end": 66.82,
+          "word": "you're",
+          "probability": 0.5270341336727142
+        }
+      ]
+    },
+    {
+      "start": 66.82,
+      "end": 74.46,
+      "text": "out People always told me Be careful what you do",
+      "words": [
+        {
+          "start": 66.82,
+          "end": 67.14,
+          "word": "out",
+          "probability": 0.31727299094200134
+        },
+        {
+          "start": 67.14,
+          "end": 71.32,
+          "word": "People",
+          "probability": 0.6300702691078186
+        },
+        {
+          "start": 71.32,
+          "end": 71.8,
+          "word": "always",
+          "probability": 0.99580979347229
+        },
+        {
+          "start": 71.8,
+          "end": 72.14,
+          "word": "told",
+          "probability": 0.9886930584907532
+        },
+        {
+          "start": 72.14,
+          "end": 72.66,
+          "word": "me",
+          "probability": 0.9978786706924438
+        },
+        {
+          "start": 72.66,
+          "end": 73.06,
+          "word": "Be",
+          "probability": 0.4907717704772949
+        },
+        {
+          "start": 73.06,
+          "end": 73.38,
+          "word": "careful",
+          "probability": 0.9935519695281982
+        },
+        {
+          "start": 73.38,
+          "end": 73.66,
+          "word": "what",
+          "probability": 0.8040151000022888
+        },
+        {
+          "start": 73.66,
+          "end": 73.84,
+          "word": "you",
+          "probability": 0.9557785987854004
+        },
+        {
+          "start": 73.84,
+          "end": 74.46,
+          "word": "do",
+          "probability": 0.9946580529212952
+        }
+      ]
+    },
+    {
+      "start": 74.46,
+      "end": 82.04,
+      "text": "Don't go around breaking young girls' hearts And I've always told me Be careful who you",
+      "words": [
+        {
+          "start": 74.46,
+          "end": 75.16,
+          "word": "Don't",
+          "probability": 0.8635576367378235
+        },
+        {
+          "start": 75.16,
+          "end": 75.36,
+          "word": "go",
+          "probability": 0.9976851940155029
+        },
+        {
+          "start": 75.36,
+          "end": 75.74,
+          "word": "around",
+          "probability": 0.9895837903022766
+        },
+        {
+          "start": 75.74,
+          "end": 76.08,
+          "word": "breaking",
+          "probability": 0.8099704384803772
+        },
+        {
+          "start": 76.08,
+          "end": 76.44,
+          "word": "young",
+          "probability": 0.9249008297920227
+        },
+        {
+          "start": 76.44,
+          "end": 76.78,
+          "word": "girls'",
+          "probability": 0.4582405686378479
+        },
+        {
+          "start": 77.1,
+          "end": 77.56,
+          "word": "hearts",
+          "probability": 0.9726084470748901
+        },
+        {
+          "start": 77.56,
+          "end": 79.24,
+          "word": "And",
+          "probability": 0.8475547432899475
+        },
+        {
+          "start": 79.24,
+          "end": 79.56,
+          "word": "I've",
+          "probability": 0.5774357467889786
+        },
+        {
+          "start": 79.56,
+          "end": 79.88,
+          "word": "always",
+          "probability": 0.9782880544662476
+        },
+        {
+          "start": 79.88,
+          "end": 80.26,
+          "word": "told",
+          "probability": 0.9981368780136108
+        },
+        {
+          "start": 80.26,
+          "end": 80.82,
+          "word": "me",
+          "probability": 0.9970525503158569
+        },
+        {
+          "start": 80.82,
+          "end": 81.28,
+          "word": "Be",
+          "probability": 0.9265782237052917
+        },
+        {
+          "start": 81.28,
+          "end": 81.64,
+          "word": "careful",
+          "probability": 0.9981427192687988
+        },
+        {
+          "start": 81.64,
+          "end": 81.9,
+          "word": "who",
+          "probability": 0.9723023176193237
+        },
+        {
+          "start": 81.9,
+          "end": 82.04,
+          "word": "you",
+          "probability": 0.9959773421287537
+        }
+      ]
+    },
+    {
+      "start": 82.04,
+      "end": 85.18,
+      "text": "love Be careful what you do",
+      "words": [
+        {
+          "start": 82.04,
+          "end": 82.64,
+          "word": "love",
+          "probability": 0.9898680448532104
+        },
+        {
+          "start": 82.64,
+          "end": 83.3,
+          "word": "Be",
+          "probability": 0.9319277405738831
+        },
+        {
+          "start": 83.3,
+          "end": 83.68,
+          "word": "careful",
+          "probability": 0.9985412359237671
+        },
+        {
+          "start": 83.68,
+          "end": 83.96,
+          "word": "what",
+          "probability": 0.8143612146377563
+        },
+        {
+          "start": 83.96,
+          "end": 84.18,
+          "word": "you",
+          "probability": 0.9867319464683533
+        },
+        {
+          "start": 84.18,
+          "end": 85.18,
+          "word": "do",
+          "probability": 0.9864522218704224
+        }
+      ]
+    },
+    {
+      "start": 85.18,
+      "end": 86.78,
+      "text": "Cause the life becomes a joy",
+      "words": [
+        {
+          "start": 85.18,
+          "end": 85.36,
+          "word": "Cause",
+          "probability": 0.06929192692041397
+        },
+        {
+          "start": 85.36,
+          "end": 85.5,
+          "word": "the",
+          "probability": 0.5759821534156799
+        },
+        {
+          "start": 85.5,
+          "end": 85.78,
+          "word": "life",
+          "probability": 0.3362107574939728
+        },
+        {
+          "start": 85.78,
+          "end": 86.08,
+          "word": "becomes",
+          "probability": 0.8991512060165405
+        },
+        {
+          "start": 86.08,
+          "end": 86.64,
+          "word": "a",
+          "probability": 0.5011079907417297
+        },
+        {
+          "start": 86.64,
+          "end": 86.78,
+          "word": "joy",
+          "probability": 0.8677710890769958
+        }
+      ]
+    },
+    {
+      "start": 87.58000000000001,
+      "end": 90.9,
+      "text": "I'm really jealous, not my love",
+      "words": [
+        {
+          "start": 87.58000000000001,
+          "end": 88.04,
+          "word": "I'm",
+          "probability": 0.2728077471256256
+        },
+        {
+          "start": 88.04,
+          "end": 88.36,
+          "word": "really",
+          "probability": 0.33063453435897827
+        },
+        {
+          "start": 88.36,
+          "end": 89.18,
+          "word": "jealous,",
+          "probability": 0.19780021905899048
+        },
+        {
+          "start": 89.7,
+          "end": 89.76,
+          "word": "not",
+          "probability": 0.8565367460250854
+        },
+        {
+          "start": 89.76,
+          "end": 90.18,
+          "word": "my",
+          "probability": 0.7927796244621277
+        },
+        {
+          "start": 90.18,
+          "end": 90.9,
+          "word": "love",
+          "probability": 0.7619601488113403
+        }
+      ]
+    },
+    {
+      "start": 90.9,
+      "end": 93.14,
+      "text": "She's just a girl",
+      "words": [
+        {
+          "start": 90.9,
+          "end": 92.18,
+          "word": "She's",
+          "probability": 0.8163188397884369
+        },
+        {
+          "start": 92.18,
+          "end": 92.36,
+          "word": "just",
+          "probability": 0.9551407694816589
+        },
+        {
+          "start": 92.36,
+          "end": 92.68,
+          "word": "a",
+          "probability": 0.9567520618438721
+        },
+        {
+          "start": 92.68,
+          "end": 93.14,
+          "word": "girl",
+          "probability": 0.9960511326789856
+        }
+      ]
+    },
+    {
+      "start": 93.14,
+      "end": 95.92,
+      "text": "Cause that I am a one",
+      "words": [
+        {
+          "start": 93.14,
+          "end": 93.94,
+          "word": "Cause",
+          "probability": 0.20131689310073853
+        },
+        {
+          "start": 93.94,
+          "end": 94.22,
+          "word": "that",
+          "probability": 0.409233957529068
+        },
+        {
+          "start": 94.22,
+          "end": 95.04,
+          "word": "I",
+          "probability": 0.9392727017402649
+        },
+        {
+          "start": 95.04,
+          "end": 95.32,
+          "word": "am",
+          "probability": 0.5557764768600464
+        },
+        {
+          "start": 95.32,
+          "end": 95.7,
+          "word": "a",
+          "probability": 0.541192889213562
+        },
+        {
+          "start": 95.7,
+          "end": 95.92,
+          "word": "one",
+          "probability": 0.5746569037437439
+        }
+      ]
+    },
+    {
+      "start": 95.92,
+      "end": 99.94,
+      "text": "But the care doesn't hurt my son",
+      "words": [
+        {
+          "start": 95.92,
+          "end": 97.2,
+          "word": "But",
+          "probability": 0.44234776496887207
+        },
+        {
+          "start": 97.2,
+          "end": 97.86,
+          "word": "the",
+          "probability": 0.840334415435791
+        },
+        {
+          "start": 97.86,
+          "end": 98.14,
+          "word": "care",
+          "probability": 0.43854445219039917
+        },
+        {
+          "start": 98.14,
+          "end": 98.82,
+          "word": "doesn't",
+          "probability": 0.8824145495891571
+        },
+        {
+          "start": 98.82,
+          "end": 99.0,
+          "word": "hurt",
+          "probability": 0.221760094165802
+        },
+        {
+          "start": 99.0,
+          "end": 99.38,
+          "word": "my",
+          "probability": 0.9944990277290344
+        },
+        {
+          "start": 99.38,
+          "end": 99.94,
+          "word": "son",
+          "probability": 0.9869682192802429
+        }
+      ]
+    },
+    {
+      "start": 102.18,
+      "end": 104.18,
+      "text": "She says I am a one",
+      "words": [
+        {
+          "start": 101.88,
+          "end": 102.3,
+          "word": "She",
+          "probability": 0.7353590130805969
+        },
+        {
+          "start": 102.3,
+          "end": 102.6,
+          "word": "says",
+          "probability": 0.9801218509674072
+        },
+        {
+          "start": 102.6,
+          "end": 103.26,
+          "word": "I",
+          "probability": 0.9130916595458984
+        },
+        {
+          "start": 103.26,
+          "end": 103.58,
+          "word": "am",
+          "probability": 0.9435129761695862
+        },
+        {
+          "start": 103.58,
+          "end": 103.74,
+          "word": "a",
+          "probability": 0.977914571762085
+        },
+        {
+          "start": 103.74,
+          "end": 104.18,
+          "word": "one",
+          "probability": 0.9894283413887024
+        }
+      ]
+    },
+    {
+      "start": 104.96,
+      "end": 108.44,
+      "text": "But the care doesn't hurt my son",
+      "words": [
+        {
+          "start": 104.96,
+          "end": 105.46,
+          "word": "But",
+          "probability": 0.9739335775375366
+        },
+        {
+          "start": 105.46,
+          "end": 106.02,
+          "word": "the",
+          "probability": 0.9837709665298462
+        },
+        {
+          "start": 106.02,
+          "end": 106.36,
+          "word": "care",
+          "probability": 0.9980864524841309
+        },
+        {
+          "start": 106.36,
+          "end": 106.98,
+          "word": "doesn't",
+          "probability": 0.9828135967254639
+        },
+        {
+          "start": 106.98,
+          "end": 107.3,
+          "word": "hurt",
+          "probability": 0.9990058541297913
+        },
+        {
+          "start": 107.3,
+          "end": 107.62,
+          "word": "my",
+          "probability": 0.9985998272895813
+        },
+        {
+          "start": 107.62,
+          "end": 108.44,
+          "word": "son",
+          "probability": 0.9991355538368225
+        }
+      ]
+    },
+    {
+      "start": 111.75999999999999,
+      "end": 114.84,
+      "text": "For forty days and forty nights",
+      "words": [
+        {
+          "start": 111.75999999999999,
+          "end": 112.6,
+          "word": "For",
+          "probability": 0.7157467603683472
+        },
+        {
+          "start": 112.6,
+          "end": 113.1,
+          "word": "forty",
+          "probability": 0.4146244525909424
+        },
+        {
+          "start": 113.1,
+          "end": 113.5,
+          "word": "days",
+          "probability": 0.9935957789421082
+        },
+        {
+          "start": 113.5,
+          "end": 113.74,
+          "word": "and",
+          "probability": 0.9069414734840393
+        },
+        {
+          "start": 113.74,
+          "end": 114.28,
+          "word": "forty",
+          "probability": 0.8428776264190674
+        },
+        {
+          "start": 114.28,
+          "end": 114.84,
+          "word": "nights",
+          "probability": 0.9929089546203613
+        }
+      ]
+    },
+    {
+      "start": 114.84,
+      "end": 121.0,
+      "text": "I was on a side, with who can stand when he's in the bad, hurts he's in the blends",
+      "words": [
+        {
+          "start": 114.84,
+          "end": 115.22,
+          "word": "I",
+          "probability": 0.29857465624809265
+        },
+        {
+          "start": 115.22,
+          "end": 115.32,
+          "word": "was",
+          "probability": 0.9549316763877869
+        },
+        {
+          "start": 115.32,
+          "end": 115.58,
+          "word": "on",
+          "probability": 0.8086230754852295
+        },
+        {
+          "start": 115.58,
+          "end": 115.76,
+          "word": "a",
+          "probability": 0.7119395732879639
+        },
+        {
+          "start": 115.76,
+          "end": 116.12,
+          "word": "side,",
+          "probability": 0.5918342471122742
+        },
+        {
+          "start": 116.54,
+          "end": 116.74,
+          "word": "with",
+          "probability": 0.38923025131225586
+        },
+        {
+          "start": 116.74,
+          "end": 117.04,
+          "word": "who",
+          "probability": 0.7798483371734619
+        },
+        {
+          "start": 117.04,
+          "end": 117.26,
+          "word": "can",
+          "probability": 0.9143071174621582
+        },
+        {
+          "start": 117.26,
+          "end": 117.58,
+          "word": "stand",
+          "probability": 0.9879199266433716
+        },
+        {
+          "start": 117.58,
+          "end": 117.84,
+          "word": "when",
+          "probability": 0.4844140112400055
+        },
+        {
+          "start": 117.84,
+          "end": 118.22,
+          "word": "he's",
+          "probability": 0.7202622890472412
+        },
+        {
+          "start": 118.22,
+          "end": 118.4,
+          "word": "in",
+          "probability": 0.9772602915763855
+        },
+        {
+          "start": 118.4,
+          "end": 118.6,
+          "word": "the",
+          "probability": 0.8663138747215271
+        },
+        {
+          "start": 118.6,
+          "end": 119.06,
+          "word": "bad,",
+          "probability": 0.23815056681632996
+        },
+        {
+          "start": 119.2,
+          "end": 119.58,
+          "word": "hurts",
+          "probability": 0.6914926767349243
+        },
+        {
+          "start": 119.58,
+          "end": 120.1,
+          "word": "he's",
+          "probability": 0.6773449033498764
+        },
+        {
+          "start": 120.1,
+          "end": 120.28,
+          "word": "in",
+          "probability": 0.5616599917411804
+        },
+        {
+          "start": 120.28,
+          "end": 120.42,
+          "word": "the",
+          "probability": 0.8585003614425659
+        },
+        {
+          "start": 120.42,
+          "end": 121.0,
+          "word": "blends",
+          "probability": 0.2384251356124878
+        }
+      ]
+    },
+    {
+      "start": 121.84,
+      "end": 124.9,
+      "text": "Go and dance, on the floor, in the round",
+      "words": [
+        {
+          "start": 121.8,
+          "end": 122.14,
+          "word": "Go",
+          "probability": 0.30236926674842834
+        },
+        {
+          "start": 122.14,
+          "end": 122.26,
+          "word": "and",
+          "probability": 0.6129446029663086
+        },
+        {
+          "start": 122.26,
+          "end": 122.66,
+          "word": "dance,",
+          "probability": 0.9894435405731201
+        },
+        {
+          "start": 123.12,
+          "end": 123.16,
+          "word": "on",
+          "probability": 0.22144173085689545
+        },
+        {
+          "start": 123.16,
+          "end": 123.26,
+          "word": "the",
+          "probability": 0.8786073327064514
+        },
+        {
+          "start": 123.26,
+          "end": 123.52,
+          "word": "floor,",
+          "probability": 0.9712367653846741
+        },
+        {
+          "start": 123.86,
+          "end": 124.2,
+          "word": "in",
+          "probability": 0.5916764140129089
+        },
+        {
+          "start": 124.2,
+          "end": 124.48,
+          "word": "the",
+          "probability": 0.5650304555892944
+        },
+        {
+          "start": 124.48,
+          "end": 124.9,
+          "word": "round",
+          "probability": 0.89887535572052
+        }
+      ]
+    },
+    {
+      "start": 126.34,
+      "end": 133.34,
+      "text": "So take my strong advice, just remember to always stay twice",
+      "words": [
+        {
+          "start": 126.34,
+          "end": 127.02,
+          "word": "So",
+          "probability": 0.40780022740364075
+        },
+        {
+          "start": 127.02,
+          "end": 127.32,
+          "word": "take",
+          "probability": 0.49570590257644653
+        },
+        {
+          "start": 127.32,
+          "end": 127.66,
+          "word": "my",
+          "probability": 0.9955871105194092
+        },
+        {
+          "start": 127.66,
+          "end": 128.2,
+          "word": "strong",
+          "probability": 0.981914222240448
+        },
+        {
+          "start": 128.2,
+          "end": 129.14,
+          "word": "advice,",
+          "probability": 0.9801100492477417
+        },
+        {
+          "start": 129.84,
+          "end": 130.2,
+          "word": "just",
+          "probability": 0.8617324829101562
+        },
+        {
+          "start": 130.2,
+          "end": 131.02,
+          "word": "remember",
+          "probability": 0.8890295624732971
+        },
+        {
+          "start": 131.02,
+          "end": 131.72,
+          "word": "to",
+          "probability": 0.9439398050308228
+        },
+        {
+          "start": 131.72,
+          "end": 132.3,
+          "word": "always",
+          "probability": 0.9909881949424744
+        },
+        {
+          "start": 132.3,
+          "end": 132.62,
+          "word": "stay",
+          "probability": 0.5847414135932922
+        },
+        {
+          "start": 132.62,
+          "end": 133.34,
+          "word": "twice",
+          "probability": 0.9803258180618286
+        }
+      ]
+    },
+    {
+      "start": 133.34,
+      "end": 136.6,
+      "text": "Don't stay twice, don't stay twice",
+      "words": [
+        {
+          "start": 133.34,
+          "end": 134.48,
+          "word": "Don't",
+          "probability": 0.7005282342433929
+        },
+        {
+          "start": 134.48,
+          "end": 134.72,
+          "word": "stay",
+          "probability": 0.3134338855743408
+        },
+        {
+          "start": 134.72,
+          "end": 135.08,
+          "word": "twice,",
+          "probability": 0.9243394732475281
+        },
+        {
+          "start": 135.08,
+          "end": 135.42,
+          "word": "don't",
+          "probability": 0.9417745172977448
+        },
+        {
+          "start": 135.42,
+          "end": 135.7,
+          "word": "stay",
+          "probability": 0.9700911641120911
+        },
+        {
+          "start": 135.7,
+          "end": 136.6,
+          "word": "twice",
+          "probability": 0.9853211045265198
+        }
+      ]
+    },
+    {
+      "start": 136.6,
+      "end": 140.82,
+      "text": "She told my baby, dance to three, she looked at me",
+      "words": [
+        {
+          "start": 136.6,
+          "end": 137.24,
+          "word": "She",
+          "probability": 0.727579653263092
+        },
+        {
+          "start": 137.24,
+          "end": 137.6,
+          "word": "told",
+          "probability": 0.9785693883895874
+        },
+        {
+          "start": 137.6,
+          "end": 137.84,
+          "word": "my",
+          "probability": 0.9929473400115967
+        },
+        {
+          "start": 137.84,
+          "end": 138.34,
+          "word": "baby,",
+          "probability": 0.9927768707275391
+        },
+        {
+          "start": 138.62,
+          "end": 138.9,
+          "word": "dance",
+          "probability": 0.30102407932281494
+        },
+        {
+          "start": 138.9,
+          "end": 139.12,
+          "word": "to",
+          "probability": 0.9481196403503418
+        },
+        {
+          "start": 139.12,
+          "end": 139.46,
+          "word": "three,",
+          "probability": 0.9225794672966003
+        },
+        {
+          "start": 139.7,
+          "end": 139.96,
+          "word": "she",
+          "probability": 0.5581173300743103
+        },
+        {
+          "start": 139.96,
+          "end": 140.22,
+          "word": "looked",
+          "probability": 0.9740853905677795
+        },
+        {
+          "start": 140.22,
+          "end": 140.44,
+          "word": "at",
+          "probability": 0.9977854490280151
+        },
+        {
+          "start": 140.44,
+          "end": 140.82,
+          "word": "me",
+          "probability": 0.9963356256484985
+        }
+      ]
+    },
+    {
+      "start": 140.82,
+      "end": 145.7,
+      "text": "Then show the photo, baby, cry his eyes would like mine",
+      "words": [
+        {
+          "start": 140.82,
+          "end": 141.42,
+          "word": "Then",
+          "probability": 0.09286411106586456
+        },
+        {
+          "start": 141.42,
+          "end": 141.74,
+          "word": "show",
+          "probability": 0.4230786859989166
+        },
+        {
+          "start": 141.74,
+          "end": 141.94,
+          "word": "the",
+          "probability": 0.9430829882621765
+        },
+        {
+          "start": 141.94,
+          "end": 142.52,
+          "word": "photo,",
+          "probability": 0.9886438846588135
+        },
+        {
+          "start": 142.72,
+          "end": 143.06,
+          "word": "baby,",
+          "probability": 0.8189435005187988
+        },
+        {
+          "start": 143.54,
+          "end": 143.56,
+          "word": "cry",
+          "probability": 0.6092583537101746
+        },
+        {
+          "start": 143.56,
+          "end": 143.86,
+          "word": "his",
+          "probability": 0.8159272074699402
+        },
+        {
+          "start": 143.86,
+          "end": 144.22,
+          "word": "eyes",
+          "probability": 0.9971367120742798
+        },
+        {
+          "start": 144.22,
+          "end": 144.58,
+          "word": "would",
+          "probability": 0.6667149662971497
+        },
+        {
+          "start": 144.58,
+          "end": 144.98,
+          "word": "like",
+          "probability": 0.9558231830596924
+        },
+        {
+          "start": 144.98,
+          "end": 145.7,
+          "word": "mine",
+          "probability": 0.9840487241744995
+        }
+      ]
+    },
+    {
+      "start": 145.7,
+      "end": 150.5,
+      "text": "Go and dance on the floor, in the round, baby",
+      "words": [
+        {
+          "start": 145.7,
+          "end": 146.8,
+          "word": "Go",
+          "probability": 0.3773915767669678
+        },
+        {
+          "start": 146.8,
+          "end": 146.94,
+          "word": "and",
+          "probability": 0.5041274428367615
+        },
+        {
+          "start": 146.94,
+          "end": 147.36,
+          "word": "dance",
+          "probability": 0.9955525994300842
+        },
+        {
+          "start": 147.36,
+          "end": 147.88,
+          "word": "on",
+          "probability": 0.2342834323644638
+        },
+        {
+          "start": 147.88,
+          "end": 148.0,
+          "word": "the",
+          "probability": 0.8167129158973694
+        },
+        {
+          "start": 148.0,
+          "end": 148.36,
+          "word": "floor,",
+          "probability": 0.9942899942398071
+        },
+        {
+          "start": 148.68,
+          "end": 148.94,
+          "word": "in",
+          "probability": 0.7431301474571228
+        },
+        {
+          "start": 148.94,
+          "end": 149.08,
+          "word": "the",
+          "probability": 0.9912386536598206
+        },
+        {
+          "start": 149.08,
+          "end": 149.52,
+          "word": "round,",
+          "probability": 0.3270430564880371
+        },
+        {
+          "start": 149.52,
+          "end": 150.5,
+          "word": "baby",
+          "probability": 0.9588477611541748
+        }
+      ]
+    },
+    {
+      "start": 152.83999999999997,
+      "end": 156.72,
+      "text": "People always told me, be careful what you do",
+      "words": [
+        {
+          "start": 152.83999999999997,
+          "end": 153.48,
+          "word": "People",
+          "probability": 0.11797782778739929
+        },
+        {
+          "start": 153.48,
+          "end": 153.98,
+          "word": "always",
+          "probability": 0.9944209456443787
+        },
+        {
+          "start": 153.98,
+          "end": 154.34,
+          "word": "told",
+          "probability": 0.9952213168144226
+        },
+        {
+          "start": 154.34,
+          "end": 154.72,
+          "word": "me,",
+          "probability": 0.9979447722434998
+        },
+        {
+          "start": 154.98,
+          "end": 155.3,
+          "word": "be",
+          "probability": 0.473544716835022
+        },
+        {
+          "start": 155.3,
+          "end": 155.62,
+          "word": "careful",
+          "probability": 0.9936237335205078
+        },
+        {
+          "start": 155.62,
+          "end": 155.92,
+          "word": "what",
+          "probability": 0.966539740562439
+        },
+        {
+          "start": 155.92,
+          "end": 156.08,
+          "word": "you",
+          "probability": 0.9291449785232544
+        },
+        {
+          "start": 156.08,
+          "end": 156.72,
+          "word": "do",
+          "probability": 0.9953309893608093
+        }
+      ]
+    },
+    {
+      "start": 156.72,
+      "end": 159.9,
+      "text": "Don't go around rigging young girls' hearts",
+      "words": [
+        {
+          "start": 156.72,
+          "end": 157.36,
+          "word": "Don't",
+          "probability": 0.9130604565143585
+        },
+        {
+          "start": 157.36,
+          "end": 157.62,
+          "word": "go",
+          "probability": 0.9743233919143677
+        },
+        {
+          "start": 157.62,
+          "end": 158.04,
+          "word": "around",
+          "probability": 0.9739999771118164
+        },
+        {
+          "start": 158.04,
+          "end": 158.36,
+          "word": "rigging",
+          "probability": 0.35664448142051697
+        },
+        {
+          "start": 158.36,
+          "end": 158.74,
+          "word": "young",
+          "probability": 0.6363781094551086
+        },
+        {
+          "start": 158.74,
+          "end": 159.1,
+          "word": "girls'",
+          "probability": 0.6014865636825562
+        },
+        {
+          "start": 159.32,
+          "end": 159.9,
+          "word": "hearts",
+          "probability": 0.9885210990905762
+        }
+      ]
+    },
+    {
+      "start": 159.9,
+      "end": 160.92,
+      "text": "Don't wait, no",
+      "words": [
+        {
+          "start": 159.9,
+          "end": 160.38,
+          "word": "Don't",
+          "probability": 0.6846498548984528
+        },
+        {
+          "start": 160.38,
+          "end": 160.64,
+          "word": "wait,",
+          "probability": 0.055482592433691025
+        },
+        {
+          "start": 160.82,
+          "end": 160.92,
+          "word": "no",
+          "probability": 0.3018387258052826
+        }
+      ]
+    },
+    {
+      "start": 160.92,
+      "end": 163.0,
+      "text": "I'm about to came and sit right by me",
+      "words": [
+        {
+          "start": 160.92,
+          "end": 161.32,
+          "word": "I'm",
+          "probability": 0.2338043376803398
+        },
+        {
+          "start": 161.32,
+          "end": 161.4,
+          "word": "about",
+          "probability": 0.383434534072876
+        },
+        {
+          "start": 161.4,
+          "end": 161.52,
+          "word": "to",
+          "probability": 0.7745921611785889
+        },
+        {
+          "start": 161.52,
+          "end": 161.74,
+          "word": "came",
+          "probability": 0.4032216966152191
+        },
+        {
+          "start": 161.74,
+          "end": 161.88,
+          "word": "and",
+          "probability": 0.858022928237915
+        },
+        {
+          "start": 161.88,
+          "end": 162.04,
+          "word": "sit",
+          "probability": 0.7184191346168518
+        },
+        {
+          "start": 162.04,
+          "end": 162.32,
+          "word": "right",
+          "probability": 0.9862803220748901
+        },
+        {
+          "start": 162.32,
+          "end": 162.6,
+          "word": "by",
+          "probability": 0.7418496012687683
+        },
+        {
+          "start": 162.6,
+          "end": 163.0,
+          "word": "me",
+          "probability": 0.9503991603851318
+        }
+      ]
+    },
+    {
+      "start": 163.0,
+      "end": 164.74,
+      "text": "I just smell a sweet perfume",
+      "words": [
+        {
+          "start": 163.0,
+          "end": 163.38,
+          "word": "I",
+          "probability": 0.1963498294353485
+        },
+        {
+          "start": 163.38,
+          "end": 163.46,
+          "word": "just",
+          "probability": 0.7986665368080139
+        },
+        {
+          "start": 163.46,
+          "end": 163.82,
+          "word": "smell",
+          "probability": 0.7384545803070068
+        },
+        {
+          "start": 163.82,
+          "end": 163.98,
+          "word": "a",
+          "probability": 0.6272163391113281
+        },
+        {
+          "start": 163.98,
+          "end": 164.16,
+          "word": "sweet",
+          "probability": 0.8260494470596313
+        },
+        {
+          "start": 164.16,
+          "end": 164.74,
+          "word": "perfume",
+          "probability": 0.9688957333564758
+        }
+      ]
+    },
+    {
+      "start": 164.74,
+      "end": 166.88,
+      "text": "I miss it, but it was too soon",
+      "words": [
+        {
+          "start": 164.74,
+          "end": 165.42,
+          "word": "I",
+          "probability": 0.49012014269828796
+        },
+        {
+          "start": 165.42,
+          "end": 165.6,
+          "word": "miss",
+          "probability": 0.3737017512321472
+        },
+        {
+          "start": 165.6,
+          "end": 165.78,
+          "word": "it,",
+          "probability": 0.18126916885375977
+        },
+        {
+          "start": 165.9,
+          "end": 165.96,
+          "word": "but",
+          "probability": 0.21672746539115906
+        },
+        {
+          "start": 165.96,
+          "end": 166.1,
+          "word": "it",
+          "probability": 0.8140998482704163
+        },
+        {
+          "start": 166.1,
+          "end": 166.24,
+          "word": "was",
+          "probability": 0.8283143043518066
+        },
+        {
+          "start": 166.24,
+          "end": 166.36,
+          "word": "too",
+          "probability": 0.10185035318136215
+        },
+        {
+          "start": 166.36,
+          "end": 166.88,
+          "word": "soon",
+          "probability": 0.9845144152641296
+        }
+      ]
+    },
+    {
+      "start": 166.88,
+      "end": 168.66,
+      "text": "I should go and do",
+      "words": [
+        {
+          "start": 166.88,
+          "end": 167.46,
+          "word": "I",
+          "probability": 0.6528952717781067
+        },
+        {
+          "start": 167.46,
+          "end": 167.64,
+          "word": "should",
+          "probability": 0.213779017329216
+        },
+        {
+          "start": 167.64,
+          "end": 167.96,
+          "word": "go",
+          "probability": 0.6941302418708801
+        },
+        {
+          "start": 167.96,
+          "end": 168.08,
+          "word": "and",
+          "probability": 0.25559383630752563
+        },
+        {
+          "start": 168.08,
+          "end": 168.66,
+          "word": "do",
+          "probability": 0.1596466600894928
+        }
+      ]
+    },
+    {
+      "start": 172.9,
+      "end": 182.32,
+      "text": "She's just a girl, think that I am the one But the kid is not my son",
+      "words": [
+        {
+          "start": 172.9,
+          "end": 173.74,
+          "word": "She's",
+          "probability": 0.317620363086462
+        },
+        {
+          "start": 173.74,
+          "end": 174.58,
+          "word": "just",
+          "probability": 0.6765849590301514
+        },
+        {
+          "start": 174.58,
+          "end": 174.92,
+          "word": "a",
+          "probability": 0.9463752508163452
+        },
+        {
+          "start": 174.92,
+          "end": 175.26,
+          "word": "girl,",
+          "probability": 0.9635875821113586
+        },
+        {
+          "start": 175.44,
+          "end": 176.1,
+          "word": "think",
+          "probability": 0.045766815543174744
+        },
+        {
+          "start": 176.1,
+          "end": 176.48,
+          "word": "that",
+          "probability": 0.975350558757782
+        },
+        {
+          "start": 176.48,
+          "end": 177.2,
+          "word": "I",
+          "probability": 0.9685558676719666
+        },
+        {
+          "start": 177.2,
+          "end": 177.52,
+          "word": "am",
+          "probability": 0.8917502164840698
+        },
+        {
+          "start": 177.52,
+          "end": 177.74,
+          "word": "the",
+          "probability": 0.5749607086181641
+        },
+        {
+          "start": 177.74,
+          "end": 178.3,
+          "word": "one",
+          "probability": 0.9845308065414429
+        },
+        {
+          "start": 178.3,
+          "end": 179.46,
+          "word": "But",
+          "probability": 0.7163633704185486
+        },
+        {
+          "start": 179.46,
+          "end": 179.96,
+          "word": "the",
+          "probability": 0.9087297320365906
+        },
+        {
+          "start": 179.96,
+          "end": 180.38,
+          "word": "kid",
+          "probability": 0.4881250858306885
+        },
+        {
+          "start": 180.38,
+          "end": 180.82,
+          "word": "is",
+          "probability": 0.6381145119667053
+        },
+        {
+          "start": 180.82,
+          "end": 181.22,
+          "word": "not",
+          "probability": 0.9809191823005676
+        },
+        {
+          "start": 181.22,
+          "end": 181.62,
+          "word": "my",
+          "probability": 0.9971575736999512
+        },
+        {
+          "start": 181.62,
+          "end": 182.32,
+          "word": "son",
+          "probability": 0.9957719445228577
+        }
+      ]
+    },
+    {
+      "start": 190.14,
+      "end": 198.58,
+      "text": "She's just a girl, think that I am the one But the kid is not my son",
+      "words": [
+        {
+          "start": 190.14,
+          "end": 190.98,
+          "word": "She's",
+          "probability": 0.5036317612975836
+        },
+        {
+          "start": 190.98,
+          "end": 191.0,
+          "word": "just",
+          "probability": 0.9871618151664734
+        },
+        {
+          "start": 191.0,
+          "end": 191.4,
+          "word": "a",
+          "probability": 0.9972679615020752
+        },
+        {
+          "start": 191.4,
+          "end": 191.72,
+          "word": "girl,",
+          "probability": 0.9959016442298889
+        },
+        {
+          "start": 192.16,
+          "end": 192.58,
+          "word": "think",
+          "probability": 0.9839594960212708
+        },
+        {
+          "start": 192.58,
+          "end": 192.88,
+          "word": "that",
+          "probability": 0.9976727366447449
+        },
+        {
+          "start": 192.88,
+          "end": 193.64,
+          "word": "I",
+          "probability": 0.9971500039100647
+        },
+        {
+          "start": 193.64,
+          "end": 194.0,
+          "word": "am",
+          "probability": 0.987170398235321
+        },
+        {
+          "start": 194.0,
+          "end": 194.42,
+          "word": "the",
+          "probability": 0.9910804629325867
+        },
+        {
+          "start": 194.42,
+          "end": 194.9,
+          "word": "one",
+          "probability": 0.9979008436203003
+        },
+        {
+          "start": 194.9,
+          "end": 195.88,
+          "word": "But",
+          "probability": 0.9693540930747986
+        },
+        {
+          "start": 195.88,
+          "end": 196.38,
+          "word": "the",
+          "probability": 0.9944915771484375
+        },
+        {
+          "start": 196.38,
+          "end": 196.76,
+          "word": "kid",
+          "probability": 0.9977033734321594
+        },
+        {
+          "start": 196.76,
+          "end": 197.28,
+          "word": "is",
+          "probability": 0.9857993125915527
+        },
+        {
+          "start": 197.28,
+          "end": 197.68,
+          "word": "not",
+          "probability": 0.9995259046554565
+        },
+        {
+          "start": 197.68,
+          "end": 198.06,
+          "word": "my",
+          "probability": 0.9993237257003784
+        },
+        {
+          "start": 198.06,
+          "end": 198.58,
+          "word": "son",
+          "probability": 0.9990537762641907
+        }
+      ]
+    },
+    {
+      "start": 199.84,
+      "end": 202.76,
+      "text": "She says I am the one",
+      "words": [
+        {
+          "start": 199.84,
+          "end": 200.96,
+          "word": "She",
+          "probability": 0.4298027455806732
+        },
+        {
+          "start": 200.96,
+          "end": 201.28,
+          "word": "says",
+          "probability": 0.8747745752334595
+        },
+        {
+          "start": 201.28,
+          "end": 201.86,
+          "word": "I",
+          "probability": 0.8254482746124268
+        },
+        {
+          "start": 201.86,
+          "end": 202.22,
+          "word": "am",
+          "probability": 0.7103108763694763
+        },
+        {
+          "start": 202.22,
+          "end": 202.4,
+          "word": "the",
+          "probability": 0.575971782207489
+        },
+        {
+          "start": 202.4,
+          "end": 202.76,
+          "word": "one",
+          "probability": 0.9554315805435181
+        }
+      ]
+    },
+    {
+      "start": 202.76,
+      "end": 206.58,
+      "text": "But the kid doesn't like my son",
+      "words": [
+        {
+          "start": 202.76,
+          "end": 204.12,
+          "word": "But",
+          "probability": 0.252290278673172
+        },
+        {
+          "start": 204.12,
+          "end": 204.68,
+          "word": "the",
+          "probability": 0.6641539335250854
+        },
+        {
+          "start": 204.68,
+          "end": 204.94,
+          "word": "kid",
+          "probability": 0.4164500832557678
+        },
+        {
+          "start": 204.94,
+          "end": 205.68,
+          "word": "doesn't",
+          "probability": 0.7821089029312134
+        },
+        {
+          "start": 205.68,
+          "end": 206.0,
+          "word": "like",
+          "probability": 0.3633160889148712
+        },
+        {
+          "start": 206.0,
+          "end": 206.3,
+          "word": "my",
+          "probability": 0.9509204030036926
+        },
+        {
+          "start": 206.3,
+          "end": 206.86,
+          "word": "son",
+          "probability": 0.7675880193710327
+        }
+      ]
+    },
+    {
+      "start": 208.14,
+      "end": 210.38,
+      "text": "I can't keep",
+      "words": [
+        {
+          "start": 208.14,
+          "end": 209.26,
+          "word": "I",
+          "probability": 0.2752072215080261
+        },
+        {
+          "start": 209.26,
+          "end": 210.38,
+          "word": "can't",
+          "probability": 0.6893026381731033
+        },
+        {
+          "start": 210.38,
+          "end": 210.38,
+          "word": "keep",
+          "probability": 0.8781870603561401
+        }
+      ]
+    },
+    {
+      "start": 218.39999999999998,
+      "end": 225.62,
+      "text": "I'm not the only one",
+      "words": [
+        {
+          "start": 218.39999999999998,
+          "end": 219.48,
+          "word": "I'm",
+          "probability": 0.12036872282624245
+        },
+        {
+          "start": 219.48,
+          "end": 219.48,
+          "word": "not",
+          "probability": 0.06648095697164536
+        },
+        {
+          "start": 219.48,
+          "end": 225.62,
+          "word": "the",
+          "probability": 0.09829483926296234
+        },
+        {
+          "start": 225.62,
+          "end": 225.62,
+          "word": "only",
+          "probability": 0.10160952061414719
+        },
+        {
+          "start": 225.62,
+          "end": 225.62,
+          "word": "one",
+          "probability": 0.8523809313774109
+        }
+      ]
+    },
+    {
+      "start": 225.62,
+      "end": 227.74,
+      "text": "She said I'm the one",
+      "words": [
+        {
+          "start": 225.62,
+          "end": 225.62,
+          "word": "She",
+          "probability": 0.022992776706814766
+        },
+        {
+          "start": 225.62,
+          "end": 225.92,
+          "word": "said",
+          "probability": 0.07336362451314926
+        },
+        {
+          "start": 225.92,
+          "end": 226.84,
+          "word": "I'm",
+          "probability": 0.7100658714771271
+        },
+        {
+          "start": 226.84,
+          "end": 227.08,
+          "word": "the",
+          "probability": 0.8709828853607178
+        },
+        {
+          "start": 227.08,
+          "end": 227.74,
+          "word": "one",
+          "probability": 0.9874386191368103
+        }
+      ]
+    },
+    {
+      "start": 227.74,
+      "end": 232.02,
+      "text": "like my chair that spit like my son",
+      "words": [
+        {
+          "start": 227.74,
+          "end": 228.26,
+          "word": "like",
+          "probability": 0.0340847410261631
+        },
+        {
+          "start": 228.26,
+          "end": 228.82,
+          "word": "my",
+          "probability": 0.4554826617240906
+        },
+        {
+          "start": 228.82,
+          "end": 229.74,
+          "word": "chair",
+          "probability": 0.02440551109611988
+        },
+        {
+          "start": 229.74,
+          "end": 230.1,
+          "word": "that",
+          "probability": 0.2454836070537567
+        },
+        {
+          "start": 230.1,
+          "end": 230.36,
+          "word": "spit",
+          "probability": 3.1170673082669964e-06
+        },
+        {
+          "start": 230.36,
+          "end": 230.62,
+          "word": "like",
+          "probability": 0.31518128514289856
+        },
+        {
+          "start": 230.62,
+          "end": 230.94,
+          "word": "my",
+          "probability": 0.9913637638092041
+        },
+        {
+          "start": 230.94,
+          "end": 232.02,
+          "word": "son",
+          "probability": 0.6012551784515381
+        }
+      ]
+    },
+    {
+      "start": 234.62,
+      "end": 243.8,
+      "text": "I feel a chance, like my lover She's just a girl, and then I am the one",
+      "words": [
+        {
+          "start": 234.62,
+          "end": 235.46,
+          "word": "I",
+          "probability": 0.07353360205888748
+        },
+        {
+          "start": 235.46,
+          "end": 236.3,
+          "word": "feel",
+          "probability": 0.34294697642326355
+        },
+        {
+          "start": 236.3,
+          "end": 236.58,
+          "word": "a",
+          "probability": 0.6348342299461365
+        },
+        {
+          "start": 236.58,
+          "end": 237.1,
+          "word": "chance,",
+          "probability": 0.5761118531227112
+        },
+        {
+          "start": 237.1,
+          "end": 237.74,
+          "word": "like",
+          "probability": 0.37481096386909485
+        },
+        {
+          "start": 237.74,
+          "end": 238.2,
+          "word": "my",
+          "probability": 0.9838228821754456
+        },
+        {
+          "start": 238.2,
+          "end": 238.9,
+          "word": "lover",
+          "probability": 0.49263855814933777
+        },
+        {
+          "start": 238.9,
+          "end": 240.18,
+          "word": "She's",
+          "probability": 0.8220219612121582
+        },
+        {
+          "start": 240.18,
+          "end": 240.38,
+          "word": "just",
+          "probability": 0.9918050765991211
+        },
+        {
+          "start": 240.38,
+          "end": 240.8,
+          "word": "a",
+          "probability": 0.9784868359565735
+        },
+        {
+          "start": 240.8,
+          "end": 241.14,
+          "word": "girl,",
+          "probability": 0.4841690957546234
+        },
+        {
+          "start": 241.22,
+          "end": 241.84,
+          "word": "and",
+          "probability": 0.0946853831410408
+        },
+        {
+          "start": 241.84,
+          "end": 242.14,
+          "word": "then",
+          "probability": 0.5915862321853638
+        },
+        {
+          "start": 242.14,
+          "end": 242.88,
+          "word": "I",
+          "probability": 0.8488902449607849
+        },
+        {
+          "start": 242.88,
+          "end": 243.28,
+          "word": "am",
+          "probability": 0.6753078699111938
+        },
+        {
+          "start": 243.28,
+          "end": 243.5,
+          "word": "the",
+          "probability": 0.9657955169677734
+        },
+        {
+          "start": 243.5,
+          "end": 243.8,
+          "word": "one",
+          "probability": 0.9886232018470764
+        }
+      ]
+    },
+    {
+      "start": 243.8,
+      "end": 247.94,
+      "text": "Don't you dare to be me, you're the one by my side",
+      "words": [
+        {
+          "start": 243.8,
+          "end": 244.3,
+          "word": "Don't",
+          "probability": 0.680385947227478
+        },
+        {
+          "start": 244.3,
+          "end": 244.54,
+          "word": "you",
+          "probability": 0.8351864218711853
+        },
+        {
+          "start": 244.54,
+          "end": 244.8,
+          "word": "dare",
+          "probability": 0.6900386214256287
+        },
+        {
+          "start": 244.8,
+          "end": 245.02,
+          "word": "to",
+          "probability": 0.5152379274368286
+        },
+        {
+          "start": 245.02,
+          "end": 245.26,
+          "word": "be",
+          "probability": 0.689593493938446
+        },
+        {
+          "start": 245.26,
+          "end": 245.7,
+          "word": "me,",
+          "probability": 0.19728988409042358
+        },
+        {
+          "start": 245.82,
+          "end": 246.1,
+          "word": "you're",
+          "probability": 0.26338737457990646
+        },
+        {
+          "start": 246.1,
+          "end": 246.34,
+          "word": "the",
+          "probability": 0.3189699947834015
+        },
+        {
+          "start": 246.34,
+          "end": 246.98,
+          "word": "one",
+          "probability": 0.8572178483009338
+        },
+        {
+          "start": 246.98,
+          "end": 247.32,
+          "word": "by",
+          "probability": 0.39763519167900085
+        },
+        {
+          "start": 247.32,
+          "end": 247.54,
+          "word": "my",
+          "probability": 0.3057413101196289
+        },
+        {
+          "start": 247.54,
+          "end": 247.94,
+          "word": "side",
+          "probability": 0.9185307621955872
+        }
+      ]
+    },
+    {
+      "start": 247.94,
+      "end": 257.14,
+      "text": "Don't you dare to be me, you're the one by my side",
+      "words": [
+        {
+          "start": 247.94,
+          "end": 248.72,
+          "word": "Don't",
+          "probability": 0.5161076448857784
+        },
+        {
+          "start": 248.72,
+          "end": 250.28,
+          "word": "you",
+          "probability": 0.9854320883750916
+        },
+        {
+          "start": 250.28,
+          "end": 250.9,
+          "word": "dare",
+          "probability": 0.9421895146369934
+        },
+        {
+          "start": 250.9,
+          "end": 251.58,
+          "word": "to",
+          "probability": 0.6002268195152283
+        },
+        {
+          "start": 251.58,
+          "end": 252.0,
+          "word": "be",
+          "probability": 0.8551726341247559
+        },
+        {
+          "start": 252.0,
+          "end": 253.54,
+          "word": "me,",
+          "probability": 0.9843971133232117
+        },
+        {
+          "start": 254.1,
+          "end": 254.26,
+          "word": "you're",
+          "probability": 0.9834804534912109
+        },
+        {
+          "start": 254.26,
+          "end": 254.8,
+          "word": "the",
+          "probability": 0.9945283532142639
+        },
+        {
+          "start": 254.8,
+          "end": 257.14,
+          "word": "one",
+          "probability": 0.9973610043525696
+        },
+        {
+          "start": 257.14,
+          "end": 257.14,
+          "word": "by",
+          "probability": 0.8438554406166077
+        },
+        {
+          "start": 257.14,
+          "end": 257.14,
+          "word": "my",
+          "probability": 0.9780251979827881
+        },
+        {
+          "start": 257.14,
+          "end": 257.14,
+          "word": "side",
+          "probability": 0.9969814419746399
+        }
+      ]
+    },
+    {
+      "start": 257.14,
+      "end": 261.94,
+      "text": "Don't you dare to be me, you're the one by my side",
+      "words": [
+        {
+          "start": 257.14,
+          "end": 258.4,
+          "word": "Don't",
+          "probability": 0.6369703859090805
+        },
+        {
+          "start": 258.4,
+          "end": 258.66,
+          "word": "you",
+          "probability": 0.9917857050895691
+        },
+        {
+          "start": 258.66,
+          "end": 259.4,
+          "word": "dare",
+          "probability": 0.9846681952476501
+        },
+        {
+          "start": 259.4,
+          "end": 259.9,
+          "word": "to",
+          "probability": 0.9432121515274048
+        },
+        {
+          "start": 259.9,
+          "end": 259.9,
+          "word": "be",
+          "probability": 0.9808189272880554
+        },
+        {
+          "start": 259.9,
+          "end": 260.16,
+          "word": "me,",
+          "probability": 0.9892966151237488
+        },
+        {
+          "start": 260.3,
+          "end": 260.48,
+          "word": "you're",
+          "probability": 0.9823278188705444
+        },
+        {
+          "start": 260.48,
+          "end": 260.9,
+          "word": "the",
+          "probability": 0.9973182082176208
+        },
+        {
+          "start": 260.9,
+          "end": 261.94,
+          "word": "one",
+          "probability": 0.9978587031364441
+        },
+        {
+          "start": 261.94,
+          "end": 261.94,
+          "word": "by",
+          "probability": 0.8207517266273499
+        },
+        {
+          "start": 261.94,
+          "end": 261.94,
+          "word": "my",
+          "probability": 0.9781182408332825
+        },
+        {
+          "start": 261.94,
+          "end": 261.94,
+          "word": "side",
+          "probability": 0.9965912103652954
+        }
+      ]
+    },
+    {
+      "start": 261.94,
+      "end": 266.34,
+      "text": "She says he wants to break his mind, babe",
+      "words": [
+        {
+          "start": 261.94,
+          "end": 262.64,
+          "word": "She",
+          "probability": 0.33374637365341187
+        },
+        {
+          "start": 262.64,
+          "end": 262.92,
+          "word": "says",
+          "probability": 0.381327748298645
+        },
+        {
+          "start": 262.92,
+          "end": 263.52,
+          "word": "he",
+          "probability": 0.08046045154333115
+        },
+        {
+          "start": 263.52,
+          "end": 264.0,
+          "word": "wants",
+          "probability": 0.31163960695266724
+        },
+        {
+          "start": 264.0,
+          "end": 264.36,
+          "word": "to",
+          "probability": 0.40443384647369385
+        },
+        {
+          "start": 264.36,
+          "end": 264.76,
+          "word": "break",
+          "probability": 0.4359396994113922
+        },
+        {
+          "start": 264.76,
+          "end": 265.0,
+          "word": "his",
+          "probability": 0.6509895920753479
+        },
+        {
+          "start": 265.0,
+          "end": 265.6,
+          "word": "mind,",
+          "probability": 0.6677247285842896
+        },
+        {
+          "start": 265.6,
+          "end": 266.34,
+          "word": "babe",
+          "probability": 0.9659744501113892
+        }
+      ]
+    },
+    {
+      "start": 266.34,
+      "end": 268.34,
+      "text": "She says I have a chance",
+      "words": [
+        {
+          "start": 266.34,
+          "end": 266.74,
+          "word": "She",
+          "probability": 0.6857132315635681
+        },
+        {
+          "start": 266.74,
+          "end": 267.06,
+          "word": "says",
+          "probability": 0.9738603234291077
+        },
+        {
+          "start": 267.06,
+          "end": 267.68,
+          "word": "I",
+          "probability": 0.8187357187271118
+        },
+        {
+          "start": 267.68,
+          "end": 268.12,
+          "word": "have",
+          "probability": 0.5109870433807373
+        },
+        {
+          "start": 268.12,
+          "end": 268.18,
+          "word": "a",
+          "probability": 0.6164306998252869
+        },
+        {
+          "start": 268.18,
+          "end": 268.34,
+          "word": "chance",
+          "probability": 0.08314590901136398
+        }
+      ]
+    },
+    {
+      "start": 268.34,
+      "end": 271.6,
+      "text": "To be the genius, like my love",
+      "words": [
+        {
+          "start": 268.34,
+          "end": 268.8,
+          "word": "To",
+          "probability": 0.14076773822307587
+        },
+        {
+          "start": 268.8,
+          "end": 269.16,
+          "word": "be",
+          "probability": 0.9446159601211548
+        },
+        {
+          "start": 269.16,
+          "end": 269.46,
+          "word": "the",
+          "probability": 0.9739857316017151
+        },
+        {
+          "start": 269.46,
+          "end": 270.02,
+          "word": "genius,",
+          "probability": 0.3646237850189209
+        },
+        {
+          "start": 270.42,
+          "end": 270.62,
+          "word": "like",
+          "probability": 0.45877984166145325
+        },
+        {
+          "start": 270.62,
+          "end": 271.04,
+          "word": "my",
+          "probability": 0.9727911949157715
+        },
+        {
+          "start": 271.04,
+          "end": 271.6,
+          "word": "love",
+          "probability": 0.4372909367084503
+        }
+      ]
+    },
+    {
+      "start": 272.34,
+      "end": 275.84,
+      "text": "To be the genius, like my love",
+      "words": [
+        {
+          "start": 271.98,
+          "end": 272.38,
+          "word": "To",
+          "probability": 0.7505745887756348
+        },
+        {
+          "start": 272.38,
+          "end": 273.28,
+          "word": "be",
+          "probability": 0.9987572431564331
+        },
+        {
+          "start": 273.28,
+          "end": 273.5,
+          "word": "the",
+          "probability": 0.9939292669296265
+        },
+        {
+          "start": 273.5,
+          "end": 274.1,
+          "word": "genius,",
+          "probability": 0.9994134902954102
+        },
+        {
+          "start": 274.64,
+          "end": 274.76,
+          "word": "like",
+          "probability": 0.9898137450218201
+        },
+        {
+          "start": 274.76,
+          "end": 275.22,
+          "word": "my",
+          "probability": 0.9966465830802917
+        },
+        {
+          "start": 275.22,
+          "end": 275.84,
+          "word": "love",
+          "probability": 0.9902297854423523
+        }
+      ]
+    },
+    {
+      "start": 275.84,
+      "end": 279.76,
+      "text": "To be the genius, like my shoes",
+      "words": [
+        {
+          "start": 275.84,
+          "end": 276.98,
+          "word": "To",
+          "probability": 0.9819232821464539
+        },
+        {
+          "start": 276.98,
+          "end": 277.38,
+          "word": "be",
+          "probability": 0.9993466734886169
+        },
+        {
+          "start": 277.38,
+          "end": 277.62,
+          "word": "the",
+          "probability": 0.9959329962730408
+        },
+        {
+          "start": 277.62,
+          "end": 278.2,
+          "word": "genius,",
+          "probability": 0.9997300505638123
+        },
+        {
+          "start": 278.48,
+          "end": 278.88,
+          "word": "like",
+          "probability": 0.9835123419761658
+        },
+        {
+          "start": 278.88,
+          "end": 279.3,
+          "word": "my",
+          "probability": 0.9880195260047913
+        },
+        {
+          "start": 279.3,
+          "end": 279.76,
+          "word": "shoes",
+          "probability": 0.091800257563591
+        }
+      ]
+    },
+    {
+      "start": 280.34,
+      "end": 283.82,
+      "text": "To be the genius, like my shoes",
+      "words": [
+        {
+          "start": 280.34,
+          "end": 281.08,
+          "word": "To",
+          "probability": 0.9741865992546082
+        },
+        {
+          "start": 281.08,
+          "end": 281.48,
+          "word": "be",
+          "probability": 0.999579131603241
+        },
+        {
+          "start": 281.48,
+          "end": 281.76,
+          "word": "the",
+          "probability": 0.997835099697113
+        },
+        {
+          "start": 281.76,
+          "end": 282.34,
+          "word": "genius,",
+          "probability": 0.9996784925460815
+        },
+        {
+          "start": 282.66,
+          "end": 283.0,
+          "word": "like",
+          "probability": 0.9966567754745483
+        },
+        {
+          "start": 283.0,
+          "end": 283.44,
+          "word": "my",
+          "probability": 0.9979997277259827
+        },
+        {
+          "start": 283.44,
+          "end": 283.82,
+          "word": "shoes",
+          "probability": 0.8914861083030701
+        }
+      ]
+    },
+    {
+      "start": 283.82,
+      "end": 286.44,
+      "text": "Don't be the genius, be the genius",
+      "words": [
+        {
+          "start": 283.82,
+          "end": 284.0,
+          "word": "Don't",
+          "probability": 0.6617379188537598
+        },
+        {
+          "start": 284.0,
+          "end": 284.22,
+          "word": "be",
+          "probability": 0.5638523697853088
+        },
+        {
+          "start": 284.22,
+          "end": 284.48,
+          "word": "the",
+          "probability": 0.8393859267234802
+        },
+        {
+          "start": 284.48,
+          "end": 284.84,
+          "word": "genius,",
+          "probability": 0.9823330044746399
+        },
+        {
+          "start": 284.84,
+          "end": 285.56,
+          "word": "be",
+          "probability": 0.4860585331916809
+        },
+        {
+          "start": 285.56,
+          "end": 285.88,
+          "word": "the",
+          "probability": 0.9984151124954224
+        },
+        {
+          "start": 285.88,
+          "end": 286.44,
+          "word": "genius",
+          "probability": 0.9993577599525452
+        }
+      ]
+    },
+    {
+      "start": 286.44,
+      "end": 289.02,
+      "text": "Like my shoes, I'm about to sing",
+      "words": [
+        {
+          "start": 286.44,
+          "end": 287.06,
+          "word": "Like",
+          "probability": 0.5948705673217773
+        },
+        {
+          "start": 287.06,
+          "end": 287.48,
+          "word": "my",
+          "probability": 0.9935804605484009
+        },
+        {
+          "start": 287.48,
+          "end": 287.82,
+          "word": "shoes,",
+          "probability": 0.91688072681427
+        },
+        {
+          "start": 287.84,
+          "end": 288.24,
+          "word": "I'm",
+          "probability": 0.6010271608829498
+        },
+        {
+          "start": 288.24,
+          "end": 288.42,
+          "word": "about",
+          "probability": 0.7920425534248352
+        },
+        {
+          "start": 288.42,
+          "end": 288.66,
+          "word": "to",
+          "probability": 0.982783317565918
+        },
+        {
+          "start": 288.66,
+          "end": 289.02,
+          "word": "sing",
+          "probability": 0.7413892149925232
+        }
+      ]
+    },
+    {
+      "start": 289.02,
+      "end": 290.3,
+      "text": "To be the genius",
+      "words": [
+        {
+          "start": 289.02,
+          "end": 289.38,
+          "word": "To",
+          "probability": 0.15582339465618134
+        },
+        {
+          "start": 289.38,
+          "end": 289.68,
+          "word": "be",
+          "probability": 0.9967986345291138
+        },
+        {
+          "start": 289.68,
+          "end": 289.92,
+          "word": "the",
+          "probability": 0.9940820336341858
+        },
+        {
+          "start": 289.92,
+          "end": 290.3,
+          "word": "genius",
+          "probability": 0.9993082284927368
+        }
+      ]
+    },
+    {
+      "start": 294.40000000000003,
+      "end": 295.8,
+      "text": "Thank you.",
+      "words": [
+        {
+          "start": 294.40000000000003,
+          "end": 295.8,
+          "word": "Thank",
+          "probability": 0.0037410499062389135
+        },
+        {
+          "start": 295.8,
+          "end": 295.8,
+          "word": "you.",
+          "probability": 0.9757678508758545
+        }
+      ]
+    }
+  ]
+}
