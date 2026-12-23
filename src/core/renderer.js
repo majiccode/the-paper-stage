@@ -667,39 +667,24 @@ export class Renderer {
   drawTexturedQuad(img, corners, options = {}) {
     const { alpha = 1, tint = null } = options;
     const [tl, tr, br, bl] = corners;
-    const cam = this.camera;
-    const p = cam.position;
-    const f = cam.forward;
-    const r = cam.right;
-    const u = cam.up;
-    const sx = (2 * cam.focal) / this.width;
-    const sy = (2 * cam.focal) / this.height;
-    const toClip = (q) => {
-      const dx = q[0] - p[0];
-      const dy = q[1] - p[1];
-      const dz = q[2] - p[2];
-      const zc = dx * f[0] + dy * f[1] + dz * f[2];
-      if (zc <= 0.08) return null;
-      const xc = dx * r[0] + dy * r[1] + dz * r[2];
-      const yc = dx * u[0] + dy * u[1] + dz * u[2];
-      return [xc * sx, yc * sy, 0, zc];
-    };
-    const a = toClip(tl);
-    const b = toClip(tr);
-    const c = toClip(br);
-    const d = toClip(bl);
+    const a = this.project(tl[0], tl[1], tl[2]);
+    const b = this.project(tr[0], tr[1], tr[2]);
+    const c = this.project(br[0], br[1], br[2]);
+    const d = this.project(bl[0], bl[1], bl[2]);
     if (!a || !b || !c || !d) return;
 
     const entry = this._getTexture(img);
     this._useTextured(entry, false);
     const col = this._premulColor(tint, alpha);
     this._ensureTex(6);
-    this._pushTexVert(a[0], a[1], a[2], a[3], 0, 0, col);
-    this._pushTexVert(b[0], b[1], b[2], b[3], 1, 0, col);
-    this._pushTexVert(c[0], c[1], c[2], c[3], 1, 1, col);
-    this._pushTexVert(a[0], a[1], a[2], a[3], 0, 0, col);
-    this._pushTexVert(c[0], c[1], c[2], c[3], 1, 1, col);
-    this._pushTexVert(d[0], d[1], d[2], d[3], 0, 1, col);
+    const cx = (p) => (p.x - this.width / 2) * 2 * p.z / this.width;
+    const cy = (p) => (this.height / 2 - p.y) * 2 * p.z / this.height;
+    this._pushTexVert(cx(a), cy(a), 0, a.z, 0, 0, col);
+    this._pushTexVert(cx(b), cy(b), 0, b.z, 1, 0, col);
+    this._pushTexVert(cx(c), cy(c), 0, c.z, 1, 1, col);
+    this._pushTexVert(cx(a), cy(a), 0, a.z, 0, 0, col);
+    this._pushTexVert(cx(c), cy(c), 0, c.z, 1, 1, col);
+    this._pushTexVert(cx(d), cy(d), 0, d.z, 0, 1, col);
   }
 
   _pushScreenTexQuad(entry, tl, tr, br, bl, color, additive = false) {
