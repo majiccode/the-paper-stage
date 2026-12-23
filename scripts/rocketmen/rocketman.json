@@ -1,0 +1,173 @@
+{
+  "title": "Elton John — Rocket Man · A Cosmic Paper Revue",
+  "loop": false,
+  "curtain": { "openDuration": 2, "closeDuration": 2.5 },
+  "scenes": [
+    {
+      "name": "Rocket Man — From Earth to the Stars",
+      "scenery": "rocketman",
+      "camera": "front",
+      "duration": 293,
+      "music": { "src": "assets/rocketman.mp3", "at": 0, "volume": 0.85, "tempo": 68, "sync": true, "loop": false },
+      "lighting": { "mode": "spots", "ambient": 0.32, "color": "#adbbdf", "spots": [
+        { "id": "elton", "actor": "Elton John", "color": "#ffe1ad", "intensity": 1, "radius": 3.2, "softness": 0.5, "shadow": 0.3 },
+        { "id": "harmonies", "x": 4.4, "y": 1.4, "z": 1.4, "color": "#d8b7ef", "intensity": 0.6, "radius": 2, "softness": 0.6 }
+      ] },
+      "lightingCues": [
+        { "at": 58.96, "duration": 3, "mode": "spots", "ambient": 0.55, "color": "#bccce9", "spots": [
+          { "id": "elton", "actor": "Elton John", "color": "#ffe6b9", "intensity": 1, "radius": 3.2, "softness": 0.5, "shadow": 0.3 },
+          { "id": "harmonies", "x": 4.4, "y": 1.4, "z": 1.4, "color": "#f1b7df", "intensity": 0.85, "radius": 2, "softness": 0.6 }
+        ] },
+        { "at": 115.1, "duration": 4, "mode": "spots", "ambient": 0.38, "color": "#929cda", "spots": [
+          { "id": "elton", "actor": "Elton John", "color": "#ffe1ad", "intensity": 1, "radius": 3.2, "softness": 0.5 },
+          { "id": "harmonies", "x": 4.4, "y": 1.4, "z": 1.4, "color": "#b8dce9", "intensity": 0.55, "radius": 2, "softness": 0.6 }
+        ] },
+        { "at": 170.8, "duration": 3, "mode": "spots", "ambient": 0.58, "color": "#c6b7de", "spots": [
+          { "id": "elton", "actor": "Elton John", "color": "#fff0ca", "intensity": 1, "radius": 3.2, "softness": 0.5 },
+          { "id": "harmonies", "x": 4.4, "y": 1.4, "z": 1.4, "color": "#eed0f4", "intensity": 0.9, "radius": 2, "softness": 0.6 }
+        ] },
+        { "at": 225.14, "duration": 7, "mode": "full", "color": "#c8c5e8", "intensity": 0.7 },
+        { "at": 271, "duration": 10, "mode": "spots", "ambient": 0.24, "color": "#8a9abd", "spots": [
+          { "id": "elton", "actor": "Elton John", "color": "#ffe1ad", "intensity": 0.9, "radius": 3.2, "softness": 0.6 }
+        ] },
+        { "at": 282.3, "duration": 1.5, "mode": "full", "color": "#ffe3bf", "intensity": 0.8 },
+        { "at": 290, "duration": 3, "mode": "blackout" }
+      ],
+      "props": [
+        { "name": "Elton's piano bench", "type": "pianoBench", "x": -2.1, "z": 1.05 },
+        { "name": "Elton's grand piano", "type": "grandPiano", "x": -0.45, "z": 1.48, "width": 2.7, "heldBy": "Elton John" },
+        { "name": "Piano vocal microphone", "type": "pianoMicrophone", "x": -1.65, "y": 1.1, "z": 1.5, "width": 0.85 },
+        { "name": "Tour drums", "type": "drumKit", "x": -4.9, "z": 0.25, "heldBy": "Drummer" },
+        { "name": "Tour bass", "type": "doubleBass", "x": 1.85, "z": 0.25, "heldBy": "Bassist" },
+        { "name": "Tour guitar", "type": "guitar", "x": 3.15, "y": 0.45, "z": 0.25, "angle": -0.55, "heldBy": "Guitarist" },
+        { "name": "Ruby's microphone", "type": "vintageMicrophone", "x": 3.8, "z": 1.65, "width": 0.5, "heldBy": "Ruby" },
+        { "name": "Pearl's microphone", "type": "vintageMicrophone", "x": 5.15, "z": 1.65, "width": 0.5, "heldBy": "Pearl" },
+        { "name": "Hand-painted rocket", "type": "rocketCutout", "width": 1.85, "carryOffsetY": 1.35, "x": -10, "z": -0.2, "carriedBy": "Rocket Bearer", "hand": "right" },
+        { "name": "Our blue Earth", "type": "earthCutout", "width": 2.15, "carryOffsetY": 1.55, "x": 10, "z": -0.2, "carriedBy": "Earth Bearer", "hand": "left" },
+        { "name": "Ringed planet", "type": "saturnCutout", "width": 2.55, "carryOffsetY": 1.65, "x": -10, "z": -0.2, "carriedBy": "Planet Bearer", "hand": "right" },
+        { "name": "Lonely spaceman", "type": "spacemanCutout", "width": 1.8, "carryOffsetY": 1.3, "x": 10, "z": -0.2, "carriedBy": "Spaceman Bearer", "hand": "left" }
+      ],
+      "actors": [
+        { "name": "Elton John", "character": "eltonjohn", "headScale": 2, "x": -2.1, "z": 1.2, "facing": "right", "actions": [
+          { "at": 0, "duration": 282.2, "action": "playKeys", "prop": "Elton's grand piano", "seated": true, "upperBodyLift": 0.35, "keysX": -1.5, "keysY": 0.9, "keysSpread": 0.12, "tempo": 68, "vocals": true,
+            "vocalCues": [
+              { "at": 2.82, "until": 24.72 }, { "at": 30.66, "until": 35.82 }, { "at": 38.74, "until": 42.26 }, { "at": 44.56, "until": 50.62 },
+              { "at": 58.96, "until": 74.42 }, { "at": 76.16, "until": 81.3 }, { "at": 86.98, "until": 99.58 }, { "at": 100.42, "until": 102.56 }, { "at": 104.42, "until": 109.42 },
+              { "at": 115.1, "until": 120.12 }, { "at": 123.42, "until": 126.26 }, { "at": 128.52, "until": 137.28 }, { "at": 142.82, "until": 147.8 }, { "at": 150.18, "until": 160.4 }, { "at": 163.36, "until": 165.44 },
+              { "at": 170.8, "until": 187.9 }, { "at": 188.92, "until": 193.84 }, { "at": 199.72, "until": 212.58 }, { "at": 213.44, "until": 214.82 }, { "at": 217.02, "until": 221.76 },
+              { "at": 225.14, "until": 229.28 }, { "at": 232.2, "until": 243.12 }, { "at": 246.28, "until": 250.32 }, { "at": 253.16, "until": 264.22 }, { "at": 266.92, "until": 271.06 }, { "at": 273.44, "until": 277.94 }
+            ] },
+          { "at": 282.3, "duration": 1.2, "action": "standUp" },
+          { "at": 283.5, "duration": 2, "action": "walkTo", "x": -1.3, "z": 2.75 },
+          { "at": 285.5, "duration": 1.5, "action": "wave" },
+          { "at": 287, "duration": 2, "action": "bow" },
+          { "at": 289, "duration": 1, "action": "wave" }
+        ] },
+        { "name": "Drummer", "character": "soulDrummer", "x": -4.9, "z": 0.1, "actions": [
+          { "at": 0, "duration": 282.2, "action": "playDrums", "prop": "Tour drums", "tempo": 68 },
+          { "at": 282.3, "duration": 3.2, "action": "walkTo", "x": -4.4, "z": 2.6 },
+          { "at": 285.5, "duration": 1.5, "action": "wave" }, { "at": 287, "duration": 2, "action": "bow" }
+        ] },
+        { "name": "Bassist", "character": "soulBassist", "x": 1.5, "z": 0.1, "actions": [
+          { "at": 0, "duration": 282.2, "action": "playBass", "prop": "Tour bass", "tempo": 68 },
+          { "at": 282.3, "duration": 3.2, "action": "walkTo", "x": 1.3, "z": 2.6 },
+          { "at": 285.5, "duration": 1.5, "action": "wave" }, { "at": 287, "duration": 2, "action": "bow" }
+        ] },
+        { "name": "Guitarist", "character": "soulGuitarist", "x": 3.1, "z": 0.1, "actions": [
+          { "at": 0, "duration": 282.2, "action": "playGuitar", "prop": "Tour guitar", "tempo": 68 },
+          { "at": 282.3, "duration": 3.2, "action": "walkTo", "x": 2.7, "z": 2.6 },
+          { "at": 285.5, "duration": 1.5, "action": "wave" }, { "at": 287, "duration": 2, "action": "bow" }
+        ] },
+        { "name": "Ruby", "character": "soulDancerRuby", "x": 3.65, "z": 1.4, "actions": [
+          { "at": 0, "duration": 58.9, "action": "sing", "prop": "Ruby's microphone", "tempo": 68, "vocals": false },
+          { "at": 58.96, "duration": 50.46, "action": "sing", "prop": "Ruby's microphone", "tempo": 68 },
+          { "at": 109.42, "duration": 53.94, "action": "sing", "prop": "Ruby's microphone", "tempo": 68, "vocals": false },
+          { "at": 163.36, "duration": 114.58, "action": "sing", "prop": "Ruby's microphone", "tempo": 68 },
+          { "at": 282.3, "duration": 3.2, "action": "walkTo", "x": 4, "z": 2.6 },
+          { "at": 285.5, "duration": 1.5, "action": "wave" }, { "at": 287, "duration": 2, "action": "curtsy" }
+        ] },
+        { "name": "Pearl", "character": "soulDancerPearl", "x": 5, "z": 1.4, "actions": [
+          { "at": 0, "duration": 58.9, "action": "sing", "prop": "Pearl's microphone", "tempo": 68, "vocals": false },
+          { "at": 58.96, "duration": 50.46, "action": "sing", "prop": "Pearl's microphone", "tempo": 68 },
+          { "at": 109.42, "duration": 53.94, "action": "sing", "prop": "Pearl's microphone", "tempo": 68, "vocals": false },
+          { "at": 163.36, "duration": 114.58, "action": "sing", "prop": "Pearl's microphone", "tempo": 68 },
+          { "at": 282.3, "duration": 3.2, "action": "walkTo", "x": 5.3, "z": 2.6 },
+          { "at": 285.5, "duration": 1.5, "action": "wave" }, { "at": 287, "duration": 2, "action": "curtsy" }
+        ] },
+        { "name": "Rocket Bearer", "character": "soulKeyboardist", "x": -10, "z": -0.35, "startHidden": true, "actions": [
+          { "at": 6, "duration": 15, "action": "enterLeft", "x": 6.5, "carryHigh": true }, { "at": 21, "duration": 3, "action": "exitRight", "carryHigh": true },
+          { "at": 71.8, "duration": 14, "action": "enterRight", "x": -6.5, "carryHigh": true }, { "at": 85.8, "duration": 3, "action": "exitLeft", "carryHigh": true },
+          { "at": 180.4, "duration": 14, "action": "enterLeft", "x": 6.5, "carryHigh": true }, { "at": 194.4, "duration": 3, "action": "exitRight", "carryHigh": true },
+          { "at": 243, "duration": 17, "action": "enterRight", "x": -6.5, "carryHigh": true }, { "at": 260, "duration": 3, "action": "exitLeft", "carryHigh": true }
+        ] },
+        { "name": "Earth Bearer", "character": "soulDancerRuby", "x": 10, "z": -0.3, "startHidden": true, "actions": [
+          { "at": 28, "duration": 16, "action": "enterRight", "x": -6.5, "carryHigh": true }, { "at": 44, "duration": 3, "action": "exitLeft", "carryHigh": true },
+          { "at": 90, "duration": 16, "action": "enterLeft", "x": 6.5, "carryHigh": true }, { "at": 106, "duration": 3, "action": "exitRight", "carryHigh": true },
+          { "at": 203, "duration": 16, "action": "enterRight", "x": -6.5, "carryHigh": true }, { "at": 219, "duration": 3, "action": "exitLeft", "carryHigh": true }
+        ] },
+        { "name": "Planet Bearer", "character": "soulGuitarist", "x": -10, "z": -0.4, "startHidden": true, "actions": [
+          { "at": 115.1, "duration": 18, "action": "enterLeft", "x": 6.5, "carryHigh": true }, { "at": 133.1, "duration": 3, "action": "exitRight", "carryHigh": true },
+          { "at": 170.8, "duration": 14, "action": "enterRight", "x": -6.5, "carryHigh": true }, { "at": 184.8, "duration": 3, "action": "exitLeft", "carryHigh": true },
+          { "at": 256, "duration": 18, "action": "enterLeft", "x": 6.5, "carryHigh": true }, { "at": 274, "duration": 3, "action": "exitRight", "carryHigh": true }
+        ] },
+        { "name": "Spaceman Bearer", "character": "soulDancerPearl", "x": 10, "z": -0.25, "startHidden": true, "actions": [
+          { "at": 38.74, "duration": 16, "action": "enterRight", "x": -6.5, "carryHigh": true }, { "at": 54.74, "duration": 3, "action": "exitLeft", "carryHigh": true },
+          { "at": 154.88, "duration": 16, "action": "enterLeft", "x": 6.5, "carryHigh": true }, { "at": 170.88, "duration": 3, "action": "exitRight", "carryHigh": true },
+          { "at": 227, "duration": 18, "action": "enterRight", "x": -6.5, "carryHigh": true }, { "at": 245, "duration": 3, "action": "exitLeft", "carryHigh": true }
+        ] }
+      ],
+      "dialogueActor": "Elton John",
+      "dialogue": [
+        { "sungAt": 2.82, "sungUntil": 7.26, "text": "She packed my bags last night, pre-flight" },
+        { "sungAt": 7.26, "sungUntil": 14.58, "text": "Zero hour, nine a.m.," },
+        { "sungAt": 14.58, "sungUntil": 19.88, "text": "and I'm gonna be high" },
+        { "sungAt": 19.88, "sungUntil": 24.72, "text": "I, as a kind by then" },
+        { "sungAt": 30.66, "sungUntil": 33.74, "text": "I miss the earth so much" },
+        { "sungAt": 33.74, "sungUntil": 35.82, "text": "I miss my wife" },
+        { "sungAt": 38.74, "sungUntil": 42.26, "text": "It's lonely out in space" },
+        { "sungAt": 44.56, "sungUntil": 47.98, "text": "On such a time" },
+        { "sungAt": 47.98, "sungUntil": 50.62, "text": "I am less white" },
+        { "sungAt": 58.96, "sungUntil": 62.64, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 62.64, "sungUntil": 66.24, "text": "Touchdown brings me round again to find" },
+        { "sungAt": 66.24, "sungUntil": 69.5, "text": "I'm not the man they think I am, I'm all" },
+        { "sungAt": 69.5, "sungUntil": 71.8, "text": "Oh no, no, no" },
+        { "sungAt": 71.8, "sungUntil": 74.42, "text": "I'm Rocket Man" },
+        { "sungAt": 76.16, "sungUntil": 81.3, "text": "Rocket man, burning out of shoes I've ever worn" },
+        { "sungAt": 86.98, "sungUntil": 90.68, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 90.68, "sungUntil": 94.26, "text": "Since Rocket man brings me round again to find" },
+        { "sungAt": 94.26, "sungUntil": 97.58, "text": "I'm not the man that thinks I am at home" },
+        { "sungAt": 97.58, "sungUntil": 99.58, "text": "No, no, no, no" },
+        { "sungAt": 100.42, "sungUntil": 102.56, "text": "I'm Rocket man" },
+        { "sungAt": 104.42, "sungUntil": 109.42, "text": "Rocket man burning out his shoes out here alone" },
+        { "sungAt": 115.1, "sungUntil": 120.12, "text": "Mars ain't the kind of place to raise your kids" },
+        { "sungAt": 123.42, "sungUntil": 126.26, "text": "In fact, it's cold as hell" },
+        { "sungAt": 128.52, "sungUntil": 137.28, "text": "And there's no one there to raise them if you do" },
+        { "sungAt": 142.82, "sungUntil": 147.8, "text": "And all the science I don't understand" },
+        { "sungAt": 150.18, "sungUntil": 154.88, "text": "It's just my job five days a week" },
+        { "sungAt": 154.88, "sungUntil": 160.4, "text": "A rocket man" },
+        { "sungAt": 163.36, "sungUntil": 165.44, "text": "Rocket man" },
+        { "sungAt": 170.8, "sungUntil": 175.3, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 175.3, "sungUntil": 178.86, "text": "So touchdown brings me round again to find" },
+        { "sungAt": 178.86, "sungUntil": 182.28, "text": "A lot of man they think I am at home" },
+        { "sungAt": 182.28, "sungUntil": 184.4, "text": "Oh no, no, no" },
+        { "sungAt": 184.4, "sungUntil": 187.9, "text": "I'm a rocket man" },
+        { "sungAt": 188.92, "sungUntil": 193.84, "text": "Rocket man burning out his fuse out there alone" },
+        { "sungAt": 199.72, "sungUntil": 203.44, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 203.44, "sungUntil": 207.04, "text": "Touchdown brings me round to get too fine" },
+        { "sungAt": 207.04, "sungUntil": 210.34, "text": "I'm not the man they think I am at home" },
+        { "sungAt": 210.34, "sungUntil": 212.58, "text": "No, no, no, no" },
+        { "sungAt": 213.44, "sungUntil": 214.82, "text": "I'm Rocket Man" },
+        { "sungAt": 217.02, "sungUntil": 218.46, "text": "Rocket Man" },
+        { "sungAt": 218.46, "sungUntil": 221.76, "text": "Burning out his shoes out here alone" },
+        { "sungAt": 225.14, "sungUntil": 229.28, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 232.2, "sungUntil": 236.18, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 236.18, "sungUntil": 243.12, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 246.28, "sungUntil": 250.32, "text": "and I think it's gonna be a long, long time" },
+        { "sungAt": 253.16, "sungUntil": 257.16, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 257.16, "sungUntil": 264.22, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 266.92, "sungUntil": 271.06, "text": "And I think it's gonna be a long, long time" },
+        { "sungAt": 273.44, "sungUntil": 277.94, "text": "And I think it's gonna be a long, long time" }
+      ]
+    }
+  ]
+}

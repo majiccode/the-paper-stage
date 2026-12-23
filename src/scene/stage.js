@@ -4,6 +4,7 @@ import { makeSceneryTextures } from './sceneryTextures.js';
 import { makeStarWarsScenery } from './scenery/starwars/index.js';
 import { makeSoulClubScenery } from './scenery/soulclub.js';
 import { makeActionScenery } from './scenery/starwars/actionsets.js';
+import { makeRocketmanScenery } from './scenery/rocketman.js';
 import { StageLighting } from './lighting.js';
 import {
   makeBackCurtainTexture,
@@ -50,7 +51,7 @@ function buildSeats() {
 
 export class Stage {
   constructor() {
-    const scenery = [...makeSceneryTextures(), ...makeStarWarsScenery(), ...makeSoulClubScenery(), ...makeActionScenery()];
+    const scenery = [...makeSceneryTextures(), ...makeStarWarsScenery(), ...makeSoulClubScenery(), ...makeActionScenery(), ...makeRocketmanScenery()];
     this.scenery = new SceneryManager(
       scenery.map((def, i) => ({ name: def.name, z: def.z ?? STAGE.layerZ[i], texture: def.texture }))
     );

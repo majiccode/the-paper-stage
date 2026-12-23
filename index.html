@@ -31,7 +31,6 @@
   </head>
   <body>
     <canvas id="stage-canvas" aria-label="A fullscreen puppet theatre stage with velvet curtain, cardboard scenery and marionettes"></canvas>
-    <button id="audio-unlock" class="audio-unlock" type="button" hidden>Tap to enable sound</button>
     <div id="performance-waiting" class="performance-waiting" role="status" aria-live="polite">
       <div><span>The Paper Stage</span><h1 id="performance-waiting-title">Waiting for performance</h1><p id="performance-waiting-detail">Preparing the cast, lights and scenery…</p></div>
     </div>
@@ -59,6 +58,7 @@
           <div class="section-label">Show <span id="show-title" class="label-note">Loading…</span></div>
           <select id="show-script-select" class="show-select" aria-label="Choose a show">
             <option value="amy/valerie.json">Amy Winehouse — Valerie</option>
+            <option value="rocketmen/rocketman.json">Elton John — Rocket Man</option>
             <option value="starwars/spotlight.json">Star Wars — A Spark of Rebellion</option>
             <option value="starwars/rescue.json">Star Wars — A Paper Galaxy</option>
             <option value="demo.json">The Paper Stage — Original Show</option>
@@ -157,6 +157,7 @@
       <div class="corner-note">Hand-written WebGL · Verlet cloth &amp; strings · No libraries</div>
     </div>
 
+    <button id="click-to-listen-btn" class="chip listen-btn" type="button" aria-label="Click to listen">Click to listen</button>
 
     <dialog id="brand-splash" class="brand-splash" aria-labelledby="brand-splash-title">
       <div class="splash-kicker">Welcome to the theatre</div>

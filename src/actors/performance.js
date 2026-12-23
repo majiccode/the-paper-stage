@@ -323,8 +323,12 @@ function musicianHandler(role) {
       const beat = c.t * (c.spec.tempo ?? 106) / 60 * TAU;
       const offsets = baseOffsets();
       const sway = Math.sin(beat / 4) * 0.045;
-      const rootX = c.data.rootX + sway, rootY = role === 'drums' ? 0.72 : 0.88;
+      const seated = role === 'keys' && c.spec.seated === true;
+      const rootX = c.data.rootX + sway, rootY = role === 'drums' ? 0.72 : seated ? 0.63 : 0.88;
       offsets.head[0] = sway; offsets.head[1] -= 0.035 * Math.sin(beat);
+      if (seated) {
+        for (const name of ['head', 'neck', 'chest', 'shoulderL', 'shoulderR']) offsets[name][1] += c.spec.upperBodyLift ?? 0;
+      }
       offsets.chest[0] = sway * 0.4;
       let left, right;
       if (role === 'drums') {
@@ -340,14 +344,24 @@ function musicianHandler(role) {
         left = { x: c.data.rootX + 0.46, y: 1.39 + 0.04 * Math.sin(beat / 4) };
         right = { x: c.data.rootX - 0.14, y: 1.02 + 0.1 * Math.sin(beat * 2) };
       } else {
-        const x = instrument?.homeX ?? c.data.rootX;
-        left = { x: x - 0.3 + 0.08 * Math.sin(beat / 2), y: 1.11 + 0.025 * Math.sin(beat * 2) };
-        right = { x: x + 0.3 + 0.1 * Math.sin(beat / 3), y: 1.11 - 0.025 * Math.sin(beat * 2) };
+        const x = c.spec.keysX ?? instrument?.homeX ?? c.data.rootX;
+        const y = c.spec.keysY ?? 1.11;
+        const spread = c.spec.keysSpread ?? 0.3;
+        left = { x: x - spread + 0.08 * Math.sin(beat / 2), y: y + 0.025 * Math.sin(beat * 2) };
+        right = { x: x + spread + 0.1 * Math.sin(beat / 3), y: y - 0.025 * Math.sin(beat * 2) };
+        if (seated) {
+          offsets.kneeL = [-0.32, -0.08]; offsets.kneeR = [0.32, -0.08];
+          offsets.footL = [-0.35, -0.54]; offsets.footR = [0.37, -0.54 + 0.025 * Math.sin(beat / 2)];
+        }
       }
       reachArm(offsets, 'L', left, rootX, rootY, 1);
       reachArm(offsets, 'R', right, rootX, rootY, 1);
       p.pose(c, offsets, { rootX, rootY, strength: 0.26 });
       a.playingInstrument = role;
+      if (c.spec.vocals === true) {
+        const time = c.spec.at + c.t;
+        a.singing = (c.spec.vocalCues ?? []).some(cue => time >= cue.at && time < cue.until);
+      }
     }
   };
 }
@@ -815,6 +829,11 @@ function walkingPose(c, p, x, dir) {
     offsets[`foot${side}`][0] += dir * stride * beat;
     offsets[`foot${side}`][1] += Math.max(0, beat) * (running ? 0.18 : 0.1);
     offsets[`hand${side}`][0] -= dir * stride * beat * 0.6;
+  }
+  if (c.spec.carryHigh && a.carriedProp) {
+    const side = a.carryHand === 'left' ? 'L' : 'R';
+    offsets[`elbow${side}`] = [side === 'L' ? -0.42 : 0.42, 0.86];
+    offsets[`hand${side}`] = [side === 'L' ? -0.45 : 0.45, 1.18 + swing * 0.025];
   }
   a.jigX = x;
   p.pose(c, offsets, { rootX: x, rootY: STANDING_ROOT_Y + Math.abs(swing) * (running ? 0.06 : 0.025), strength: 0.2 });

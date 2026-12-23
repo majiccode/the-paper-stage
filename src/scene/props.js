@@ -3,8 +3,9 @@ import { canvasTexture, roundRectPath, speckle } from './textureUtils.js';
 import { STAR_WARS_PROPS } from './props/starwars/index.js';
 import { SOUL_PROPS } from './props/soul.js';
 import { INSTRUMENT_PROPS } from './props/instruments.js';
+import { ROCKETMAN_PROPS } from './props/rocketman.js';
 
-const PERFORMANCE_PROPS = { ...SOUL_PROPS, ...INSTRUMENT_PROPS };
+const PERFORMANCE_PROPS = { ...SOUL_PROPS, ...INSTRUMENT_PROPS, ...ROCKETMAN_PROPS };
 
 const INK = '#32201a';
 
@@ -444,6 +445,7 @@ export class Prop {
     this.carriedBy = null;
     this.heldBy = null;
     this.holdHeight = def.holdHeight ?? 1.55;
+    this.carryOffsetY = Number(def.carryOffsetY ?? 0);
     this.carrierHand = 'right';
     this.lastCarrier = null;
     this.alpha = 1;
@@ -456,7 +458,7 @@ export class Prop {
     const carrier = this.carriedBy;
     if (carrier) {
       const hand = carrier.getHandPosition?.(this.carrierHand);
-      const point = hand ? { ...hand, y: hand.y + 0.13 } : carrier.getCarryPoint
+      const point = hand ? { ...hand, y: hand.y + 0.13 + this.carryOffsetY } : carrier.getCarryPoint
         ? carrier.getCarryPoint()
         : { x: carrier.x, y: carrier.y, z: carrier.z };
       const k = Math.min(1, dt * 16);

@@ -34,7 +34,8 @@ const requestedShow = new URLSearchParams(location.search).get('show')
 const presentationMode = requestedShow !== null;
 const SHOW_ALIASES = {
   starwars: 'starwars/spotlight.json', spotlight: 'starwars/spotlight.json',
-  rescue: 'starwars/rescue.json', demo: 'demo.json', amy: 'amy/valerie.json', valerie: 'amy/valerie.json'
+  rescue: 'starwars/rescue.json', demo: 'demo.json', amy: 'amy/valerie.json', valerie: 'amy/valerie.json',
+  rocketman: 'rocketmen/rocketman.json', rocketmen: 'rocketmen/rocketman.json'
 };
 function resolveShowPath(value) {
   const path = SHOW_ALIASES[value] ?? value.replace(/^\/?scripts\//, '');
@@ -104,6 +105,7 @@ const ui = {
   showTitle: document.getElementById('show-title'),
   soundBtn: document.getElementById('sound-btn'),
   soundVolume: document.getElementById('sound-volume'),
+  clickToListenBtn: document.getElementById('click-to-listen-btn'),
   showScriptSelect: document.getElementById('show-script-select'),
   showPlayBtn: document.getElementById('show-play-btn'),
   showRestartBtn: document.getElementById('show-restart-btn'),
@@ -807,7 +809,20 @@ ui.soundBtn.addEventListener('click', async () => {
   ui.soundBtn.textContent = sound.enabled ? 'Mute audio' : 'Enable audio';
   ui.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
   if (show) sound.setPaused(show.paused);
+  hideClickToListen();
 });
+ui.clickToListenBtn.addEventListener('click', async () => {
+  await sound.enable();
+  sound.prepare(show?.script?.music?.src ?? show?.scene?.music?.src).catch(() => {});
+  sound.setPaused(false);
+  ui.soundBtn.textContent = sound.enabled ? 'Mute audio' : 'Enable audio';
+  ui.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
+  if (show) sound.setPaused(show.paused);
+  hideClickToListen();
+});
+function hideClickToListen() {
+  if (ui.clickToListenBtn) ui.clickToListenBtn.classList.add('hidden');
+}
 ui.soundVolume.addEventListener('input', () => {
   sound.setVolume(Number(ui.soundVolume.value));
 });
@@ -1112,7 +1127,6 @@ async function initShow(path = ui.showScriptSelect.value, draft = null) {
   try {
     const script = draft ? structuredClone(draft) : await loadScript(path);
     if (draft) resolveDraftAssets(script);
-    if (presentationMode && (script.music?.src || script.scenes.some(scene => scene.music?.src))) document.getElementById('audio-unlock').hidden = false;
     if (sound.context) sound.prepare(script.music?.src ?? script.scenes[0]?.music?.src).catch(() => {});
     if (presentationMode) script.loop = false;
     show = new ShowDirector({
@@ -1207,19 +1221,25 @@ window.theatre = {
 };
 
 requestAnimationFrame(frame);
+// Attempt autoplay immediately; silently retry on a gesture if the browser blocks it.
+const unlockAudio = () => {
+  sound.enable().then(() => {
+    sound.prepare(show?.script?.music?.src ?? show?.scene?.music?.src).catch(() => {});
+    sound.setPaused(show?.paused ?? false);
+    ui.soundBtn.textContent = sound.enabled ? 'Mute audio' : 'Enable audio';
+    ui.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
+    hideClickToListen();
+  }).catch(() => {});
+};
+const retryAudio = () => {
+  if (sound.enabled && sound.context?.state !== 'running' && !show?.paused) unlockAudio();
+};
+window.addEventListener('pointerdown', retryAudio);
+window.addEventListener('keydown', retryAudio);
+unlockAudio();
 if (presentationMode) {
   try {
     const path = resolveShowPath(requestedShow);
     initShow(path);
   } catch (error) { presentationError(error); }
-  // Browsers require a gesture to unlock sound; there is no overlay or control UI.
-  const unlock = () => {
-    sound.enable().then(() => { sound.prepare(show?.script?.music?.src ?? show?.scene?.music?.src).catch(() => {}); sound.setPaused(show?.paused ?? false); }).catch(() => { document.getElementById('audio-unlock').hidden = false; });
-  };
-  sound.onUnlockNeeded = () => { document.getElementById('audio-unlock').hidden = false; };
-  sound.onUnlocked = () => { document.getElementById('audio-unlock').hidden = true; };
-  document.getElementById('audio-unlock').addEventListener('click', unlock);
-  canvas.addEventListener('pointerdown', unlock);
-  window.addEventListener('keydown', unlock);
-  sound.enable().catch(() => {});
 } else initShow();

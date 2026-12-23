@@ -1,0 +1,734 @@
+{
+  "audio": "assets/muppets.mp3",
+  "model": "small.en",
+  "duration": 79.005875,
+  "segments": [
+    {
+      "start": 13.100000000000003,
+      "end": 20.34,
+      "text": "It's time to play the music! It's time to light the lights! It's time to meet the muffins on the muffin show tonight!",
+      "words": [
+        {
+          "start": 13.100000000000003,
+          "end": 13.58,
+          "word": "It's",
+          "probability": 0.5029401276260614
+        },
+        {
+          "start": 13.58,
+          "end": 13.78,
+          "word": "time",
+          "probability": 0.913589596748352
+        },
+        {
+          "start": 13.78,
+          "end": 14.02,
+          "word": "to",
+          "probability": 0.9930567741394043
+        },
+        {
+          "start": 14.02,
+          "end": 14.3,
+          "word": "play",
+          "probability": 0.8262470364570618
+        },
+        {
+          "start": 14.3,
+          "end": 14.52,
+          "word": "the",
+          "probability": 0.9921991229057312
+        },
+        {
+          "start": 14.52,
+          "end": 14.98,
+          "word": "music!",
+          "probability": 0.9962702989578247
+        },
+        {
+          "start": 15.56,
+          "end": 15.74,
+          "word": "It's",
+          "probability": 0.9914391338825226
+        },
+        {
+          "start": 15.74,
+          "end": 15.88,
+          "word": "time",
+          "probability": 0.9980134963989258
+        },
+        {
+          "start": 15.88,
+          "end": 16.1,
+          "word": "to",
+          "probability": 0.9984762072563171
+        },
+        {
+          "start": 16.1,
+          "end": 16.38,
+          "word": "light",
+          "probability": 0.9760343432426453
+        },
+        {
+          "start": 16.38,
+          "end": 16.6,
+          "word": "the",
+          "probability": 0.9979034662246704
+        },
+        {
+          "start": 16.6,
+          "end": 16.98,
+          "word": "lights!",
+          "probability": 0.992581844329834
+        },
+        {
+          "start": 17.62,
+          "end": 17.8,
+          "word": "It's",
+          "probability": 0.9928743243217468
+        },
+        {
+          "start": 17.8,
+          "end": 17.98,
+          "word": "time",
+          "probability": 0.9993089437484741
+        },
+        {
+          "start": 17.98,
+          "end": 18.22,
+          "word": "to",
+          "probability": 0.9985542893409729
+        },
+        {
+          "start": 18.22,
+          "end": 18.48,
+          "word": "meet",
+          "probability": 0.977948784828186
+        },
+        {
+          "start": 18.48,
+          "end": 18.7,
+          "word": "the",
+          "probability": 0.9871547222137451
+        },
+        {
+          "start": 18.7,
+          "end": 19.04,
+          "word": "muffins",
+          "probability": 0.5333874560892582
+        },
+        {
+          "start": 19.04,
+          "end": 19.26,
+          "word": "on",
+          "probability": 0.8176983594894409
+        },
+        {
+          "start": 19.26,
+          "end": 19.5,
+          "word": "the",
+          "probability": 0.7715772390365601
+        },
+        {
+          "start": 19.5,
+          "end": 19.66,
+          "word": "muffin",
+          "probability": 0.955652266740799
+        },
+        {
+          "start": 19.66,
+          "end": 19.88,
+          "word": "show",
+          "probability": 0.9675333499908447
+        },
+        {
+          "start": 19.88,
+          "end": 20.34,
+          "word": "tonight!",
+          "probability": 0.9950775504112244
+        }
+      ]
+    },
+    {
+      "start": 21.58,
+      "end": 28.66,
+      "text": "It's time to put on makeup! It's time to dress up right! It's time to raise the curtain on the muffin show tonight!",
+      "words": [
+        {
+          "start": 21.58,
+          "end": 21.94,
+          "word": "It's",
+          "probability": 0.9805817902088165
+        },
+        {
+          "start": 21.94,
+          "end": 22.14,
+          "word": "time",
+          "probability": 0.998940646648407
+        },
+        {
+          "start": 22.14,
+          "end": 22.38,
+          "word": "to",
+          "probability": 0.9978799819946289
+        },
+        {
+          "start": 22.38,
+          "end": 22.62,
+          "word": "put",
+          "probability": 0.9921383261680603
+        },
+        {
+          "start": 22.62,
+          "end": 22.82,
+          "word": "on",
+          "probability": 0.9693211317062378
+        },
+        {
+          "start": 22.82,
+          "end": 23.16,
+          "word": "makeup!",
+          "probability": 0.9029390215873718
+        },
+        {
+          "start": 23.7,
+          "end": 24.08,
+          "word": "It's",
+          "probability": 0.9973918199539185
+        },
+        {
+          "start": 24.08,
+          "end": 24.2,
+          "word": "time",
+          "probability": 0.999151349067688
+        },
+        {
+          "start": 24.2,
+          "end": 24.42,
+          "word": "to",
+          "probability": 0.9984815716743469
+        },
+        {
+          "start": 24.42,
+          "end": 24.7,
+          "word": "dress",
+          "probability": 0.9997648596763611
+        },
+        {
+          "start": 24.7,
+          "end": 24.92,
+          "word": "up",
+          "probability": 0.6454295516014099
+        },
+        {
+          "start": 24.92,
+          "end": 25.16,
+          "word": "right!",
+          "probability": 0.9749070405960083
+        },
+        {
+          "start": 25.8,
+          "end": 26.16,
+          "word": "It's",
+          "probability": 0.9947558045387268
+        },
+        {
+          "start": 26.16,
+          "end": 26.3,
+          "word": "time",
+          "probability": 0.9992073178291321
+        },
+        {
+          "start": 26.3,
+          "end": 26.54,
+          "word": "to",
+          "probability": 0.9993003606796265
+        },
+        {
+          "start": 26.54,
+          "end": 26.84,
+          "word": "raise",
+          "probability": 0.9909225106239319
+        },
+        {
+          "start": 26.84,
+          "end": 27.06,
+          "word": "the",
+          "probability": 0.908603847026825
+        },
+        {
+          "start": 27.06,
+          "end": 27.22,
+          "word": "curtain",
+          "probability": 0.2241257280111313
+        },
+        {
+          "start": 27.22,
+          "end": 27.54,
+          "word": "on",
+          "probability": 0.8677091598510742
+        },
+        {
+          "start": 27.54,
+          "end": 27.88,
+          "word": "the",
+          "probability": 0.9827626943588257
+        },
+        {
+          "start": 27.88,
+          "end": 28.0,
+          "word": "muffin",
+          "probability": 0.9965791702270508
+        },
+        {
+          "start": 28.0,
+          "end": 28.24,
+          "word": "show",
+          "probability": 0.9960544109344482
+        },
+        {
+          "start": 28.24,
+          "end": 28.66,
+          "word": "tonight!",
+          "probability": 0.9983115196228027
+        }
+      ]
+    },
+    {
+      "start": 28.66,
+      "end": 31.46,
+      "text": "Why do we always come here?",
+      "words": [
+        {
+          "start": 28.66,
+          "end": 29.7,
+          "word": "Why",
+          "probability": 0.3004738688468933
+        },
+        {
+          "start": 29.7,
+          "end": 29.94,
+          "word": "do",
+          "probability": 0.91880863904953
+        },
+        {
+          "start": 29.94,
+          "end": 30.34,
+          "word": "we",
+          "probability": 0.9909676909446716
+        },
+        {
+          "start": 30.34,
+          "end": 30.76,
+          "word": "always",
+          "probability": 0.9831446409225464
+        },
+        {
+          "start": 30.76,
+          "end": 31.02,
+          "word": "come",
+          "probability": 0.9941785335540771
+        },
+        {
+          "start": 31.02,
+          "end": 31.46,
+          "word": "here?",
+          "probability": 0.9974982142448425
+        }
+      ]
+    },
+    {
+      "start": 31.66,
+      "end": 32.66,
+      "text": "I guess we'll never know",
+      "words": [
+        {
+          "start": 31.66,
+          "end": 31.76,
+          "word": "I",
+          "probability": 0.9612533450126648
+        },
+        {
+          "start": 31.76,
+          "end": 32.04,
+          "word": "guess",
+          "probability": 0.9715774059295654
+        },
+        {
+          "start": 32.04,
+          "end": 32.38,
+          "word": "we'll",
+          "probability": 0.9853502213954926
+        },
+        {
+          "start": 32.38,
+          "end": 32.62,
+          "word": "never",
+          "probability": 0.9984571933746338
+        },
+        {
+          "start": 32.62,
+          "end": 32.959999999999994,
+          "word": "know",
+          "probability": 0.9976175427436829
+        }
+      ]
+    },
+    {
+      "start": 33.24,
+      "end": 35.46,
+      "text": "It's like a kind of torture",
+      "words": [
+        {
+          "start": 33.24,
+          "end": 33.94,
+          "word": "It's",
+          "probability": 0.6823263019323349
+        },
+        {
+          "start": 33.94,
+          "end": 34.16,
+          "word": "like",
+          "probability": 0.995108425617218
+        },
+        {
+          "start": 34.16,
+          "end": 34.42,
+          "word": "a",
+          "probability": 0.8851512670516968
+        },
+        {
+          "start": 34.42,
+          "end": 34.7,
+          "word": "kind",
+          "probability": 0.9912365674972534
+        },
+        {
+          "start": 34.7,
+          "end": 34.94,
+          "word": "of",
+          "probability": 0.99628084897995
+        },
+        {
+          "start": 34.94,
+          "end": 35.46,
+          "word": "torture",
+          "probability": 0.9948268532752991
+        }
+      ]
+    },
+    {
+      "start": 35.46,
+      "end": 39.08,
+      "text": "To have to watch the show",
+      "words": [
+        {
+          "start": 35.46,
+          "end": 35.98,
+          "word": "To",
+          "probability": 0.34067440032958984
+        },
+        {
+          "start": 35.98,
+          "end": 36.22,
+          "word": "have",
+          "probability": 0.9946104288101196
+        },
+        {
+          "start": 36.22,
+          "end": 36.42,
+          "word": "to",
+          "probability": 0.9955655932426453
+        },
+        {
+          "start": 36.42,
+          "end": 36.58,
+          "word": "watch",
+          "probability": 0.9981708526611328
+        },
+        {
+          "start": 36.58,
+          "end": 39.06,
+          "word": "the",
+          "probability": 0.9860721230506897
+        },
+        {
+          "start": 39.06,
+          "end": 39.08,
+          "word": "show",
+          "probability": 0.9976861476898193
+        }
+      ]
+    },
+    {
+      "start": 43.08,
+      "end": 45.12,
+      "text": "But now it's getting started",
+      "words": [
+        {
+          "start": 43.08,
+          "end": 43.76,
+          "word": "But",
+          "probability": 0.29634708166122437
+        },
+        {
+          "start": 43.76,
+          "end": 44.06,
+          "word": "now",
+          "probability": 0.9700419902801514
+        },
+        {
+          "start": 44.06,
+          "end": 44.42,
+          "word": "it's",
+          "probability": 0.912776917219162
+        },
+        {
+          "start": 44.42,
+          "end": 44.6,
+          "word": "getting",
+          "probability": 0.9629741907119751
+        },
+        {
+          "start": 44.6,
+          "end": 45.12,
+          "word": "started",
+          "probability": 0.8920766711235046
+        }
+      ]
+    },
+    {
+      "start": 45.12,
+      "end": 47.28,
+      "text": "Why don't you get me started?",
+      "words": [
+        {
+          "start": 45.12,
+          "end": 45.9,
+          "word": "Why",
+          "probability": 0.8369891047477722
+        },
+        {
+          "start": 45.9,
+          "end": 46.16,
+          "word": "don't",
+          "probability": 0.9959231317043304
+        },
+        {
+          "start": 46.16,
+          "end": 46.38,
+          "word": "you",
+          "probability": 0.9972295165061951
+        },
+        {
+          "start": 46.38,
+          "end": 46.62,
+          "word": "get",
+          "probability": 0.9843429327011108
+        },
+        {
+          "start": 46.62,
+          "end": 46.8,
+          "word": "me",
+          "probability": 0.5405810475349426
+        },
+        {
+          "start": 46.8,
+          "end": 47.28,
+          "word": "started?",
+          "probability": 0.9953643083572388
+        }
+      ]
+    },
+    {
+      "start": 47.74,
+      "end": 49.26,
+      "text": "It's time to get things started",
+      "words": [
+        {
+          "start": 47.74,
+          "end": 48.02,
+          "word": "It's",
+          "probability": 0.9848560094833374
+        },
+        {
+          "start": 48.02,
+          "end": 48.2,
+          "word": "time",
+          "probability": 0.9955719709396362
+        },
+        {
+          "start": 48.2,
+          "end": 48.44,
+          "word": "to",
+          "probability": 0.9947404265403748
+        },
+        {
+          "start": 48.44,
+          "end": 48.66,
+          "word": "get",
+          "probability": 0.9719253778457642
+        },
+        {
+          "start": 48.66,
+          "end": 48.92,
+          "word": "things",
+          "probability": 0.906013548374176
+        },
+        {
+          "start": 48.92,
+          "end": 49.26,
+          "word": "started",
+          "probability": 0.98440021276474
+        }
+      ]
+    },
+    {
+      "start": 49.26,
+      "end": 50.66,
+      "text": "A more sensational, inspirational,",
+      "words": [
+        {
+          "start": 49.26,
+          "end": 49.56,
+          "word": "A",
+          "probability": 0.35743477940559387
+        },
+        {
+          "start": 49.56,
+          "end": 49.76,
+          "word": "more",
+          "probability": 0.7145577669143677
+        },
+        {
+          "start": 49.76,
+          "end": 50.12,
+          "word": "sensational,",
+          "probability": 0.9957001209259033
+        },
+        {
+          "start": 50.54,
+          "end": 50.879999999999995,
+          "word": "inspirational,",
+          "probability": 0.9816437363624573
+        }
+      ]
+    },
+    {
+      "start": 51.92,
+      "end": 53.3,
+      "text": "Celebrational, gravitational",
+      "words": [
+        {
+          "start": 51.92,
+          "end": 52.6,
+          "word": "Celebrational,",
+          "probability": 0.5095541272312403
+        },
+        {
+          "start": 52.86,
+          "end": 53.3,
+          "word": "gravitational",
+          "probability": 0.0369301475584507
+        }
+      ]
+    },
+    {
+      "start": 53.3,
+      "end": 57.66,
+      "text": "This is what we call a puppet show",
+      "words": [
+        {
+          "start": 53.3,
+          "end": 54.24,
+          "word": "This",
+          "probability": 0.8486866354942322
+        },
+        {
+          "start": 54.24,
+          "end": 54.72,
+          "word": "is",
+          "probability": 0.995109498500824
+        },
+        {
+          "start": 54.72,
+          "end": 55.2,
+          "word": "what",
+          "probability": 0.9909759163856506
+        },
+        {
+          "start": 55.2,
+          "end": 55.66,
+          "word": "we",
+          "probability": 0.9954550266265869
+        },
+        {
+          "start": 55.66,
+          "end": 56.3,
+          "word": "call",
+          "probability": 0.9863511919975281
+        },
+        {
+          "start": 56.3,
+          "end": 56.86,
+          "word": "a",
+          "probability": 0.8524344563484192
+        },
+        {
+          "start": 56.86,
+          "end": 57.64,
+          "word": "puppet",
+          "probability": 0.1412278115749359
+        },
+        {
+          "start": 57.64,
+          "end": 57.980000000000004,
+          "word": "show",
+          "probability": 0.9762577414512634
+        }
+      ]
+    },
+    {
+      "start": 66.06,
+      "end": 70.62,
+      "text": "Thank you, thank you, thank you.",
+      "words": [
+        {
+          "start": 66.06,
+          "end": 67.12,
+          "word": "Thank",
+          "probability": 0.5391778945922852
+        },
+        {
+          "start": 67.12,
+          "end": 68.18,
+          "word": "you,",
+          "probability": 0.9816054701805115
+        },
+        {
+          "start": 68.18,
+          "end": 68.52,
+          "word": "thank",
+          "probability": 0.9770869612693787
+        },
+        {
+          "start": 68.52,
+          "end": 68.86,
+          "word": "you,",
+          "probability": 0.9986600875854492
+        },
+        {
+          "start": 69.04,
+          "end": 69.66,
+          "word": "thank",
+          "probability": 0.6026480197906494
+        },
+        {
+          "start": 69.66,
+          "end": 70.62,
+          "word": "you.",
+          "probability": 0.9955230951309204
+        }
+      ]
+    }
+  ]
+}

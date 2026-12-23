@@ -17,6 +17,7 @@ export const SCENERY_PRESETS = [
   { id: 'hangar', name: 'Imperial Hangar', layers: [20, 21] },
   { id: 'reactor', name: 'Reactor Gantry', layers: [22, 23] },
   { id: 'throne', name: 'Throne Room', layers: [24, 25] },
+  { id: 'rocketman', name: 'Rocket Man · Cosmic Revue', layers: [26, 27, 28, 29, 30] },
   { id: 'empty', name: 'Bare Boards', layers: [] }
 ];
 

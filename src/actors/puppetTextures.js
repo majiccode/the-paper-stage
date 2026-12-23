@@ -4,6 +4,7 @@ import { makeStarWarsTextures } from './starwars/index.js';
 import { makeAmyTextures } from './amy.js';
 import { makeSoulMusicianTextures } from './soulband.js';
 import { makeSoulDancerTextures } from './souldancers.js';
+import { makeEltonJohnTextures } from './rocketman/eltonjohn.js';
 
 const INK = '#32201a';
 
@@ -878,6 +879,7 @@ export function makePuppetTextures() {
   return {
     ...makeStarWarsTextures(),
     amy: makeAmyTextures(),
+    eltonjohn: makeEltonJohnTextures(),
     soulDancer: makeSoulDancerTextures('ruby'),
     soulDancerRuby: makeSoulDancerTextures('ruby'),
     soulDancerPearl: makeSoulDancerTextures('pearl'),

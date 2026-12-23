@@ -682,6 +682,7 @@ export class ShowDirector {
       this.curtain.progress = 1;
       this.curtain.openEase = 1;
     }
+    if ((scene.music?.at ?? 0) === 0) this.startMusic();
     if (this.callbacks.onPhase) this.callbacks.onPhase('opening', scene, this);
   }
 
@@ -810,7 +811,6 @@ export class ShowDirector {
       if (this.curtain.progress >= 0.995 || openDuration <= 0.01) {
         this.state = 'performing';
         this.sceneTime = 0;
-        if ((this.scene.music?.at ?? 0) === 0) this.startMusic();
         if (this.callbacks.onPhase) this.callbacks.onPhase('performing', this.scene, this);
         this.startDueActions();
       }

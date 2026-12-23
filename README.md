@@ -18,13 +18,14 @@ Open a show with no controls and an edge-to-edge stage:
 - `/?show=rescue` — A Paper Galaxy.
 - `/?show=demo` — the original show.
 - `/?show=amy` or `/?show=valerie` — Amy Winehouse, live at the Paper Soul Club.
+- `/?show=rocketman` — Elton John, Rocket Man, a cosmic paper revue.
 - `/?show=starwars/spotlight.json` — a specific file under `scripts/`.
 
 Presentation mode hides all UI, disables puppet manipulation, crops the stage to cover the viewport without borders, and plays once through the final curtain close even if the script normally loops. Query links also work on static hosting; `/show=...` links require the included server's route or an equivalent hosting rewrite. The normal Fullscreen button uses the same borderless stage framing. Browser-native fullscreen still requires a user gesture; URL presentation already fills the browser viewport.
 
 On arrival, presentation mode immediately shows a closed velvet curtain with **Waiting for performance**. This remains visible for at least five seconds and until the script, cast, scenery, fonts, and first stage render are ready. Controls remain hidden throughout startup. If preparation fails, the curtain stays closed with a performance-unavailable message.
 
-Audio is attempted automatically in presentation mode. If the browser blocks autoplay, use **Tap to enable sound**, tap the stage, or press a key. The sound prompt disappears after unlocking. MP3 music is decoded and played through the gesture-unlocked Web Audio context, so delayed music cues also work on mobile browsers. The rest of the presentation controls remain hidden.
+Audio is enabled automatically on arrival, with no sound prompt. If the browser blocks autoplay, the first click/tap or keypress silently retries audio. MP3 music is decoded and played through the Web Audio context, so delayed music cues also work on mobile browsers. Presentation controls remain hidden.
 
 On phones, presentation mode fits the full stage in both portrait and landscape instead of cropping the sides. Portrait leaves space around the wide theatre; landscape gives the larger view. Framing follows the visual viewport when rotating or when browser bars change height.
 
@@ -67,6 +68,16 @@ The adventure includes a Falcon departure above Tatooine, a Falcon/TIE pursuit a
 The `sing` action adds hip/shoulder sway, alternating knee bends, head movement and an animated singing mouth while the right hand rocks the 1920s ring microphone stand around its floor base and follows its moving grip. The left hand carries a drink. `heldBy` connects a floor-standing prop to its performer; `carriedBy` attaches a prop to its specified `hand`.
 
 Amy’s choreography changes across five sixteen-beat phrases, including slower sways, deeper knee bends, crouches, dips and a small drink toast. Seeded, overlapping movement frequencies vary the drink hand and sway without changing the performance on every replay. During crouches her microphone hand slides down the stand.
+
+### Elton John — Rocket Man
+
+`scripts/rocketmen/rocketman.json` stages the complete `assets/rocketman.mp3` (282.11 seconds), starting immediately at scene time 0 when the curtain finishes opening. The 293-second scene ends with a company bow and blackout before the curtain closes. Select **Elton John — Rocket Man** or open `/?show=rocketman` (also `/?show=rocketmen/rocketman.json`).
+
+Elton's enlarged `headScale: 2` portrait has auburn swept hair, blue rhinestone glasses and an ivory-and-gold star suit. Artwork lives in `src/actors/rocketman/eltonjohn.js`. He sits on a padded bench at the left-hand keyboard of a compact, side-on raised-lid grand piano with a boom microphone, plays the keys with both hands and works the sustain pedal. `playKeys` accepts `seated`, `upperBodyLift`, `keysX`, `keysY`, `keysSpread`, and optional `vocals: true` with scene-relative `vocalCues: [{ at, until }]` for singing while playing.
+
+Five scenery depths provide a star cloth, painted nebula ribbons, Earth/Saturn orbital flats, a cratered lunar horizon with launch gantries, and silver-star wings. Ruby and Pearl sing backing vocals beside a drummer, bassist and guitarist. Four additional marionettes make thirteen timed crossings carrying oversized wooden-stick rocket, Earth, ringed-planet and spaceman cutouts; `carryHigh: true` raises the carrying arm during walking entrances and exits, and prop `carryOffsetY` places its artwork above the gripping hand. Scenery and prop artwork are in `src/scene/scenery/rocketman.js` and `src/scene/props/rocketman.js`.
+
+The 49 lyric boards preserve the supplied transcription in `assets/lyrics/rocketman.txt`, including its recognition errors, and use its segment/word timestamps. Audio-clock synchronization keeps the boards, singing and parade aligned with the recording. The long opening segment and two repeated outro segments are split into shorter boards using word boundaries.
 
 ### Reusable soul-revue cast
 
