@@ -131,7 +131,16 @@ export class Stage {
       for (const item of extraItems) items.push(item);
     }
 
-    items.sort((a, b) => a.z - b.z || a.order - b.order);
+    let alreadySorted = true;
+    for (let i = 1; i < items.length; i++) {
+      const prev = items[i - 1];
+      const cur = items[i];
+      if (prev.z > cur.z || (prev.z === cur.z && prev.order > cur.order)) {
+        alreadySorted = false;
+        break;
+      }
+    }
+    if (!alreadySorted) items.sort((a, b) => a.z - b.z || a.order - b.order);
     for (const item of items) item.draw();
 
     this.drawFootlights(renderer, time);

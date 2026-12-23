@@ -324,7 +324,11 @@ export class VelvetCurtain {
       }
     }
 
-    cells.sort((a, b) => a.z - b.z);
+    let alreadySorted = true;
+    for (let i = 1; i < cells.length; i++) {
+      if (cells[i - 1].z > cells[i].z) { alreadySorted = false; break; }
+    }
+    if (!alreadySorted) cells.sort((a, b) => a.z - b.z);
 
     for (const cell of cells) {
       const a = renderer.p3(cell.p00);

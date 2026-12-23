@@ -108,6 +108,7 @@ export class PuppetString {
 
     const segLen = visualLen / n;
     for (let iter = 0; iter < 7; iter++) {
+      let iterMoved = 0;
       for (let i = 0; i < n; i++) {
         const a = nodes[i];
         const b = nodes[i + 1];
@@ -118,23 +119,27 @@ export class PuppetString {
         const aFixed = i === 0;
         const bFixed = i + 1 === n;
         if (aFixed && bFixed) continue;
+        const mx = dx * diff;
+        const my = dy * diff;
         if (aFixed) {
-          b.x -= dx * diff;
-          b.y -= dy * diff;
+          b.x -= mx;
+          b.y -= my;
         } else if (bFixed) {
-          a.x += dx * diff;
-          a.y += dy * diff;
+          a.x += mx;
+          a.y += my;
         } else {
-          a.x += dx * diff * 0.5;
-          a.y += dy * diff * 0.5;
-          b.x -= dx * diff * 0.5;
-          b.y -= dy * diff * 0.5;
+          a.x += mx * 0.5;
+          a.y += my * 0.5;
+          b.x -= mx * 0.5;
+          b.y -= my * 0.5;
         }
+        iterMoved += Math.abs(mx) + Math.abs(my);
       }
       nodes[0].x = anchor.x;
       nodes[0].y = anchor.y;
       nodes[n].x = attach.x;
       nodes[n].y = attach.y;
+      if (iterMoved < 0.0005) break;
     }
   }
 }

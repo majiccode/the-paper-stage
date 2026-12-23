@@ -143,6 +143,7 @@ export class StageLighting {
     // Full wash has a broad front-of-house source as well.
     if(this.ambient>0.01)lights.push({intensity:this.ambient,shadow:0.45,position:{x:-3,y:4,z:8},target:null});
     if(!lights.length)return;
+    if(this.ambient>=0.98&&this.spots.length===0&&this.flashes.length===0)return;
     this.size(renderer);
     const ctx=this.shadows.getContext('2d');ctx.clearRect(0,0,this.shadows.width,this.shadows.height);
     for(const light of lights)for(const card of cards) {
@@ -172,6 +173,7 @@ export class StageLighting {
 
   render(renderer, actors) {
     this.size(renderer);
+    if(this.ambient>=0.98&&this.spots.length===0&&this.flashes.length===0)return;
     const ctx=this.mask.getContext('2d'),tint=this.tint.getContext('2d');
     ctx.clearRect(0,0,this.mask.width,this.mask.height);tint.clearRect(0,0,this.tint.width,this.tint.height);
     ctx.fillStyle=`rgba(0,0,0,${1-this.ambient})`;ctx.fillRect(0,0,this.mask.width,this.mask.height);

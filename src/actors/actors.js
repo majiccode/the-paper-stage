@@ -335,8 +335,9 @@ export class RagdollActor extends Actor {
       }
     }
 
-    const iterations = 8;
-    for (let iter = 0; iter < iterations; iter++) {
+    const maxIter = this.poseTargets || gait > 0.01 || move !== 0 ? 8 : 3;
+    for (let iter = 0; iter < maxIter; iter++) {
+      let iterMoved = 0;
       for (const c of this.constraints) {
         const a = c.a;
         const b = c.b;
@@ -350,10 +351,13 @@ export class RagdollActor extends Actor {
         const sum = wa + wb || 1;
         const ka = wa / sum;
         const kb = wb / sum;
-        a.x += dx * diff * ka;
-        a.y += dy * diff * ka;
-        b.x -= dx * diff * kb;
-        b.y -= dy * diff * kb;
+        const mx = dx * diff;
+        const my = dy * diff;
+        a.x += mx * ka;
+        a.y += my * ka;
+        b.x -= mx * kb;
+        b.y -= my * kb;
+        iterMoved = Math.max(iterMoved, Math.abs(mx), Math.abs(my));
       }
 
       for (const str of this.strings) {
@@ -366,8 +370,11 @@ export class RagdollActor extends Actor {
         if (dist > rest) {
           const excess = (dist - rest) * 0.82;
           this.applyStringTension(str, excess, dx / dist, dy / dist, 1);
+          iterMoved = Math.max(iterMoved, excess);
         }
       }
+
+      if (iterMoved < 0.0005) break;
     }
 
     for (const p of parts) {
@@ -665,15 +672,20 @@ export class CutoutActor extends Actor {
     }
 
     const rest = this.sep * 2;
-    for (let iter = 0; iter < 9; iter++) {
+    const maxIter = this.scriptedRoot || this.gait > 0.01 || this.moveDir !== 0 ? 9 : 3;
+    for (let iter = 0; iter < maxIter; iter++) {
       const dx = R.x - L.x;
       const dy = R.y - L.y;
       const dist = Math.hypot(dx, dy) || 1e-9;
       const diff = ((dist - rest) / dist) * 0.5;
-      L.x += dx * diff;
-      L.y += dy * diff;
-      R.x -= dx * diff;
-      R.y -= dy * diff;
+      const mx = dx * diff;
+      const my = dy * diff;
+      L.x += mx;
+      L.y += my;
+      R.x -= mx;
+      R.y -= my;
+
+      let iterMoved = Math.abs(mx) + Math.abs(my);
 
       for (const str of this.strings) {
         const anchor = str.anchorFor(this);
@@ -685,8 +697,11 @@ export class CutoutActor extends Actor {
         if (d > rl) {
           const excess = (d - rl) * 0.8;
           this.applyStringTension(str, excess, ax / d, ay / d, 1);
+          iterMoved += excess;
         }
       }
+
+      if (iterMoved < 0.0005) break;
     }
 
     for (const p of [L, R]) {

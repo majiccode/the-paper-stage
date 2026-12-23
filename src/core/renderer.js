@@ -188,6 +188,7 @@ export class Renderer {
     this.height = 1;
     this.dpr = 1;
     this.camera = null;
+    this._projCache = null;
 
     this.solid = { data: new Float32Array(6 * 2048), count: 0, vertices: 0 };
     this.tex = { data: new Float32Array(10 * 1024), count: 0, vertices: 0 };
@@ -276,6 +277,7 @@ export class Renderer {
     this.tex.vertices = 0;
     this.active = 'none';
     this.texEntry = null;
+    this._projCache = new Map();
   }
 
   clear(color = '#050304') {
@@ -292,11 +294,17 @@ export class Renderer {
   }
 
   project(x, y, z) {
-    return this.camera ? this.camera.project(x, y, z) : null;
+    if (!this.camera) return null;
+    const key = x + ',' + y + ',' + z;
+    let cached = this._projCache.get(key);
+    if (cached !== undefined) return cached;
+    const result = this.camera.project(x, y, z);
+    this._projCache.set(key, result);
+    return result;
   }
 
   p3(p) {
-    return this.camera ? this.camera.project(p[0], p[1], p[2]) : null;
+    return this.camera ? this.project(p[0], p[1], p[2]) : null;
   }
 
   _ensureSolid(vertices) {
@@ -692,6 +700,13 @@ export class Renderer {
 
   drawAffineQuad(img, tl, tr, br, bl, options = {}) {
     if (!tl || !tr || !br || !bl) return;
+    const w = this.width, h = this.height;
+    if (
+      (tl.x < 0 && tr.x < 0 && br.x < 0 && bl.x < 0) ||
+      (tl.x > w && tr.x > w && br.x > w && bl.x > w) ||
+      (tl.y < 0 && tr.y < 0 && br.y < 0 && bl.y < 0) ||
+      (tl.y > h && tr.y > h && br.y > h && bl.y > h)
+    ) return;
     const { alpha = 1, tint = null, shadow = null } = options;
     if (shadow) {
       const dx = shadow.dx ?? 0;
@@ -714,6 +729,21 @@ export class Renderer {
 
   drawSpriteCard(img, corners, thickness, edgeColor, options = {}) {
     const [tl, tr, br, bl] = corners;
+
+    const ptl = this.p3(tl);
+    const ptr = this.p3(tr);
+    const pbr = this.p3(br);
+    const pbl = this.p3(bl);
+    if (!ptl || !ptr || !pbr || !pbl) return;
+
+    const w = this.width, h = this.height;
+    if (
+      (ptl.x < 0 && ptr.x < 0 && pbr.x < 0 && pbl.x < 0) ||
+      (ptl.x > w && ptr.x > w && pbr.x > w && pbl.x > w) ||
+      (ptl.y < 0 && ptr.y < 0 && pbr.y < 0 && pbl.y < 0) ||
+      (ptl.y > h && ptr.y > h && pbr.y > h && pbl.y > h)
+    ) return;
+
     const cam = this.camera.position;
     const t = thickness;
     const back = (p) => [p[0], p[1], p[2] - t];
@@ -742,11 +772,6 @@ export class Renderer {
       this.fillPolyWorld(face.pts, fill, options.alpha ?? 1, 'rgba(30,15,8,0.35)', 0.7);
     }
 
-    const ptl = this.p3(tl);
-    const ptr = this.p3(tr);
-    const pbr = this.p3(br);
-    const pbl = this.p3(bl);
-    if (!ptl || !ptr || !pbr || !pbl) return;
     this.drawAffineQuad(img, ptl, ptr, pbr, pbl, options);
   }
 
